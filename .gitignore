@@ -1,0 +1,9 @@
+.venv/
+backend/data/
+backend/models/
+backend/temp/
+__pycache__/
+*.pth
+*.zip
+*.pyc
+.env

@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-multipart
+torch
+torchvision
+opencv-python-headless
+PyMuPDF
+pdf2image
+numpy
+Pillow
+python-chess
+requests
+python-dotenv
+google-genai

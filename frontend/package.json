@@ -1,0 +1,16 @@
+{
+  "name": "chess-vision-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "test": "node test_study_player.cjs",
+    "serve": "python3 -m http.server 5589 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "chess.js": "^1.4.0",
+    "jsdom": "^29.1.1"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.2.108"
+  }
+}

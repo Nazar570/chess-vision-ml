@@ -1,0 +1,809 @@
+{
+"source": "chess_25_pages.pdf",
+"pages": [
+12,
+13,
+18,
+19,
+20
+],
+"body_size": 12.0,
+"elements": [
+{
+"kind": "para",
+"page": 12,
+"text": "Notation Example 1",
+"bold": [
+[
+0,
+18
+]
+],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 12,
+"placement": "4k3/8/8/8/6N1/8/3P4/4K3",
+"index": 1,
+"source": "font",
+"confidence": 1.0,
+"turn": null
+},
+{
+"kind": "para",
+"page": 12,
+"text": "If White wanted to move the pawn as shown above, the notation would be written as:",
+"bold": [],
+"size": 12.0,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "para",
+"page": 12,
+"text": "1.d4",
+"bold": [
+[
+0,
+4
+]
+],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 12,
+"text": "Notice that with pawn moves there is no capital letter before the coordinate square. Only the destination square of the piece needs to be written. Coordinate squares are always kept lowercase.",
+"bold": [],
+"size": 12.0,
+"n_lines": 3,
+"centered": false
+},
+{
+"kind": "para",
+"page": 12,
+"text": "Notation Example 2",
+"bold": [
+[
+0,
+18
+]
+],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 12,
+"placement": "3rk3/5pbp/6p1/8/8/5N1P/5PP1/4K2R",
+"index": 2,
+"source": "font",
+"confidence": 1.0,
+"turn": null
+},
+{
+"kind": "para",
+"page": 12,
+"text": "Let’s suppose White wanted to castle here, the notation would be written as:",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 12,
+"text": "1.0-0",
+"bold": [
+[
+0,
+5
+]
+],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 12,
+"text": "Since White castled kingside, castling is written as 0-0. If White were castling queenside, it would be written as 0-0-0.",
+"bold": [],
+"size": 12.0,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "para",
+"page": 13,
+"text": "Notation Example 3",
+"bold": [
+[
+0,
+18
+]
+],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 13,
+"placement": "4k3/3r2p1/5p2/1B6/8/6P1/5PKP/8",
+"index": 1,
+"source": "font",
+"confidence": 1.0,
+"turn": null
+},
+{
+"kind": "para",
+"page": 13,
+"text": "Let’s suppose White wanted to capture the rook on d7, the notation would be written as:",
+"bold": [],
+"size": 12.0,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "para",
+"page": 13,
+"text": "1.Bxd7+",
+"bold": [
+[
+0,
+7
+]
+],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 13,
+"text": "Since the move is a capture, White writes ‘x’ to show that. In addition, Black would be in check after the capture so the ‘+’ is added to depict that. Notice that the letter ‘B’, for bishop, is capitalized. The piece you are moving should be written as a capital letter, the square the piece is moving to is kept lowercase.",
+"bold": [],
+"size": 12.0,
+"n_lines": 4,
+"centered": false
+},
+{
+"kind": "para",
+"page": 13,
+"text": "Relative Piece Values",
+"bold": [
+[
+0,
+21
+]
+],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 13,
+"text": "King = Invaluable Queen = 9 Rook = 5 Bishop = 3 Knight = 3 Pawn = 1",
+"bold": [],
+"size": 12.0,
+"n_lines": 6,
+"centered": false
+},
+{
+"kind": "para",
+"page": 13,
+"text": "The queen and rook are classified as major pieces. The bishop and knight are classified as minor pieces.",
+"bold": [
+[
+37,
+49
+],
+[
+91,
+103
+]
+],
+"size": 12.0,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "para",
+"page": 13,
+"text": "The relative values of pieces in chess are extremely important to understanding the game. When you first begin, it is typical to have an immense attachment to each piece and to try to keep all of them – that is impossible.",
+"bold": [],
+"size": 12.0,
+"n_lines": 3,
+"centered": false
+},
+{
+"kind": "para",
+"page": 13,
+"text": "It is normal in a chess game for pieces to arrive in conflict with one another. Trading, or the exchanging of pieces, is going to happen regularly throughout a game. The purpose of the piece values is to assist you with making good trades. You should not consider trading as ‘losing’ pieces. You are not ‘losing’ anything unless you make a bad trade.",
+"bold": [],
+"size": 12.0,
+"n_lines": 5,
+"centered": false
+},
+{
+"kind": "para",
+"page": 18,
+"text": "CHAPTER 7",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 18,
+"text": "Skewer",
+"bold": [
+[
+0,
+6
+]
+],
+"size": 24.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 18,
+"text": "A skewer occurs when a linear moving piece (queen, rook, or bishop) attacks an enemy piece and if that piece moves away there would be an attack on a less valuable piece beyond it. Sometimes a skewer is referred to as a ‘reverse pin’ since a pin occurs when a piece of less value is attacked, and if it moves, a piece of greater value would be in danger. A skewer is the opposite; the more valuable piece is the one first attacked.",
+"bold": [],
+"size": 12.0,
+"n_lines": 6,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 18,
+"placement": "r2k4/8/8/8/8/8/2K4R/8",
+"index": 1,
+"source": "font",
+"confidence": 1.0,
+"turn": null
+},
+{
+"kind": "diagram",
+"page": 18,
+"placement": "r2k3R/8/8/8/8/8/2K5/8",
+"index": 2,
+"source": "font",
+"confidence": 1.0,
+"turn": null
+},
+{
+"kind": "para",
+"page": 18,
+"text": "Notice that the black king and rook are aligned on the 8th rank. White could move the rook to h8, skewering the king and rook.",
+"bold": [],
+"size": 12.0,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "para",
+"page": 18,
+"text": "The best move for White is 1.Rh8+ (see diagram 2).",
+"bold": [
+[
+26,
+33
+]
+],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 18,
+"text": "The king (the most valuable piece) is attacked first. The king has to dodge the attack but then the rook on a8 is lost.",
+"bold": [],
+"size": 12.0,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "para",
+"page": 18,
+"text": "1...Kc7 2.Rxa8",
+"bold": [
+[
+0,
+14
+]
+],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 18,
+"text": "In order to solve the problems in this chapter, look for enemy pieces aligned on the same file, rank or diagonal.",
+"bold": [],
+"size": 12.0,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "Skewer – Guided Practice",
+"bold": [
+[
+0,
+24
+]
+],
+"size": 22.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "Ex.",
+"bold": [
+[
+0,
+3
+]
+],
+"size": 13.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 19,
+"placement": "r2k4/8/8/8/8/8/2K4R/8",
+"index": 1,
+"source": "font",
+"confidence": 1.0,
+"turn": "w"
+},
+{
+"kind": "para",
+"page": 19,
+"text": "Answer:",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": true
+},
+{
+"kind": "para",
+"page": 19,
+"text": "1. Rh8",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "EXAMPLE: Provide an answer which shows the point of the tactic. Use all lines provided.",
+"bold": [],
+"size": 10.5,
+"n_lines": 3,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "199",
+"bold": [
+[
+0,
+3
+]
+],
+"size": 13.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 19,
+"placement": "8/8/2k5/8/8/8/2K4R/r7",
+"index": 2,
+"source": "font",
+"confidence": 1.0,
+"turn": "b"
+},
+{
+"kind": "para",
+"page": 19,
+"text": "Answer:",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": true
+},
+{
+"kind": "para",
+"page": 19,
+"text": "1.",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "_________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "2. _________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "_________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "HINT",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "Notice that the king and rook are on the same rank. Use a rook skewer to win material.",
+"bold": [],
+"size": 10.5,
+"n_lines": 3,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "200",
+"bold": [
+[
+0,
+3
+]
+],
+"size": 13.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 19,
+"placement": "4r3/8/1p4PK/1P6/pP2k3/P2p4/8/7R",
+"index": 3,
+"source": "font",
+"confidence": 1.0,
+"turn": "w"
+},
+{
+"kind": "para",
+"page": 19,
+"text": "Answer:",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "1. _________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "_________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "2. _________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "HINT",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 19,
+"text": "Notice that White’s king and rook are on the same file. Use a rook skewer to win material.",
+"bold": [],
+"size": 10.5,
+"n_lines": 3,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "201",
+"bold": [
+[
+0,
+3
+]
+],
+"size": 13.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 20,
+"placement": "r4k2/ppq2ppQ/5r2/2p3N1/8/2P1p1P1/PP4PP/R5K1",
+"index": 1,
+"source": "font",
+"confidence": 1.0,
+"turn": "w"
+},
+{
+"kind": "para",
+"page": 20,
+"text": "Answer:",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": true
+},
+{
+"kind": "para",
+"page": 20,
+"text": "1. _________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "_________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "2. _________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "HINT",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "The king and rook are both on the 8th rank. Use a queen skewer to win material.",
+"bold": [],
+"size": 10.5,
+"n_lines": 3,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "202",
+"bold": [
+[
+0,
+3
+]
+],
+"size": 13.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 20,
+"placement": "1r6/8/1p1k2p1/1P4P1/p1K5/P3B3/8/8",
+"index": 2,
+"source": "font",
+"confidence": 1.0,
+"turn": "w"
+},
+{
+"kind": "para",
+"page": 20,
+"text": "Answer:",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": true
+},
+{
+"kind": "para",
+"page": 20,
+"text": "1. _________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "_________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "2. _________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "HINT",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "Notice that the king and rook are on the same diagonal. Use a bishop skewer to win the rook.",
+"bold": [],
+"size": 10.5,
+"n_lines": 3,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "203",
+"bold": [
+[
+0,
+3
+]
+],
+"size": 13.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 20,
+"placement": "r1br3k/pp4pp/5q2/8/3pQ3/8/PP3PPP/1RB2RK1",
+"index": 3,
+"source": "font",
+"confidence": 1.0,
+"turn": "b"
+},
+{
+"kind": "para",
+"page": 20,
+"text": "Answer:",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "1.",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "_________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "2. _________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "_________",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "HINT",
+"bold": [],
+"size": 12.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 20,
+"text": "Notice that the queen and the rook are on the same diagonal. Use a bishop skewer to win the rook.",
+"bold": [],
+"size": 10.5,
+"n_lines": 3,
+"centered": false
+}
+]
+}

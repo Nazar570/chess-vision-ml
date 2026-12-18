@@ -1,0 +1,532 @@
+{
+"source": "chess_test_pdf-8-10.pdf",
+"pages": null,
+"body_size": 10.5,
+"elements": [
+{
+"kind": "para",
+"page": 1,
+"text": "Round 1",
+"bold": [],
+"size": 10.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 1,
+"text": "19.02.1987",
+"bold": [],
+"size": 10.0,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 1,
+"text": "Nigel Short – Ljubomir Ljubojevic",
+"bold": [
+[
+0,
+33
+]
+],
+"size": 11.2,
+"n_lines": 1,
+"centered": true
+},
+{
+"kind": "para",
+"page": 1,
+"text": "Reykjavik, Sicilian Defence, Najdorf Variation",
+"bold": [],
+"size": 9.5,
+"n_lines": 1,
+"centered": true
+},
+{
+"kind": "para",
+"page": 1,
+"text": "It was my second occasion to be facing Ljubo in just a few weeks – this time with colours reversed. I was buoyed by my previous win. I had suffered at his hands as a teenager, when starting my international career, but henceforth felt I could face him with confidence.",
+"bold": [],
+"size": 10.5,
+"n_lines": 3,
+"centered": false
+},
+{
+"kind": "para",
+"page": 1,
+"text": "1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e6 7.f3",
+"bold": [
+[
+0,
+60
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 1,
+"placement": "rnbqkb1r/1p3ppp/p2ppn2/8/3NP3/2N1BP2/PPP3PP/R2QKB1R",
+"index": 1,
+"source": "font",
+"confidence": 1.0,
+"turn": null
+},
+{
+"kind": "para",
+"page": 1,
+"text": "Given that I had defeated Garry Kasparov just two months earlier with the same variation, which later became known as the English Attack, it was understandable that I should wish to try it again.",
+"bold": [],
+"size": 10.5,
+"n_lines": 3,
+"centered": false
+},
+{
+"kind": "para",
+"page": 1,
+"text": "7...Be7",
+"bold": [
+[
+0,
+7
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 1,
+"text": "This is not the place to give a modern theoretical survey of a line which was then very much in its infancy. Suffice it to say that the plan adopted by Ljubojevic – castling short and thereby presenting a clear object of attack – is over-committal.",
+"bold": [],
+"size": 10.5,
+"n_lines": 3,
+"centered": false
+},
+{
+"kind": "para",
+"page": 1,
+"text": "Experience has demonstrated it is more flexible to first expand on the queenside, oft combined with a counter-strike in the centre (e.g. ...b5-b4 followed by ...d6-d5), and also more effective.",
+"bold": [],
+"size": 10.5,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "para",
+"page": 1,
+"text": "8.Qd2 b5 9.g4 Bb7 10.0–0–0 0–0 11.h4 Nc6",
+"bold": [
+[
+0,
+40
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 2,
+"placement": "r2q1rk1/1b2bppp/p1nppn2/1p6/3NP1PP/2N1BP2/PPPQ4/2KR1B1R",
+"index": 1,
+"source": "font",
+"confidence": 1.0,
+"turn": null
+},
+{
+"kind": "para",
+"page": 2,
+"text": "12.Nxc6!",
+"bold": [
+[
+0,
+8
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 2,
+"text": "An important decision, thwarting, for the moment, one of Black’s main plans, which is to bring the knight to c4, via e5 or b6. If left there unmolested, Black’s attack often assumes alarming proportions with great alacrity.",
+"bold": [],
+"size": 10.5,
+"n_lines": 5,
+"centered": false
+},
+{
+"kind": "para",
+"page": 2,
+"text": "12...Bxc6 13.g5 Nd7 14.Ne2!?",
+"bold": [
+[
+0,
+28
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 2,
+"text": "A prepared novelty – John Nunn’s suggestion, if I recall – and a pretty good one at that. From d4 the white knight performs multiple functions: defending f3 while attacking c6 and probing e6.",
+"bold": [],
+"size": 10.5,
+"n_lines": 5,
+"centered": false
+},
+{
+"kind": "para",
+"page": 2,
+"text": "But it is by no means the only way to proceed. Even the crude: 14.h5 Ne5 15.f4 Ng4",
+"bold": [],
+"size": 10.5,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 2,
+"placement": "r2q1rk1/4bppp/p1bpp3/1p4PP/4PPn1/2N1B3/PPPQ4/2KR1B1R",
+"index": 2,
+"source": "font",
+"confidence": 1.0,
+"turn": null
+},
+{
+"kind": "para",
+"page": 2,
+"text": "16.Rg1 Nxe3 17.Qxe3, disdaining long-term considerations, like the bishop pair, had its merits. The attack is already highly accelerated.",
+"bold": [],
+"size": 10.5,
+"n_lines": 3,
+"centered": false
+},
+{
+"kind": "para",
+"page": 2,
+"text": "In the long term, Black may very well be unable to enjoy his bishops, on account of being dead.",
+"bold": [],
+"size": 10.5,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "para",
+"page": 2,
+"text": "14...d5",
+"bold": [
+[
+0,
+7
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 2,
+"text": "Immediately attempting to exploit that the knight no longer covers the d5-square. However, Black’s modest development and tactical vulnerability mean that this is ineffective. His position is already unpleasant.",
+"bold": [],
+"size": 10.5,
+"n_lines": 5,
+"centered": false
+},
+{
+"kind": "para",
+"page": 2,
+"text": "14...Ne5 15.Nd4 Bb7 16.h5 Rc8, threatening 17...Nxf3, was arguably better. But even here, 17.Qg2! maintains a strong initiative.",
+"bold": [],
+"size": 10.5,
+"n_lines": 3,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 2,
+"placement": "r2q1rk1/3nbppp/p1b1p3/1p1p2P1/4P2P/4BP2/PPPQN3/2KR1B1R",
+"index": 3,
+"source": "font",
+"confidence": 1.0,
+"turn": null
+},
+{
+"kind": "para",
+"page": 2,
+"text": "15.Nd4",
+"bold": [
+[
+0,
+6
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 2,
+"text": "More accurate was 15.h5!, so as to meet 15...dxe4? with the crushing 16.h6!, with multiple threats. Especially Qd2-c3!, forking g7 and c6. Black is in deep trouble.",
+"bold": [],
+"size": 10.5,
+"n_lines": 4,
+"centered": false
+},
+{
+"kind": "para",
+"page": 2,
+"text": "15...Bb7 16.Bh3?!",
+"bold": [
+[
+0,
+17
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 2,
+"text": "Having just mentioned the importance of the c4-square, it should be clear why this move is wrong. But poor strategic decisions are often made, not because of lack of understanding, but because of an inability to calculate correctly.",
+"bold": [],
+"size": 10.5,
+"n_lines": 6,
+"centered": false
+},
+{
+"kind": "para",
+"page": 2,
+"text": "In this case, I failed to see that 16.h5 e5 17.Nf5 d4 could have been well met by 18.Rg1!, with a clear advantage, thanks to a pin down the d-file.",
+"bold": [],
+"size": 10.5,
+"n_lines": 4,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 3,
+"placement": "r2q1rk1/1b1nbppp/p3p3/1p1p2P1/3NP2P/4BP1B/PPPQ4/2KR3R",
+"index": 1,
+"source": "font",
+"confidence": 1.0,
+"turn": null
+},
+{
+"kind": "para",
+"page": 3,
+"text": "16...Ne5!",
+"bold": [
+[
+0,
+9
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "Obviously not 16...dxe4? 17.Nxe6 fxe6 18.Qxd7 and Black will lose material.",
+"bold": [],
+"size": 10.5,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "Also after 16...e5? 17.Nf5 d4 18.Bxd4, Black is not long for this world.",
+"bold": [],
+"size": 10.5,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "17.Qe1?!",
+"bold": [
+[
+0,
+8
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "The stronger 17.f4 would have reduced Black’s options.",
+"bold": [],
+"size": 10.5,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "17...Nc4",
+"bold": [
+[
+0,
+8
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "The easiest path to equality lay in 17...Bc5! 18.f4 Bxd4 19.Bxd4 Nf3 20.Qe3 Nxd4 21.Rxd4 Qa5 22.a3 dxe4 23.Bg2 and Black has been allowed to solve his problems.",
+"bold": [],
+"size": 10.5,
+"n_lines": 4,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "18.f4 Nxe3 19.Qxe3 Qa5",
+"bold": [
+[
+0,
+22
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "I thought this move was inaccurate at the time, but it is perfectly playable, and indeed best.",
+"bold": [],
+"size": 10.5,
+"n_lines": 3,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "A less precarious practical alternative is 19...Qb6 20.e5 Bc5 with chances both ways. White may also try 20.g6!?, but the outcome is not very clear.",
+"bold": [],
+"size": 10.5,
+"n_lines": 4,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "20.Kb1 dxe4",
+"bold": [
+[
+0,
+11
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "The consistent continuation. 20...Qb6 just loses a tempo compared to the previous line.",
+"bold": [],
+"size": 10.5,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 3,
+"placement": "r4rk1/1b2bppp/p3p3/qp4P1/3NpP1P/4Q2B/PPP5/1K1R3R",
+"index": 2,
+"source": "font",
+"confidence": 1.0,
+"turn": null
+},
+{
+"kind": "para",
+"page": 3,
+"text": "White’s pieces are ready. It is time to roll the dice.",
+"bold": [],
+"size": 10.5,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "21.Nxe6! Rfe8?",
+"bold": [
+[
+0,
+14
+]
+],
+"size": 10.5,
+"n_lines": 1,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "This wildly optimistic move is absolutely fatal. By now, however, Black’s path to any sort of safety is extremely narrow, and neither of us saw it.",
+"bold": [],
+"size": 10.5,
+"n_lines": 4,
+"centered": false
+},
+{
+"kind": "para",
+"page": 3,
+"text": "After the obvious 21...fxe6 22.Bxe6† Kh8 23.Rd7, comes the crossroad:",
+"bold": [],
+"size": 10.5,
+"n_lines": 2,
+"centered": false
+},
+{
+"kind": "diagram",
+"page": 3,
+"placement": "r4r1k/1b1Rb1pp/p3B3/qp4P1/4pP1P/4Q3/PPP5/1K5R",
+"index": 3,
+"source": "font",
+"confidence": 1.0,
+"turn": null
+},
+{
+"kind": "para",
+"page": 3,
+"text": "a) The first idea to calculate is: 23...Bc8 24.Rxe7",
+"bold": [],
+"size": 10.5,
+"n_lines": 2,
+"centered": false
+}
+]
+}

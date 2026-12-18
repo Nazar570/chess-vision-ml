@@ -1,0 +1,16 @@
+[
+  {
+    "page": 2,
+    "diagram_index": 1,
+    "fen": "r2q1rk1/1b2bppp/p1nppn2/1p6/3NP1PP/2N1BP2/PPPQ4/2KR1B1R w - - 0 1",
+    "confidence": 0.9813,
+    "cleaned_text": "12.xc6!\nAn important decision, thwarting, for the\nmoment, one of Blacks main plans, which is\nto bring the knight to c4, via e5 or b6. If left\nthere unmolested, Blacks attack often assumes\nalarming proportions with great alacrity.\nIn the long term, Black may very well be unable\nto enjoy his bishops, on account of being dead.\n14...d5\nImmediately attempting to exploit that\nthe knight no longer covers the d5-square.\nHowever,\nBlacks\nmodest\ndevelopment\nand tactical vulnerability mean that this is\nineffective. His position is already unpleasant.\n14...e5 15.d4 b7 16.h5 c8, threatening\n17...xf3, was arguably better. But even here,\n17.g2! maintains a strong initiative.\n15.d4\nMore accurate was 15.h5!, so as to meet\n15...dxe4? with the crushing 16.h6!, with\nmultiple threats. Especially d2-c3!, forking\ng7 and c6. Black is in deep trouble.\n12...xc6 13.g5 d7 14.e2!?\nA prepared novelty John Nunns suggestion,\nif I recall and a pretty good one at that.\nFrom d4 the white knight performs multiple\nfunctions: defending f3 while attacking c6 and\nprobing e6.\nBut it is by no means the only way to proceed.\nEven the crude: 14.h5 e5 15.f4 g4\n16.g1 xe3 17.xe3, disdaining long-term\nconsiderations, like the bishop pair, had its\nmerits. The attack is already highly accelerated.\n15...b7 16.h3?!\nHaving just mentioned the importance of\nthe c4-square, it should be clear why this move\nis wrong. But poor strategic..."
+  },
+  {
+    "page": 3,
+    "diagram_index": 1,
+    "fen": "r2q1rk1/1b1nbppp/p3p3/1p1p2P1/3NP2P/4BP1B/PPPQ4/2KR3R w - - 0 1",
+    "confidence": 0.9812,
+    "cleaned_text": "Whites pieces are ready. It is time to roll the\ndice.\nv\nN\nb\n16...e5!\nObviously not 16...dxe4? 17.xe6 fxe6\n18.xd7 and Black will lose material.\n21.xe6! fe8?\nThis wildly optimistic move is absolutely\nfatal. By now, however, Blacks path to any sort\nof safety is extremely narrow, and neither of\nus saw it.\nAlso after 16...e5? 17.f5 d4 18.xd4, Black\nis not long for this world.\n17.e1?!\nThe stronger 17.f4 would have reduced\nBlacks options.\nAfter the obvious 21...fxe6 22.xe6 h8\n23.d7, comes the crossroad:\na) The first idea to calculate is: 23...c8\n24.xe7\n17...c4\nThe easiest path to equality lay in 17...c5!\n18.f4 xd4 19.xd4 f3 20.e3 xd4\n21.xd4 a5 22.a3 dxe4 23.g2 and Black\nhas been allowed to solve his problems.\n18.f4 xe3 19.xe3 a5\nI thought this move was inaccurate at the\ntime, but it is perfectly playable, and indeed\nbest.\nA less precarious practical alternative is\n19...b6 20.e5 c5 with chances both ways.\nWhite may also try 20.g6!?, but the outcome\nis not very clear.\n20.b1 dxe4\nThe consistent continuation. 20...b6 just\nloses a tempo compared to the previous line."
+  }
+]

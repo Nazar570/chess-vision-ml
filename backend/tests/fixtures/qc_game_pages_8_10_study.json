@@ -1,0 +1,4491 @@
+{
+"games": [
+{
+"id": 0,
+"kind": "game",
+"title": "Nigel Short – Ljubomir Ljubojevic",
+"subtitle": "Round 1 · 19.02.1987 · Reykjavik, Sicilian Defence, Najdorf Variation",
+"start_page": 1,
+"end_page": 3,
+"start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+"start_source": "initial",
+"side_to_move_known": true,
+"result": null,
+"continuity": "full",
+"gap_reason": null,
+"root": 0,
+"main_line": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+21,
+22,
+23,
+24,
+25,
+26,
+27,
+35,
+44,
+48,
+49,
+55,
+64,
+66,
+79,
+80,
+81,
+82,
+87,
+88,
+90,
+91
+],
+"nodes": [
+{
+"id": 0,
+"parent": null,
+"ply": 1,
+"move_number": null,
+"color": null,
+"san": null,
+"label": "",
+"uci": null,
+"from_square": null,
+"to_square": null,
+"fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+1
+],
+"anchor": 0,
+"lead_in": "",
+"comment": "It was my second occasion to be facing Ljubo in just a few weeks – this time with colours reversed. I was buoyed by my previous win. I had suffered at his hands as a teenager, when starting my international career, but henceforth felt I could face him with confidence.",
+"diagrams": []
+},
+{
+"id": 1,
+"parent": 0,
+"ply": 2,
+"move_number": 1,
+"color": "w",
+"san": "e4",
+"label": "1.e4",
+"uci": "e2e4",
+"from_square": "e2",
+"to_square": "e4",
+"fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "1.e4",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+2
+],
+"anchor": 1,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 2,
+"parent": 1,
+"ply": 3,
+"move_number": 1,
+"color": "b",
+"san": "c5",
+"label": "1...c5",
+"uci": "c7c5",
+"from_square": "c7",
+"to_square": "c5",
+"fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "c5",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+3
+],
+"anchor": 2,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 3,
+"parent": 2,
+"ply": 4,
+"move_number": 2,
+"color": "w",
+"san": "Nf3",
+"label": "2.Nf3",
+"uci": "g1f3",
+"from_square": "g1",
+"to_square": "f3",
+"fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "2.Nf3",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+4
+],
+"anchor": 3,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 4,
+"parent": 3,
+"ply": 5,
+"move_number": 2,
+"color": "b",
+"san": "d6",
+"label": "2...d6",
+"uci": "d7d6",
+"from_square": "d7",
+"to_square": "d6",
+"fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "d6",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+5
+],
+"anchor": 4,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 5,
+"parent": 4,
+"ply": 6,
+"move_number": 3,
+"color": "w",
+"san": "d4",
+"label": "3.d4",
+"uci": "d2d4",
+"from_square": "d2",
+"to_square": "d4",
+"fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "3.d4",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+6
+],
+"anchor": 5,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 6,
+"parent": 5,
+"ply": 7,
+"move_number": 3,
+"color": "b",
+"san": "cxd4",
+"label": "3...cxd4",
+"uci": "c5d4",
+"from_square": "c5",
+"to_square": "d4",
+"fen": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "cxd4",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+7
+],
+"anchor": 6,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 7,
+"parent": 6,
+"ply": 8,
+"move_number": 4,
+"color": "w",
+"san": "Nxd4",
+"label": "4.Nxd4",
+"uci": "f3d4",
+"from_square": "f3",
+"to_square": "d4",
+"fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "4.Nxd4",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+8
+],
+"anchor": 7,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 8,
+"parent": 7,
+"ply": 9,
+"move_number": 4,
+"color": "b",
+"san": "Nf6",
+"label": "4...Nf6",
+"uci": "g8f6",
+"from_square": "g8",
+"to_square": "f6",
+"fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "Nf6",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+9
+],
+"anchor": 8,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 9,
+"parent": 8,
+"ply": 10,
+"move_number": 5,
+"color": "w",
+"san": "Nc3",
+"label": "5.Nc3",
+"uci": "b1c3",
+"from_square": "b1",
+"to_square": "c3",
+"fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "5.Nc3",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+10
+],
+"anchor": 9,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 10,
+"parent": 9,
+"ply": 11,
+"move_number": 5,
+"color": "b",
+"san": "a6",
+"label": "5...a6",
+"uci": "a7a6",
+"from_square": "a7",
+"to_square": "a6",
+"fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "a6",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+11
+],
+"anchor": 10,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 11,
+"parent": 10,
+"ply": 12,
+"move_number": 6,
+"color": "w",
+"san": "Be3",
+"label": "6.Be3",
+"uci": "c1e3",
+"from_square": "c1",
+"to_square": "e3",
+"fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 1 6",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "6.Be3",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+12
+],
+"anchor": 11,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 12,
+"parent": 11,
+"ply": 13,
+"move_number": 6,
+"color": "b",
+"san": "e6",
+"label": "6...e6",
+"uci": "e7e6",
+"from_square": "e7",
+"to_square": "e6",
+"fen": "rnbqkb1r/1p3ppp/p2ppn2/8/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "e6",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+13
+],
+"anchor": 12,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 13,
+"parent": 12,
+"ply": 14,
+"move_number": 7,
+"color": "w",
+"san": "f3",
+"label": "7.f3",
+"uci": "f2f3",
+"from_square": "f2",
+"to_square": "f3",
+"fen": "rnbqkb1r/1p3ppp/p2ppn2/8/3NP3/2N1BP2/PPP3PP/R2QKB1R b KQkq - 0 7",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "7.f3",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+14
+],
+"anchor": 13,
+"lead_in": "",
+"comment": "Given that I had defeated Garry Kasparov just two months earlier with the same variation, which later became known as the English Attack, it was understandable that I should wish to try it again.",
+"diagrams": [
+{
+"page": 1,
+"index": 1,
+"source": "font",
+"confidence": 1.0,
+"confirmed": true,
+"role": "checkpoint"
+}
+]
+},
+{
+"id": 14,
+"parent": 13,
+"ply": 15,
+"move_number": 7,
+"color": "b",
+"san": "Be7",
+"label": "7...Be7",
+"uci": "f8e7",
+"from_square": "f8",
+"to_square": "e7",
+"fen": "rnbqk2r/1p2bppp/p2ppn2/8/3NP3/2N1BP2/PPP3PP/R2QKB1R w KQkq - 1 8",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "7...Be7",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+15
+],
+"anchor": 14,
+"lead_in": "",
+"comment": "This is not the place to give a modern theoretical survey of a line which was then very much in its infancy. Suffice it to say that the plan adopted by Ljubojevic – castling short and thereby presenting a clear object of attack – is over-committal.\nExperience has demonstrated it is more flexible to first expand on the queenside, oft combined with a counter-strike in the centre (e.g. ...b5-b4 followed by ...d6-d5), and also more effective.",
+"diagrams": []
+},
+{
+"id": 15,
+"parent": 14,
+"ply": 16,
+"move_number": 8,
+"color": "w",
+"san": "Qd2",
+"label": "8.Qd2",
+"uci": "d1d2",
+"from_square": "d1",
+"to_square": "d2",
+"fen": "rnbqk2r/1p2bppp/p2ppn2/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R b KQkq - 2 8",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "8.Qd2",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+16
+],
+"anchor": 15,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 16,
+"parent": 15,
+"ply": 17,
+"move_number": 8,
+"color": "b",
+"san": "b5",
+"label": "8...b5",
+"uci": "b7b5",
+"from_square": "b7",
+"to_square": "b5",
+"fen": "rnbqk2r/4bppp/p2ppn2/1p6/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQkq - 0 9",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "b5",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+17
+],
+"anchor": 16,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 17,
+"parent": 16,
+"ply": 18,
+"move_number": 9,
+"color": "w",
+"san": "g4",
+"label": "9.g4",
+"uci": "g2g4",
+"from_square": "g2",
+"to_square": "g4",
+"fen": "rnbqk2r/4bppp/p2ppn2/1p6/3NP1P1/2N1BP2/PPPQ3P/R3KB1R b KQkq - 0 9",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "9.g4",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+18
+],
+"anchor": 17,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 18,
+"parent": 17,
+"ply": 19,
+"move_number": 9,
+"color": "b",
+"san": "Bb7",
+"label": "9...Bb7",
+"uci": "c8b7",
+"from_square": "c8",
+"to_square": "b7",
+"fen": "rn1qk2r/1b2bppp/p2ppn2/1p6/3NP1P1/2N1BP2/PPPQ3P/R3KB1R w KQkq - 1 10",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "Bb7",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+19
+],
+"anchor": 18,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 19,
+"parent": 18,
+"ply": 20,
+"move_number": 10,
+"color": "w",
+"san": "O-O-O",
+"label": "10.O-O-O",
+"uci": "e1c1",
+"from_square": "e1",
+"to_square": "c1",
+"fen": "rn1qk2r/1b2bppp/p2ppn2/1p6/3NP1P1/2N1BP2/PPPQ3P/2KR1B1R b kq - 2 10",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "10.O-O-O",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+20
+],
+"anchor": 19,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 20,
+"parent": 19,
+"ply": 21,
+"move_number": 10,
+"color": "b",
+"san": "O-O",
+"label": "10...O-O",
+"uci": "e8g8",
+"from_square": "e8",
+"to_square": "g8",
+"fen": "rn1q1rk1/1b2bppp/p2ppn2/1p6/3NP1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 3 11",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "O-O",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+21
+],
+"anchor": 20,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 21,
+"parent": 20,
+"ply": 22,
+"move_number": 11,
+"color": "w",
+"san": "h4",
+"label": "11.h4",
+"uci": "h2h4",
+"from_square": "h2",
+"to_square": "h4",
+"fen": "rn1q1rk1/1b2bppp/p2ppn2/1p6/3NP1PP/2N1BP2/PPPQ4/2KR1B1R b - - 0 11",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "11.h4",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+22
+],
+"anchor": 21,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 22,
+"parent": 21,
+"ply": 23,
+"move_number": 11,
+"color": "b",
+"san": "Nc6",
+"label": "11...Nc6",
+"uci": "b8c6",
+"from_square": "b8",
+"to_square": "c6",
+"fen": "r2q1rk1/1b2bppp/p1nppn2/1p6/3NP1PP/2N1BP2/PPPQ4/2KR1B1R w - - 1 12",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "Nc6",
+"repaired": false,
+"repair_source": null,
+"page": 1,
+"children": [
+23
+],
+"anchor": 22,
+"lead_in": "",
+"comment": "",
+"diagrams": [
+{
+"page": 2,
+"index": 1,
+"source": "font",
+"confidence": 1.0,
+"confirmed": true,
+"role": "checkpoint"
+}
+]
+},
+{
+"id": 23,
+"parent": 22,
+"ply": 24,
+"move_number": 12,
+"color": "w",
+"san": "Nxc6",
+"label": "12.Nxc6",
+"uci": "d4c6",
+"from_square": "d4",
+"to_square": "c6",
+"fen": "r2q1rk1/1b2bppp/p1Nppn2/1p6/4P1PP/2N1BP2/PPPQ4/2KR1B1R b - - 0 12",
+"is_main": true,
+"is_null": false,
+"nag": "!",
+"original": "12.Nxc6!",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+24
+],
+"anchor": 23,
+"lead_in": "",
+"comment": "An important decision, thwarting, for the moment, one of Black’s main plans, which is to bring the knight to c4, via e5 or b6. If left there unmolested, Black’s attack often assumes alarming proportions with great alacrity.",
+"diagrams": []
+},
+{
+"id": 24,
+"parent": 23,
+"ply": 25,
+"move_number": 12,
+"color": "b",
+"san": "Bxc6",
+"label": "12...Bxc6",
+"uci": "b7c6",
+"from_square": "b7",
+"to_square": "c6",
+"fen": "r2q1rk1/4bppp/p1bppn2/1p6/4P1PP/2N1BP2/PPPQ4/2KR1B1R w - - 0 13",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "12...Bxc6",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+25
+],
+"anchor": 24,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 25,
+"parent": 24,
+"ply": 26,
+"move_number": 13,
+"color": "w",
+"san": "g5",
+"label": "13.g5",
+"uci": "g4g5",
+"from_square": "g4",
+"to_square": "g5",
+"fen": "r2q1rk1/4bppp/p1bppn2/1p4P1/4P2P/2N1BP2/PPPQ4/2KR1B1R b - - 0 13",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "13.g5",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+26
+],
+"anchor": 25,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 26,
+"parent": 25,
+"ply": 27,
+"move_number": 13,
+"color": "b",
+"san": "Nd7",
+"label": "13...Nd7",
+"uci": "f6d7",
+"from_square": "f6",
+"to_square": "d7",
+"fen": "r2q1rk1/3nbppp/p1bpp3/1p4P1/4P2P/2N1BP2/PPPQ4/2KR1B1R w - - 1 14",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "Nd7",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+27,
+28
+],
+"anchor": 26,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 27,
+"parent": 26,
+"ply": 28,
+"move_number": 14,
+"color": "w",
+"san": "Ne2",
+"label": "14.Ne2",
+"uci": "c3e2",
+"from_square": "c3",
+"to_square": "e2",
+"fen": "r2q1rk1/3nbppp/p1bpp3/1p4P1/4P2P/4BP2/PPPQN3/2KR1B1R b - - 2 14",
+"is_main": true,
+"is_null": false,
+"nag": "!?",
+"original": "14.Ne2!?",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+35,
+36
+],
+"anchor": 27,
+"lead_in": "",
+"comment": "A prepared novelty – John Nunn’s suggestion, if I recall – and a pretty good one at that. From d4 the white knight performs multiple functions: defending f3 while attacking c6 and probing e6.\nBut it is by no means the only way to proceed. Even the crude: 14.h5 Ne5 15.f4 Ng4\n16.Rg1 Nxe3 17.Qxe3, disdaining long-term considerations, like the bishop pair, had its merits. The attack is already highly accelerated.\nIn the long term, Black may very well be unable to enjoy his bishops, on account of being dead.",
+"diagrams": []
+},
+{
+"id": 28,
+"parent": 26,
+"ply": 28,
+"move_number": 14,
+"color": "w",
+"san": "h5",
+"label": "14.h5",
+"uci": "h4h5",
+"from_square": "h4",
+"to_square": "h5",
+"fen": "r2q1rk1/3nbppp/p1bpp3/1p4PP/4P3/2N1BP2/PPPQ4/2KR1B1R b - - 0 14",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "14.h5",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+29
+],
+"anchor": 27,
+"lead_in": "Even the crude:",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 29,
+"parent": 28,
+"ply": 29,
+"move_number": 14,
+"color": "b",
+"san": "Ne5",
+"label": "14...Ne5",
+"uci": "d7e5",
+"from_square": "d7",
+"to_square": "e5",
+"fen": "r2q1rk1/4bppp/p1bpp3/1p2n1PP/4P3/2N1BP2/PPPQ4/2KR1B1R w - - 1 15",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "Ne5",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+30
+],
+"anchor": 27,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 30,
+"parent": 29,
+"ply": 30,
+"move_number": 15,
+"color": "w",
+"san": "f4",
+"label": "15.f4",
+"uci": "f3f4",
+"from_square": "f3",
+"to_square": "f4",
+"fen": "r2q1rk1/4bppp/p1bpp3/1p2n1PP/4PP2/2N1B3/PPPQ4/2KR1B1R b - - 0 15",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "15.f4",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+31
+],
+"anchor": 27,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 31,
+"parent": 30,
+"ply": 31,
+"move_number": 15,
+"color": "b",
+"san": "Ng4",
+"label": "15...Ng4",
+"uci": "e5g4",
+"from_square": "e5",
+"to_square": "g4",
+"fen": "r2q1rk1/4bppp/p1bpp3/1p4PP/4PPn1/2N1B3/PPPQ4/2KR1B1R w - - 1 16",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "Ng4",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+32
+],
+"anchor": 27,
+"lead_in": "",
+"comment": "",
+"diagrams": [
+{
+"page": 2,
+"index": 2,
+"source": "font",
+"confidence": 1.0,
+"confirmed": true,
+"role": "checkpoint"
+}
+]
+},
+{
+"id": 32,
+"parent": 31,
+"ply": 32,
+"move_number": 16,
+"color": "w",
+"san": "Rg1",
+"label": "16.Rg1",
+"uci": "h1g1",
+"from_square": "h1",
+"to_square": "g1",
+"fen": "r2q1rk1/4bppp/p1bpp3/1p4PP/4PPn1/2N1B3/PPPQ4/2KR1BR1 b - - 2 16",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "16.Rg1",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+33
+],
+"anchor": 27,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 33,
+"parent": 32,
+"ply": 33,
+"move_number": 16,
+"color": "b",
+"san": "Nxe3",
+"label": "16...Nxe3",
+"uci": "g4e3",
+"from_square": "g4",
+"to_square": "e3",
+"fen": "r2q1rk1/4bppp/p1bpp3/1p4PP/4PP2/2N1n3/PPPQ4/2KR1BR1 w - - 0 17",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "Nxe3",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+34
+],
+"anchor": 27,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 34,
+"parent": 33,
+"ply": 34,
+"move_number": 17,
+"color": "w",
+"san": "Qxe3",
+"label": "17.Qxe3",
+"uci": "d2e3",
+"from_square": "d2",
+"to_square": "e3",
+"fen": "r2q1rk1/4bppp/p1bpp3/1p4PP/4PP2/2N1Q3/PPP5/2KR1BR1 b - - 0 17",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "17.Qxe3",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [],
+"anchor": 27,
+"lead_in": "",
+"comment": "disdaining long-term considerations, like the bishop pair, had its merits. The attack is already highly accelerated.",
+"diagrams": []
+},
+{
+"id": 35,
+"parent": 27,
+"ply": 29,
+"move_number": 14,
+"color": "b",
+"san": "d5",
+"label": "14...d5",
+"uci": "d6d5",
+"from_square": "d6",
+"to_square": "d5",
+"fen": "r2q1rk1/3nbppp/p1b1p3/1p1p2P1/4P2P/4BP2/PPPQN3/2KR1B1R w - - 0 15",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "14...d5",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+44,
+45
+],
+"anchor": 35,
+"lead_in": "",
+"comment": "Immediately attempting to exploit that the knight no longer covers the d5-square. However, Black’s modest development and tactical vulnerability mean that this is ineffective. His position is already unpleasant.\n14...Ne5 15.Nd4 Bb7 16.h5 Rc8, threatening 17...Nxf3, was arguably better. But even here, 17.Qg2! maintains a strong initiative.",
+"diagrams": [
+{
+"page": 2,
+"index": 3,
+"source": "font",
+"confidence": 1.0,
+"confirmed": true,
+"role": "checkpoint"
+}
+]
+},
+{
+"id": 36,
+"parent": 27,
+"ply": 29,
+"move_number": 14,
+"color": "b",
+"san": "Ne5",
+"label": "14...Ne5",
+"uci": "d7e5",
+"from_square": "d7",
+"to_square": "e5",
+"fen": "r2q1rk1/4bppp/p1bpp3/1p2n1P1/4P2P/4BP2/PPPQN3/2KR1B1R w - - 3 15",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "14...Ne5",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+37
+],
+"anchor": 35,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 37,
+"parent": 36,
+"ply": 30,
+"move_number": 15,
+"color": "w",
+"san": "Nd4",
+"label": "15.Nd4",
+"uci": "e2d4",
+"from_square": "e2",
+"to_square": "d4",
+"fen": "r2q1rk1/4bppp/p1bpp3/1p2n1P1/3NP2P/4BP2/PPPQ4/2KR1B1R b - - 4 15",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "15.Nd4",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+38
+],
+"anchor": 35,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 38,
+"parent": 37,
+"ply": 31,
+"move_number": 15,
+"color": "b",
+"san": "Bb7",
+"label": "15...Bb7",
+"uci": "c6b7",
+"from_square": "c6",
+"to_square": "b7",
+"fen": "r2q1rk1/1b2bppp/p2pp3/1p2n1P1/3NP2P/4BP2/PPPQ4/2KR1B1R w - - 5 16",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "Bb7",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+39
+],
+"anchor": 35,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 39,
+"parent": 38,
+"ply": 32,
+"move_number": 16,
+"color": "w",
+"san": "h5",
+"label": "16.h5",
+"uci": "h4h5",
+"from_square": "h4",
+"to_square": "h5",
+"fen": "r2q1rk1/1b2bppp/p2pp3/1p2n1PP/3NP3/4BP2/PPPQ4/2KR1B1R b - - 0 16",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "16.h5",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+40
+],
+"anchor": 35,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 40,
+"parent": 39,
+"ply": 33,
+"move_number": 16,
+"color": "b",
+"san": "Rc8",
+"label": "16...Rc8",
+"uci": "a8c8",
+"from_square": "a8",
+"to_square": "c8",
+"fen": "2rq1rk1/1b2bppp/p2pp3/1p2n1PP/3NP3/4BP2/PPPQ4/2KR1B1R w - - 1 17",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "Rc8",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+43,
+41
+],
+"anchor": 35,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 41,
+"parent": 40,
+"ply": 34,
+"move_number": 17,
+"color": "w",
+"san": "--",
+"label": "17.--",
+"uci": null,
+"from_square": null,
+"to_square": null,
+"fen": "2rq1rk1/1b2bppp/p2pp3/1p2n1PP/3NP3/4BP2/PPPQ4/2KR1B1R b - - 2 17",
+"is_main": false,
+"is_null": true,
+"nag": "",
+"original": "",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+42
+],
+"anchor": 35,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 42,
+"parent": 41,
+"ply": 35,
+"move_number": 17,
+"color": "b",
+"san": "Nxf3",
+"label": "17...Nxf3",
+"uci": "e5f3",
+"from_square": "e5",
+"to_square": "f3",
+"fen": "2rq1rk1/1b2bppp/p2pp3/1p4PP/3NP3/4Bn2/PPPQ4/2KR1B1R w - - 0 18",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "17...Nxf3",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [],
+"anchor": 35,
+"lead_in": "threatening",
+"comment": "was arguably better.",
+"diagrams": []
+},
+{
+"id": 43,
+"parent": 40,
+"ply": 34,
+"move_number": 17,
+"color": "w",
+"san": "Qg2",
+"label": "17.Qg2",
+"uci": "d2g2",
+"from_square": "d2",
+"to_square": "g2",
+"fen": "2rq1rk1/1b2bppp/p2pp3/1p2n1PP/3NP3/4BP2/PPP3Q1/2KR1B1R b - - 2 17",
+"is_main": false,
+"is_null": false,
+"nag": "!",
+"original": "17.Qg2!",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [],
+"anchor": 35,
+"lead_in": "But even here,",
+"comment": "maintains a strong initiative.",
+"diagrams": []
+},
+{
+"id": 44,
+"parent": 35,
+"ply": 30,
+"move_number": 15,
+"color": "w",
+"san": "Nd4",
+"label": "15.Nd4",
+"uci": "e2d4",
+"from_square": "e2",
+"to_square": "d4",
+"fen": "r2q1rk1/3nbppp/p1b1p3/1p1p2P1/3NP2P/4BP2/PPPQ4/2KR1B1R b - - 1 15",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "15.Nd4",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+48
+],
+"anchor": 44,
+"lead_in": "",
+"comment": "More accurate was 15.h5!, so as to meet 15...dxe4? with the crushing 16.h6!, with multiple threats. Especially Qd2-c3!, forking g7 and c6. Black is in deep trouble.",
+"diagrams": []
+},
+{
+"id": 45,
+"parent": 35,
+"ply": 30,
+"move_number": 15,
+"color": "w",
+"san": "h5",
+"label": "15.h5",
+"uci": "h4h5",
+"from_square": "h4",
+"to_square": "h5",
+"fen": "r2q1rk1/3nbppp/p1b1p3/1p1p2PP/4P3/4BP2/PPPQN3/2KR1B1R b - - 0 15",
+"is_main": false,
+"is_null": false,
+"nag": "!",
+"original": "15.h5!",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+46
+],
+"anchor": 44,
+"lead_in": "More accurate was",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 46,
+"parent": 45,
+"ply": 31,
+"move_number": 15,
+"color": "b",
+"san": "dxe4",
+"label": "15...dxe4",
+"uci": "d5e4",
+"from_square": "d5",
+"to_square": "e4",
+"fen": "r2q1rk1/3nbppp/p1b1p3/1p4PP/4p3/4BP2/PPPQN3/2KR1B1R w - - 0 16",
+"is_main": false,
+"is_null": false,
+"nag": "?",
+"original": "15...dxe4?",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+47
+],
+"anchor": 44,
+"lead_in": "so as to meet",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 47,
+"parent": 46,
+"ply": 32,
+"move_number": 16,
+"color": "w",
+"san": "h6",
+"label": "16.h6",
+"uci": "h5h6",
+"from_square": "h5",
+"to_square": "h6",
+"fen": "r2q1rk1/3nbppp/p1b1p2P/1p4P1/4p3/4BP2/PPPQN3/2KR1B1R b - - 0 16",
+"is_main": false,
+"is_null": false,
+"nag": "!",
+"original": "16.h6!",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [],
+"anchor": 44,
+"lead_in": "with the crushing",
+"comment": "with multiple threats. Especially Qd2-c3!, forking g7 and c6. Black is in deep trouble.",
+"diagrams": []
+},
+{
+"id": 48,
+"parent": 44,
+"ply": 31,
+"move_number": 15,
+"color": "b",
+"san": "Bb7",
+"label": "15...Bb7",
+"uci": "c6b7",
+"from_square": "c6",
+"to_square": "b7",
+"fen": "r2q1rk1/1b1nbppp/p3p3/1p1p2P1/3NP2P/4BP2/PPPQ4/2KR1B1R w - - 2 16",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "15...Bb7",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+49,
+50
+],
+"anchor": 48,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 49,
+"parent": 48,
+"ply": 32,
+"move_number": 16,
+"color": "w",
+"san": "Bh3",
+"label": "16.Bh3",
+"uci": "f1h3",
+"from_square": "f1",
+"to_square": "h3",
+"fen": "r2q1rk1/1b1nbppp/p3p3/1p1p2P1/3NP2P/4BP1B/PPPQ4/2KR3R b - - 3 16",
+"is_main": true,
+"is_null": false,
+"nag": "?!",
+"original": "16.Bh3?!",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+55,
+56,
+60
+],
+"anchor": 49,
+"lead_in": "",
+"comment": "Having just mentioned the importance of the c4-square, it should be clear why this move is wrong. But poor strategic decisions are often made, not because of lack of understanding, but because of an inability to calculate correctly.\nIn this case, I failed to see that 16.h5 e5 17.Nf5 d4 could have been well met by 18.Rg1!, with a clear advantage, thanks to a pin down the d-file.",
+"diagrams": [
+{
+"page": 3,
+"index": 1,
+"source": "font",
+"confidence": 1.0,
+"confirmed": true,
+"role": "checkpoint"
+}
+]
+},
+{
+"id": 50,
+"parent": 48,
+"ply": 32,
+"move_number": 16,
+"color": "w",
+"san": "h5",
+"label": "16.h5",
+"uci": "h4h5",
+"from_square": "h4",
+"to_square": "h5",
+"fen": "r2q1rk1/1b1nbppp/p3p3/1p1p2PP/3NP3/4BP2/PPPQ4/2KR1B1R b - - 0 16",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "16.h5",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+51
+],
+"anchor": 49,
+"lead_in": "In this case, I failed to see that",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 51,
+"parent": 50,
+"ply": 33,
+"move_number": 16,
+"color": "b",
+"san": "e5",
+"label": "16...e5",
+"uci": "e6e5",
+"from_square": "e6",
+"to_square": "e5",
+"fen": "r2q1rk1/1b1nbppp/p7/1p1pp1PP/3NP3/4BP2/PPPQ4/2KR1B1R w - - 0 17",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "e5",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+52
+],
+"anchor": 49,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 52,
+"parent": 51,
+"ply": 34,
+"move_number": 17,
+"color": "w",
+"san": "Nf5",
+"label": "17.Nf5",
+"uci": "d4f5",
+"from_square": "d4",
+"to_square": "f5",
+"fen": "r2q1rk1/1b1nbppp/p7/1p1ppNPP/4P3/4BP2/PPPQ4/2KR1B1R b - - 1 17",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "17.Nf5",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+53
+],
+"anchor": 49,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 53,
+"parent": 52,
+"ply": 35,
+"move_number": 17,
+"color": "b",
+"san": "d4",
+"label": "17...d4",
+"uci": "d5d4",
+"from_square": "d5",
+"to_square": "d4",
+"fen": "r2q1rk1/1b1nbppp/p7/1p2pNPP/3pP3/4BP2/PPPQ4/2KR1B1R w - - 0 18",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "d4",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [
+54
+],
+"anchor": 49,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 54,
+"parent": 53,
+"ply": 36,
+"move_number": 18,
+"color": "w",
+"san": "Rg1",
+"label": "18.Rg1",
+"uci": "h1g1",
+"from_square": "h1",
+"to_square": "g1",
+"fen": "r2q1rk1/1b1nbppp/p7/1p2pNPP/3pP3/4BP2/PPPQ4/2KR1BR1 b - - 1 18",
+"is_main": false,
+"is_null": false,
+"nag": "!",
+"original": "18.Rg1!",
+"repaired": false,
+"repair_source": null,
+"page": 2,
+"children": [],
+"anchor": 49,
+"lead_in": "could have been well met by",
+"comment": "with a clear advantage, thanks to a pin down the d-file.",
+"diagrams": []
+},
+{
+"id": 55,
+"parent": 49,
+"ply": 33,
+"move_number": 16,
+"color": "b",
+"san": "Ne5",
+"label": "16...Ne5",
+"uci": "d7e5",
+"from_square": "d7",
+"to_square": "e5",
+"fen": "r2q1rk1/1b2bppp/p3p3/1p1pn1P1/3NP2P/4BP1B/PPPQ4/2KR3R w - - 4 17",
+"is_main": true,
+"is_null": false,
+"nag": "!",
+"original": "16...Ne5!",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+64,
+65
+],
+"anchor": 55,
+"lead_in": "",
+"comment": "Obviously not 16...dxe4? 17.Nxe6 fxe6 18.Qxd7 and Black will lose material.\nAlso after 16...e5? 17.Nf5 d4 18.Bxd4, Black is not long for this world.",
+"diagrams": []
+},
+{
+"id": 56,
+"parent": 49,
+"ply": 33,
+"move_number": 16,
+"color": "b",
+"san": "dxe4",
+"label": "16...dxe4",
+"uci": "d5e4",
+"from_square": "d5",
+"to_square": "e4",
+"fen": "r2q1rk1/1b1nbppp/p3p3/1p4P1/3Np2P/4BP1B/PPPQ4/2KR3R w - - 0 17",
+"is_main": false,
+"is_null": false,
+"nag": "?",
+"original": "16...dxe4?",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+57
+],
+"anchor": 55,
+"lead_in": "Obviously not",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 57,
+"parent": 56,
+"ply": 34,
+"move_number": 17,
+"color": "w",
+"san": "Nxe6",
+"label": "17.Nxe6",
+"uci": "d4e6",
+"from_square": "d4",
+"to_square": "e6",
+"fen": "r2q1rk1/1b1nbppp/p3N3/1p4P1/4p2P/4BP1B/PPPQ4/2KR3R b - - 0 17",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "17.Nxe6",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+58
+],
+"anchor": 55,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 58,
+"parent": 57,
+"ply": 35,
+"move_number": 17,
+"color": "b",
+"san": "fxe6",
+"label": "17...fxe6",
+"uci": "f7e6",
+"from_square": "f7",
+"to_square": "e6",
+"fen": "r2q1rk1/1b1nb1pp/p3p3/1p4P1/4p2P/4BP1B/PPPQ4/2KR3R w - - 0 18",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "fxe6",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+59
+],
+"anchor": 55,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 59,
+"parent": 58,
+"ply": 36,
+"move_number": 18,
+"color": "w",
+"san": "Qxd7",
+"label": "18.Qxd7",
+"uci": "d2d7",
+"from_square": "d2",
+"to_square": "d7",
+"fen": "r2q1rk1/1b1Qb1pp/p3p3/1p4P1/4p2P/4BP1B/PPP5/2KR3R b - - 0 18",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "18.Qxd7",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [],
+"anchor": 55,
+"lead_in": "",
+"comment": "and Black will lose material.",
+"diagrams": []
+},
+{
+"id": 60,
+"parent": 49,
+"ply": 33,
+"move_number": 16,
+"color": "b",
+"san": "e5",
+"label": "16...e5",
+"uci": "e6e5",
+"from_square": "e6",
+"to_square": "e5",
+"fen": "r2q1rk1/1b1nbppp/p7/1p1pp1P1/3NP2P/4BP1B/PPPQ4/2KR3R w - - 0 17",
+"is_main": false,
+"is_null": false,
+"nag": "?",
+"original": "16...e5?",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+61
+],
+"anchor": 55,
+"lead_in": "Also after",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 61,
+"parent": 60,
+"ply": 34,
+"move_number": 17,
+"color": "w",
+"san": "Nf5",
+"label": "17.Nf5",
+"uci": "d4f5",
+"from_square": "d4",
+"to_square": "f5",
+"fen": "r2q1rk1/1b1nbppp/p7/1p1ppNP1/4P2P/4BP1B/PPPQ4/2KR3R b - - 1 17",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "17.Nf5",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+62
+],
+"anchor": 55,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 62,
+"parent": 61,
+"ply": 35,
+"move_number": 17,
+"color": "b",
+"san": "d4",
+"label": "17...d4",
+"uci": "d5d4",
+"from_square": "d5",
+"to_square": "d4",
+"fen": "r2q1rk1/1b1nbppp/p7/1p2pNP1/3pP2P/4BP1B/PPPQ4/2KR3R w - - 0 18",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "d4",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+63
+],
+"anchor": 55,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 63,
+"parent": 62,
+"ply": 36,
+"move_number": 18,
+"color": "w",
+"san": "Bxd4",
+"label": "18.Bxd4",
+"uci": "e3d4",
+"from_square": "e3",
+"to_square": "d4",
+"fen": "r2q1rk1/1b1nbppp/p7/1p2pNP1/3BP2P/5P1B/PPPQ4/2KR3R b - - 0 18",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "18.Bxd4",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [],
+"anchor": 55,
+"lead_in": "",
+"comment": "Black is not long for this world.",
+"diagrams": []
+},
+{
+"id": 64,
+"parent": 55,
+"ply": 34,
+"move_number": 17,
+"color": "w",
+"san": "Qe1",
+"label": "17.Qe1",
+"uci": "d2e1",
+"from_square": "d2",
+"to_square": "e1",
+"fen": "r2q1rk1/1b2bppp/p3p3/1p1pn1P1/3NP2P/4BP1B/PPP5/2KRQ2R b - - 5 17",
+"is_main": true,
+"is_null": false,
+"nag": "?!",
+"original": "17.Qe1?!",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+66,
+67
+],
+"anchor": 64,
+"lead_in": "",
+"comment": "The stronger 17.f4 would have reduced Black’s options.",
+"diagrams": []
+},
+{
+"id": 65,
+"parent": 55,
+"ply": 34,
+"move_number": 17,
+"color": "w",
+"san": "f4",
+"label": "17.f4",
+"uci": "f3f4",
+"from_square": "f3",
+"to_square": "f4",
+"fen": "r2q1rk1/1b2bppp/p3p3/1p1pn1P1/3NPP1P/4B2B/PPPQ4/2KR3R b - - 0 17",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "17.f4",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [],
+"anchor": 64,
+"lead_in": "The stronger",
+"comment": "would have reduced Black’s options.",
+"diagrams": []
+},
+{
+"id": 66,
+"parent": 64,
+"ply": 35,
+"move_number": 17,
+"color": "b",
+"san": "Nc4",
+"label": "17...Nc4",
+"uci": "e5c4",
+"from_square": "e5",
+"to_square": "c4",
+"fen": "r2q1rk1/1b2bppp/p3p3/1p1p2P1/2nNP2P/4BP1B/PPP5/2KRQ2R w - - 6 18",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "17...Nc4",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+79
+],
+"anchor": 66,
+"lead_in": "",
+"comment": "The easiest path to equality lay in 17...Bc5! 18.f4 Bxd4 19.Bxd4 Nf3 20.Qe3 Nxd4 21.Rxd4 Qa5 22.a3 dxe4 23.Bg2 and Black has been allowed to solve his problems.",
+"diagrams": []
+},
+{
+"id": 67,
+"parent": 64,
+"ply": 35,
+"move_number": 17,
+"color": "b",
+"san": "Bc5",
+"label": "17...Bc5",
+"uci": "e7c5",
+"from_square": "e7",
+"to_square": "c5",
+"fen": "r2q1rk1/1b3ppp/p3p3/1pbpn1P1/3NP2P/4BP1B/PPP5/2KRQ2R w - - 6 18",
+"is_main": false,
+"is_null": false,
+"nag": "!",
+"original": "17...Bc5!",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+68
+],
+"anchor": 66,
+"lead_in": "The easiest path to equality lay in",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 68,
+"parent": 67,
+"ply": 36,
+"move_number": 18,
+"color": "w",
+"san": "f4",
+"label": "18.f4",
+"uci": "f3f4",
+"from_square": "f3",
+"to_square": "f4",
+"fen": "r2q1rk1/1b3ppp/p3p3/1pbpn1P1/3NPP1P/4B2B/PPP5/2KRQ2R b - - 0 18",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "18.f4",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+69
+],
+"anchor": 66,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 69,
+"parent": 68,
+"ply": 37,
+"move_number": 18,
+"color": "b",
+"san": "Bxd4",
+"label": "18...Bxd4",
+"uci": "c5d4",
+"from_square": "c5",
+"to_square": "d4",
+"fen": "r2q1rk1/1b3ppp/p3p3/1p1pn1P1/3bPP1P/4B2B/PPP5/2KRQ2R w - - 0 19",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "Bxd4",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+70
+],
+"anchor": 66,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 70,
+"parent": 69,
+"ply": 38,
+"move_number": 19,
+"color": "w",
+"san": "Bxd4",
+"label": "19.Bxd4",
+"uci": "e3d4",
+"from_square": "e3",
+"to_square": "d4",
+"fen": "r2q1rk1/1b3ppp/p3p3/1p1pn1P1/3BPP1P/7B/PPP5/2KRQ2R b - - 0 19",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "19.Bxd4",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+71
+],
+"anchor": 66,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 71,
+"parent": 70,
+"ply": 39,
+"move_number": 19,
+"color": "b",
+"san": "Nf3",
+"label": "19...Nf3",
+"uci": "e5f3",
+"from_square": "e5",
+"to_square": "f3",
+"fen": "r2q1rk1/1b3ppp/p3p3/1p1p2P1/3BPP1P/5n1B/PPP5/2KRQ2R w - - 1 20",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "Nf3",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+72
+],
+"anchor": 66,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 72,
+"parent": 71,
+"ply": 40,
+"move_number": 20,
+"color": "w",
+"san": "Qe3",
+"label": "20.Qe3",
+"uci": "e1e3",
+"from_square": "e1",
+"to_square": "e3",
+"fen": "r2q1rk1/1b3ppp/p3p3/1p1p2P1/3BPP1P/4Qn1B/PPP5/2KR3R b - - 2 20",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "20.Qe3",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+73
+],
+"anchor": 66,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 73,
+"parent": 72,
+"ply": 41,
+"move_number": 20,
+"color": "b",
+"san": "Nxd4",
+"label": "20...Nxd4",
+"uci": "f3d4",
+"from_square": "f3",
+"to_square": "d4",
+"fen": "r2q1rk1/1b3ppp/p3p3/1p1p2P1/3nPP1P/4Q2B/PPP5/2KR3R w - - 0 21",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "Nxd4",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+74
+],
+"anchor": 66,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 74,
+"parent": 73,
+"ply": 42,
+"move_number": 21,
+"color": "w",
+"san": "Rxd4",
+"label": "21.Rxd4",
+"uci": "d1d4",
+"from_square": "d1",
+"to_square": "d4",
+"fen": "r2q1rk1/1b3ppp/p3p3/1p1p2P1/3RPP1P/4Q2B/PPP5/2K4R b - - 0 21",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "21.Rxd4",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+75
+],
+"anchor": 66,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 75,
+"parent": 74,
+"ply": 43,
+"move_number": 21,
+"color": "b",
+"san": "Qa5",
+"label": "21...Qa5",
+"uci": "d8a5",
+"from_square": "d8",
+"to_square": "a5",
+"fen": "r4rk1/1b3ppp/p3p3/qp1p2P1/3RPP1P/4Q2B/PPP5/2K4R w - - 1 22",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "Qa5",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+76
+],
+"anchor": 66,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 76,
+"parent": 75,
+"ply": 44,
+"move_number": 22,
+"color": "w",
+"san": "a3",
+"label": "22.a3",
+"uci": "a2a3",
+"from_square": "a2",
+"to_square": "a3",
+"fen": "r4rk1/1b3ppp/p3p3/qp1p2P1/3RPP1P/P3Q2B/1PP5/2K4R b - - 0 22",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "22.a3",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+77
+],
+"anchor": 66,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 77,
+"parent": 76,
+"ply": 45,
+"move_number": 22,
+"color": "b",
+"san": "dxe4",
+"label": "22...dxe4",
+"uci": "d5e4",
+"from_square": "d5",
+"to_square": "e4",
+"fen": "r4rk1/1b3ppp/p3p3/qp4P1/3RpP1P/P3Q2B/1PP5/2K4R w - - 0 23",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "dxe4",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+78
+],
+"anchor": 66,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 78,
+"parent": 77,
+"ply": 46,
+"move_number": 23,
+"color": "w",
+"san": "Bg2",
+"label": "23.Bg2",
+"uci": "h3g2",
+"from_square": "h3",
+"to_square": "g2",
+"fen": "r4rk1/1b3ppp/p3p3/qp4P1/3RpP1P/P3Q3/1PP3B1/2K4R b - - 1 23",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "23.Bg2",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [],
+"anchor": 66,
+"lead_in": "",
+"comment": "and Black has been allowed to solve his problems.",
+"diagrams": []
+},
+{
+"id": 79,
+"parent": 66,
+"ply": 36,
+"move_number": 18,
+"color": "w",
+"san": "f4",
+"label": "18.f4",
+"uci": "f3f4",
+"from_square": "f3",
+"to_square": "f4",
+"fen": "r2q1rk1/1b2bppp/p3p3/1p1p2P1/2nNPP1P/4B2B/PPP5/2KRQ2R b - - 0 18",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "18.f4",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+80
+],
+"anchor": 79,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 80,
+"parent": 79,
+"ply": 37,
+"move_number": 18,
+"color": "b",
+"san": "Nxe3",
+"label": "18...Nxe3",
+"uci": "c4e3",
+"from_square": "c4",
+"to_square": "e3",
+"fen": "r2q1rk1/1b2bppp/p3p3/1p1p2P1/3NPP1P/4n2B/PPP5/2KRQ2R w - - 0 19",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "Nxe3",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+81
+],
+"anchor": 80,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 81,
+"parent": 80,
+"ply": 38,
+"move_number": 19,
+"color": "w",
+"san": "Qxe3",
+"label": "19.Qxe3",
+"uci": "e1e3",
+"from_square": "e1",
+"to_square": "e3",
+"fen": "r2q1rk1/1b2bppp/p3p3/1p1p2P1/3NPP1P/4Q2B/PPP5/2KR3R b - - 0 19",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "19.Qxe3",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+82,
+83
+],
+"anchor": 81,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 82,
+"parent": 81,
+"ply": 39,
+"move_number": 19,
+"color": "b",
+"san": "Qa5",
+"label": "19...Qa5",
+"uci": "d8a5",
+"from_square": "d8",
+"to_square": "a5",
+"fen": "r4rk1/1b2bppp/p3p3/qp1p2P1/3NPP1P/4Q2B/PPP5/2KR3R w - - 1 20",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "Qa5",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+87
+],
+"anchor": 82,
+"lead_in": "",
+"comment": "I thought this move was inaccurate at the time, but it is perfectly playable, and indeed best.\nA less precarious practical alternative is 19...Qb6 20.e5 Bc5 with chances both ways. White may also try 20.g6!?, but the outcome is not very clear.",
+"diagrams": []
+},
+{
+"id": 83,
+"parent": 81,
+"ply": 39,
+"move_number": 19,
+"color": "b",
+"san": "Qb6",
+"label": "19...Qb6",
+"uci": "d8b6",
+"from_square": "d8",
+"to_square": "b6",
+"fen": "r4rk1/1b2bppp/pq2p3/1p1p2P1/3NPP1P/4Q2B/PPP5/2KR3R w - - 1 20",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "19...Qb6",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+84,
+86
+],
+"anchor": 82,
+"lead_in": "A less precarious practical alternative is",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 84,
+"parent": 83,
+"ply": 40,
+"move_number": 20,
+"color": "w",
+"san": "e5",
+"label": "20.e5",
+"uci": "e4e5",
+"from_square": "e4",
+"to_square": "e5",
+"fen": "r4rk1/1b2bppp/pq2p3/1p1pP1P1/3N1P1P/4Q2B/PPP5/2KR3R b - - 0 20",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "20.e5",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+85
+],
+"anchor": 82,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 85,
+"parent": 84,
+"ply": 41,
+"move_number": 20,
+"color": "b",
+"san": "Bc5",
+"label": "20...Bc5",
+"uci": "e7c5",
+"from_square": "e7",
+"to_square": "c5",
+"fen": "r4rk1/1b3ppp/pq2p3/1pbpP1P1/3N1P1P/4Q2B/PPP5/2KR3R w - - 1 21",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "Bc5",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [],
+"anchor": 82,
+"lead_in": "",
+"comment": "with chances both ways.",
+"diagrams": []
+},
+{
+"id": 86,
+"parent": 83,
+"ply": 40,
+"move_number": 20,
+"color": "w",
+"san": "g6",
+"label": "20.g6",
+"uci": "g5g6",
+"from_square": "g5",
+"to_square": "g6",
+"fen": "r4rk1/1b2bppp/pq2p1P1/1p1p4/3NPP1P/4Q2B/PPP5/2KR3R b - - 0 20",
+"is_main": false,
+"is_null": false,
+"nag": "!?",
+"original": "20.g6!?",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [],
+"anchor": 82,
+"lead_in": "White may also try",
+"comment": "but the outcome is not very clear.",
+"diagrams": []
+},
+{
+"id": 87,
+"parent": 82,
+"ply": 40,
+"move_number": 20,
+"color": "w",
+"san": "Kb1",
+"label": "20.Kb1",
+"uci": "c1b1",
+"from_square": "c1",
+"to_square": "b1",
+"fen": "r4rk1/1b2bppp/p3p3/qp1p2P1/3NPP1P/4Q2B/PPP5/1K1R3R b - - 2 20",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "20.Kb1",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+88,
+89
+],
+"anchor": 87,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 88,
+"parent": 87,
+"ply": 41,
+"move_number": 20,
+"color": "b",
+"san": "dxe4",
+"label": "20...dxe4",
+"uci": "d5e4",
+"from_square": "d5",
+"to_square": "e4",
+"fen": "r4rk1/1b2bppp/p3p3/qp4P1/3NpP1P/4Q2B/PPP5/1K1R3R w - - 0 21",
+"is_main": true,
+"is_null": false,
+"nag": "",
+"original": "dxe4",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+90
+],
+"anchor": 88,
+"lead_in": "",
+"comment": "The consistent continuation. 20...Qb6 just loses a tempo compared to the previous line.\nWhite’s pieces are ready. It is time to roll the dice.",
+"diagrams": [
+{
+"page": 3,
+"index": 2,
+"source": "font",
+"confidence": 1.0,
+"confirmed": true,
+"role": "checkpoint"
+}
+]
+},
+{
+"id": 89,
+"parent": 87,
+"ply": 41,
+"move_number": 20,
+"color": "b",
+"san": "Qb6",
+"label": "20...Qb6",
+"uci": "a5b6",
+"from_square": "a5",
+"to_square": "b6",
+"fen": "r4rk1/1b2bppp/pq2p3/1p1p2P1/3NPP1P/4Q2B/PPP5/1K1R3R w - - 3 21",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "20...Qb6",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [],
+"anchor": 88,
+"lead_in": "",
+"comment": "just loses a tempo compared to the previous line.",
+"diagrams": []
+},
+{
+"id": 90,
+"parent": 88,
+"ply": 42,
+"move_number": 21,
+"color": "w",
+"san": "Nxe6",
+"label": "21.Nxe6",
+"uci": "d4e6",
+"from_square": "d4",
+"to_square": "e6",
+"fen": "r4rk1/1b2bppp/p3N3/qp4P1/4pP1P/4Q2B/PPP5/1K1R3R b - - 0 21",
+"is_main": true,
+"is_null": false,
+"nag": "!",
+"original": "21.Nxe6!",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+91,
+92
+],
+"anchor": 90,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 91,
+"parent": 90,
+"ply": 43,
+"move_number": 21,
+"color": "b",
+"san": "Rfe8",
+"label": "21...Rfe8",
+"uci": "f8e8",
+"from_square": "f8",
+"to_square": "e8",
+"fen": "r3r1k1/1b2bppp/p3N3/qp4P1/4pP1P/4Q2B/PPP5/1K1R3R w - - 1 22",
+"is_main": true,
+"is_null": false,
+"nag": "?",
+"original": "Rfe8?",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [],
+"anchor": 91,
+"lead_in": "",
+"comment": "This wildly optimistic move is absolutely fatal. By now, however, Black’s path to any sort of safety is extremely narrow, and neither of us saw it.\nAfter the obvious 21...fxe6 22.Bxe6+ Kh8 23.Rd7, comes the crossroad:\na) The first idea to calculate is: 23...Bc8 24.Rxe7",
+"diagrams": []
+},
+{
+"id": 92,
+"parent": 90,
+"ply": 43,
+"move_number": 21,
+"color": "b",
+"san": "fxe6",
+"label": "21...fxe6",
+"uci": "f7e6",
+"from_square": "f7",
+"to_square": "e6",
+"fen": "r4rk1/1b2b1pp/p3p3/qp4P1/4pP1P/4Q2B/PPP5/1K1R3R w - - 0 22",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "21...fxe6",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+93
+],
+"anchor": 91,
+"lead_in": "After the obvious",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 93,
+"parent": 92,
+"ply": 44,
+"move_number": 22,
+"color": "w",
+"san": "Bxe6+",
+"label": "22.Bxe6+",
+"uci": "h3e6",
+"from_square": "h3",
+"to_square": "e6",
+"fen": "r4rk1/1b2b1pp/p3B3/qp4P1/4pP1P/4Q3/PPP5/1K1R3R b - - 0 22",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "22.Bxe6+",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+94
+],
+"anchor": 91,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 94,
+"parent": 93,
+"ply": 45,
+"move_number": 22,
+"color": "b",
+"san": "Kh8",
+"label": "22...Kh8",
+"uci": "g8h8",
+"from_square": "g8",
+"to_square": "h8",
+"fen": "r4r1k/1b2b1pp/p3B3/qp4P1/4pP1P/4Q3/PPP5/1K1R3R w - - 1 23",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "Kh8",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+95
+],
+"anchor": 91,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 95,
+"parent": 94,
+"ply": 46,
+"move_number": 23,
+"color": "w",
+"san": "Rd7",
+"label": "23.Rd7",
+"uci": "d1d7",
+"from_square": "d1",
+"to_square": "d7",
+"fen": "r4r1k/1b1Rb1pp/p3B3/qp4P1/4pP1P/4Q3/PPP5/1K5R b - - 2 23",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "23.Rd7",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+96
+],
+"anchor": 91,
+"lead_in": "",
+"comment": "comes the crossroad:",
+"diagrams": [
+{
+"page": 3,
+"index": 3,
+"source": "font",
+"confidence": 1.0,
+"confirmed": true,
+"role": "checkpoint"
+}
+]
+},
+{
+"id": 96,
+"parent": 95,
+"ply": 47,
+"move_number": 23,
+"color": "b",
+"san": "Bc8",
+"label": "23...Bc8",
+"uci": "b7c8",
+"from_square": "b7",
+"to_square": "c8",
+"fen": "r1b2r1k/3Rb1pp/p3B3/qp4P1/4pP1P/4Q3/PPP5/1K5R w - - 3 24",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "23...Bc8",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [
+97
+],
+"anchor": 91,
+"lead_in": "a) The first idea to calculate is:",
+"comment": "",
+"diagrams": []
+},
+{
+"id": 97,
+"parent": 96,
+"ply": 48,
+"move_number": 24,
+"color": "w",
+"san": "Rxe7",
+"label": "24.Rxe7",
+"uci": "d7e7",
+"from_square": "d7",
+"to_square": "e7",
+"fen": "r1b2r1k/4R1pp/p3B3/qp4P1/4pP1P/4Q3/PPP5/1K5R b - - 0 24",
+"is_main": false,
+"is_null": false,
+"nag": "",
+"original": "24.Rxe7",
+"repaired": false,
+"repair_source": null,
+"page": 3,
+"children": [],
+"anchor": 91,
+"lead_in": "",
+"comment": "",
+"diagrams": []
+}
+],
+"content": [
+{
+"type": "text",
+"text": "It was my second occasion to be facing Ljubo in just a few weeks – this time with colours reversed. I was buoyed by my previous win. I had suffered at his hands as a teenager, when starting my international career, but henceforth felt I could face him with confidence."
+},
+{
+"type": "break",
+"page": 1
+},
+{
+"type": "move",
+"text": "1.e4",
+"node": 1
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "c5",
+"node": 2
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "2.Nf3",
+"node": 3
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "d6",
+"node": 4
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "3.d4",
+"node": 5
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "cxd4",
+"node": 6
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "4.Nxd4",
+"node": 7
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Nf6",
+"node": 8
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "5.Nc3",
+"node": 9
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "a6",
+"node": 10
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "6.Be3",
+"node": 11
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "e6",
+"node": 12
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "7.f3",
+"node": 13
+},
+{
+"type": "break",
+"page": 1
+},
+{
+"type": "diagram",
+"node": 13,
+"fen": "rnbqkb1r/1p3ppp/p2ppn2/8/3NP3/2N1BP2/PPP3PP/R2QKB1R b KQkq - 0 7",
+"active_color": "b",
+"page": 1,
+"index": 1,
+"role": "checkpoint",
+"confirmed": true,
+"source": "font",
+"confidence": 1.0
+},
+{
+"type": "text",
+"text": "Given that I had defeated Garry Kasparov just two months earlier with the same variation, which later became known as the English Attack, it was understandable that I should wish to try it again."
+},
+{
+"type": "break",
+"page": 1
+},
+{
+"type": "move",
+"text": "7...Be7",
+"node": 14
+},
+{
+"type": "break",
+"page": 1
+},
+{
+"type": "text",
+"text": "This is not the place to give a modern theoretical survey of a line which was then very much in its infancy. Suffice it to say that the plan adopted by Ljubojevic – castling short and thereby presenting a clear object of attack – is over-committal."
+},
+{
+"type": "break",
+"page": 1
+},
+{
+"type": "text",
+"text": "Experience has demonstrated it is more flexible to first expand on the queenside, oft combined with a counter-strike in the centre (e.g. ...b5-b4 followed by ...d6-d5), and also more effective."
+},
+{
+"type": "break",
+"page": 1
+},
+{
+"type": "move",
+"text": "8.Qd2",
+"node": 15
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "b5",
+"node": 16
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "9.g4",
+"node": 17
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Bb7",
+"node": 18
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "10.O-O-O",
+"node": 19
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "O-O",
+"node": 20
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "11.h4",
+"node": 21
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Nc6",
+"node": 22
+},
+{
+"type": "break",
+"page": 1
+},
+{
+"type": "diagram",
+"node": 22,
+"fen": "r2q1rk1/1b2bppp/p1nppn2/1p6/3NP1PP/2N1BP2/PPPQ4/2KR1B1R w - - 1 12",
+"active_color": "w",
+"page": 2,
+"index": 1,
+"role": "checkpoint",
+"confirmed": true,
+"source": "font",
+"confidence": 1.0
+},
+{
+"type": "move",
+"text": "12.Nxc6!",
+"node": 23
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "text",
+"text": "An important decision, thwarting, for the moment, one of Black’s main plans, which is to bring the knight to c4, via e5 or b6. If left there unmolested, Black’s attack often assumes alarming proportions with great alacrity."
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "move",
+"text": "12...Bxc6",
+"node": 24
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "13.g5",
+"node": 25
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Nd7",
+"node": 26
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "14.Ne2!?",
+"node": 27
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "text",
+"text": "A prepared novelty – John Nunn’s suggestion, if I recall – and a pretty good one at that. From d4 the white knight performs multiple functions: defending f3 while attacking c6 and probing e6."
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "text",
+"text": "But it is by no means the only way to proceed. Even the crude: "
+},
+{
+"type": "move",
+"text": "14.h5",
+"node": 28
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Ne5",
+"node": 29
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "15.f4",
+"node": 30
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Ng4",
+"node": 31
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "diagram",
+"node": 31,
+"fen": "r2q1rk1/4bppp/p1bpp3/1p4PP/4PPn1/2N1B3/PPPQ4/2KR1B1R w - - 1 16",
+"active_color": "w",
+"page": 2,
+"index": 2,
+"role": "checkpoint",
+"confirmed": true,
+"source": "font",
+"confidence": 1.0
+},
+{
+"type": "move",
+"text": "16.Rg1",
+"node": 32
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Nxe3",
+"node": 33
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "17.Qxe3",
+"node": 34
+},
+{
+"type": "text",
+"text": ", disdaining long-term considerations, like the bishop pair, had its merits. The attack is already highly accelerated."
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "text",
+"text": "In the long term, Black may very well be unable to enjoy his bishops, on account of being dead."
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "move",
+"text": "14...d5",
+"node": 35
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "text",
+"text": "Immediately attempting to exploit that the knight no longer covers the d5-square. However, Black’s modest development and tactical vulnerability mean that this is ineffective. His position is already unpleasant."
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "move",
+"text": "14...Ne5",
+"node": 36
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "15.Nd4",
+"node": 37
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Bb7",
+"node": 38
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "16.h5",
+"node": 39
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Rc8",
+"node": 40
+},
+{
+"type": "text",
+"text": ", threatening "
+},
+{
+"type": "move",
+"text": "17...Nxf3",
+"node": 42
+},
+{
+"type": "text",
+"text": ", was arguably better. But even here, "
+},
+{
+"type": "move",
+"text": "17.Qg2!",
+"node": 43
+},
+{
+"type": "text",
+"text": " maintains a strong initiative."
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "diagram",
+"node": 35,
+"fen": "r2q1rk1/3nbppp/p1b1p3/1p1p2P1/4P2P/4BP2/PPPQN3/2KR1B1R w - - 0 15",
+"active_color": "w",
+"page": 2,
+"index": 3,
+"role": "checkpoint",
+"confirmed": true,
+"source": "font",
+"confidence": 1.0
+},
+{
+"type": "move",
+"text": "15.Nd4",
+"node": 44
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "text",
+"text": "More accurate was "
+},
+{
+"type": "move",
+"text": "15.h5!",
+"node": 45
+},
+{
+"type": "text",
+"text": ", so as to meet "
+},
+{
+"type": "move",
+"text": "15...dxe4?",
+"node": 46
+},
+{
+"type": "text",
+"text": " with the crushing "
+},
+{
+"type": "move",
+"text": "16.h6!",
+"node": 47
+},
+{
+"type": "text",
+"text": ", with multiple threats. Especially Qd2-c3!, forking g7 and c6. Black is in deep trouble."
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "move",
+"text": "15...Bb7",
+"node": 48
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "16.Bh3?!",
+"node": 49
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "text",
+"text": "Having just mentioned the importance of the c4-square, it should be clear why this move is wrong. But poor strategic decisions are often made, not because of lack of understanding, but because of an inability to calculate correctly."
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "text",
+"text": "In this case, I failed to see that "
+},
+{
+"type": "move",
+"text": "16.h5",
+"node": 50
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "e5",
+"node": 51
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "17.Nf5",
+"node": 52
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "d4",
+"node": 53
+},
+{
+"type": "text",
+"text": " could have been well met by "
+},
+{
+"type": "move",
+"text": "18.Rg1!",
+"node": 54
+},
+{
+"type": "text",
+"text": ", with a clear advantage, thanks to a pin down the d-file."
+},
+{
+"type": "break",
+"page": 2
+},
+{
+"type": "diagram",
+"node": 49,
+"fen": "r2q1rk1/1b1nbppp/p3p3/1p1p2P1/3NP2P/4BP1B/PPPQ4/2KR3R b - - 3 16",
+"active_color": "b",
+"page": 3,
+"index": 1,
+"role": "checkpoint",
+"confirmed": true,
+"source": "font",
+"confidence": 1.0
+},
+{
+"type": "move",
+"text": "16...Ne5!",
+"node": 55
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "text",
+"text": "Obviously not "
+},
+{
+"type": "move",
+"text": "16...dxe4?",
+"node": 56
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "17.Nxe6",
+"node": 57
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "fxe6",
+"node": 58
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "18.Qxd7",
+"node": 59
+},
+{
+"type": "text",
+"text": " and Black will lose material."
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "text",
+"text": "Also after "
+},
+{
+"type": "move",
+"text": "16...e5?",
+"node": 60
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "17.Nf5",
+"node": 61
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "d4",
+"node": 62
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "18.Bxd4",
+"node": 63
+},
+{
+"type": "text",
+"text": ", Black is not long for this world."
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "move",
+"text": "17.Qe1?!",
+"node": 64
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "text",
+"text": "The stronger "
+},
+{
+"type": "move",
+"text": "17.f4",
+"node": 65
+},
+{
+"type": "text",
+"text": " would have reduced Black’s options."
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "move",
+"text": "17...Nc4",
+"node": 66
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "text",
+"text": "The easiest path to equality lay in "
+},
+{
+"type": "move",
+"text": "17...Bc5!",
+"node": 67
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "18.f4",
+"node": 68
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Bxd4",
+"node": 69
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "19.Bxd4",
+"node": 70
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Nf3",
+"node": 71
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "20.Qe3",
+"node": 72
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Nxd4",
+"node": 73
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "21.Rxd4",
+"node": 74
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Qa5",
+"node": 75
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "22.a3",
+"node": 76
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "dxe4",
+"node": 77
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "23.Bg2",
+"node": 78
+},
+{
+"type": "text",
+"text": " and Black has been allowed to solve his problems."
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "move",
+"text": "18.f4",
+"node": 79
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Nxe3",
+"node": 80
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "19.Qxe3",
+"node": 81
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Qa5",
+"node": 82
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "text",
+"text": "I thought this move was inaccurate at the time, but it is perfectly playable, and indeed best."
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "text",
+"text": "A less precarious practical alternative is "
+},
+{
+"type": "move",
+"text": "19...Qb6",
+"node": 83
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "20.e5",
+"node": 84
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Bc5",
+"node": 85
+},
+{
+"type": "text",
+"text": " with chances both ways. White may also try "
+},
+{
+"type": "move",
+"text": "20.g6!?",
+"node": 86
+},
+{
+"type": "text",
+"text": ", but the outcome is not very clear."
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "move",
+"text": "20.Kb1",
+"node": 87
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "dxe4",
+"node": 88
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "text",
+"text": "The consistent continuation. "
+},
+{
+"type": "move",
+"text": "20...Qb6",
+"node": 89
+},
+{
+"type": "text",
+"text": " just loses a tempo compared to the previous line."
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "diagram",
+"node": 88,
+"fen": "r4rk1/1b2bppp/p3p3/qp4P1/3NpP1P/4Q2B/PPP5/1K1R3R w - - 0 21",
+"active_color": "w",
+"page": 3,
+"index": 2,
+"role": "checkpoint",
+"confirmed": true,
+"source": "font",
+"confidence": 1.0
+},
+{
+"type": "text",
+"text": "White’s pieces are ready. It is time to roll the dice."
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "move",
+"text": "21.Nxe6!",
+"node": 90
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Rfe8?",
+"node": 91
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "text",
+"text": "This wildly optimistic move is absolutely fatal. By now, however, Black’s path to any sort of safety is extremely narrow, and neither of us saw it."
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "text",
+"text": "After the obvious "
+},
+{
+"type": "move",
+"text": "21...fxe6",
+"node": 92
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "22.Bxe6+",
+"node": 93
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "Kh8",
+"node": 94
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "23.Rd7",
+"node": 95
+},
+{
+"type": "text",
+"text": ", comes the crossroad:"
+},
+{
+"type": "break",
+"page": 3
+},
+{
+"type": "diagram",
+"node": 95,
+"fen": "r4r1k/1b1Rb1pp/p3B3/qp4P1/4pP1P/4Q3/PPP5/1K5R b - - 2 23",
+"active_color": "b",
+"page": 3,
+"index": 3,
+"role": "checkpoint",
+"confirmed": true,
+"source": "font",
+"confidence": 1.0
+},
+{
+"type": "text",
+"text": "a) The first idea to calculate is: "
+},
+{
+"type": "move",
+"text": "23...Bc8",
+"node": 96
+},
+{
+"type": "text",
+"text": " "
+},
+{
+"type": "move",
+"text": "24.Rxe7",
+"node": 97
+},
+{
+"type": "break",
+"page": 3
+}
+],
+"unresolved": [],
+"stats": {
+"moves_in_text": 96,
+"moves_placed": 96,
+"unplaced": 0,
+"main_moves": 42,
+"variation_moves": 54,
+"repaired": 0,
+"diagrams": 7,
+"diagrams_confirmed": 7
+}
+}
+],
+"positions": [
+{
+"page": 1,
+"diagramindex": 1,
+"fen": "rnbqkb1r/1p3ppp/p2ppn2/8/3NP3/2N1BP2/PPP3PP/R2QKB1R b KQkq - 0 7",
+"confidence": 1.0,
+"annotation": "Given that I had defeated Garry Kasparov just two months earlier with the same variation, which later became known as the English Attack, it was understandable that I should wish to try it again.",
+"relation": "new",
+"chapter_title": "Nigel Short – Ljubomir Ljubojevic",
+"moves": [
+"Be7",
+"Qd2",
+"b5",
+"g4",
+"Bb7",
+"O-O-O",
+"O-O",
+"h4",
+"Nc6"
+],
+"main_line": {
+"moves": [
+{
+"san": "Be7",
+"original": "7...Be7",
+"validated": true,
+"repaired": false,
+"comment": "This is not the place to give a modern theoretical survey of a line which was then very much in its infancy. Suffice it to say that the plan adopted by Ljubojevic – castling short and thereby presenting a clear object of attack – is over-committal.\nExperience has demonstrated it is more flexible to first expand on the queenside, oft combined with a counter-strike in the centre (e.g. ...b5-b4 followed by ...d6-d5), and also more effective."
+},
+{
+"san": "Qd2",
+"original": "8.Qd2",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "b5",
+"original": "b5",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "g4",
+"original": "9.g4",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "Bb7",
+"original": "Bb7",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "O-O-O",
+"original": "10.O-O-O",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "O-O",
+"original": "O-O",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "h4",
+"original": "11.h4",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "Nc6",
+"original": "Nc6",
+"validated": true,
+"repaired": false,
+"comment": null
+}
+],
+"fen_confirmed": true
+},
+"variations": [],
+"continuity": "full",
+"gap_reason": null,
+"active_color": "b",
+"fen_confirmed": true
+},
+{
+"page": 2,
+"diagramindex": 1,
+"fen": "r2q1rk1/1b2bppp/p1nppn2/1p6/3NP1PP/2N1BP2/PPPQ4/2KR1B1R w - - 1 12",
+"confidence": 1.0,
+"annotation": null,
+"relation": "new",
+"chapter_title": "Nigel Short – Ljubomir Ljubojevic",
+"moves": [
+"Nxc6",
+"Bxc6",
+"g5",
+"Nd7",
+"Ne2",
+"d5"
+],
+"main_line": {
+"moves": [
+{
+"san": "Nxc6",
+"original": "12.Nxc6!",
+"validated": true,
+"repaired": false,
+"comment": "An important decision, thwarting, for the moment, one of Black’s main plans, which is to bring the knight to c4, via e5 or b6. If left there unmolested, Black’s attack often assumes alarming proportions with great alacrity."
+},
+{
+"san": "Bxc6",
+"original": "12...Bxc6",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "g5",
+"original": "13.g5",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "Nd7",
+"original": "Nd7",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "Ne2",
+"original": "14.Ne2!?",
+"validated": true,
+"repaired": false,
+"comment": "A prepared novelty – John Nunn’s suggestion, if I recall – and a pretty good one at that. From d4 the white knight performs multiple functions: defending f3 while attacking c6 and probing e6.\nBut it is by no means the only way to proceed. Even the crude: 14.h5 Ne5 15.f4 Ng4\n16.Rg1 Nxe3 17.Qxe3, disdaining long-term considerations, like the bishop pair, had its merits. The attack is already highly accelerated.\nIn the long term, Black may very well be unable to enjoy his bishops, on account of being dead."
+},
+{
+"san": "d5",
+"original": "14...d5",
+"validated": true,
+"repaired": false,
+"comment": "Immediately attempting to exploit that the knight no longer covers the d5-square. However, Black’s modest development and tactical vulnerability mean that this is ineffective. His position is already unpleasant.\n14...Ne5 15.Nd4 Bb7 16.h5 Rc8, threatening 17...Nxf3, was arguably better. But even here, 17.Qg2! maintains a strong initiative."
+}
+],
+"fen_confirmed": true
+},
+"variations": [
+{
+"at_move_index": 4,
+"trigger_move": "Ne2",
+"moves": [
+"h5",
+"Ne5",
+"f4",
+"Ng4",
+"Rg1",
+"Nxe3",
+"Qxe3"
+],
+"note": "Even the crude: … disdaining long-term considerations, like the bishop pair, had its merits. The attack is already highly accelerated.",
+"validated": true
+},
+{
+"at_move_index": 5,
+"trigger_move": "d5",
+"moves": [
+"Ne5",
+"Nd4",
+"Bb7",
+"h5",
+"Rc8",
+"Qg2"
+],
+"note": "maintains a strong initiative.",
+"validated": true
+}
+],
+"continuity": "full",
+"gap_reason": null,
+"active_color": "w",
+"fen_confirmed": true
+},
+{
+"page": 2,
+"diagramindex": 2,
+"fen": "r2q1rk1/4bppp/p1bpp3/1p4PP/4PPn1/2N1B3/PPPQ4/2KR1B1R w - - 1 16",
+"confidence": 1.0,
+"annotation": null,
+"relation": "new",
+"chapter_title": "Nigel Short – Ljubomir Ljubojevic",
+"moves": [
+"Rg1",
+"Nxe3",
+"Qxe3"
+],
+"main_line": {
+"moves": [
+{
+"san": "Rg1",
+"original": "16.Rg1",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "Nxe3",
+"original": "Nxe3",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "Qxe3",
+"original": "17.Qxe3",
+"validated": true,
+"repaired": false,
+"comment": "disdaining long-term considerations, like the bishop pair, had its merits. The attack is already highly accelerated."
+}
+],
+"fen_confirmed": true
+},
+"variations": [],
+"continuity": "full",
+"gap_reason": null,
+"active_color": "w",
+"fen_confirmed": true
+},
+{
+"page": 2,
+"diagramindex": 3,
+"fen": "r2q1rk1/3nbppp/p1b1p3/1p1p2P1/4P2P/4BP2/PPPQN3/2KR1B1R w - - 0 15",
+"confidence": 1.0,
+"annotation": "Immediately attempting to exploit that the knight no longer covers the d5-square. However, Black’s modest development and tactical vulnerability mean that this is ineffective. His position is already unpleasant.\n14...Ne5 15.Nd4 Bb7 16.h5 Rc8, threatening 17...Nxf3, was arguably better. But even here, 17.Qg2! maintains a strong initiative.",
+"relation": "new",
+"chapter_title": "Nigel Short – Ljubomir Ljubojevic",
+"moves": [
+"Nd4",
+"Bb7",
+"Bh3"
+],
+"main_line": {
+"moves": [
+{
+"san": "Nd4",
+"original": "15.Nd4",
+"validated": true,
+"repaired": false,
+"comment": "More accurate was 15.h5!, so as to meet 15...dxe4? with the crushing 16.h6!, with multiple threats. Especially Qd2-c3!, forking g7 and c6. Black is in deep trouble."
+},
+{
+"san": "Bb7",
+"original": "15...Bb7",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "Bh3",
+"original": "16.Bh3?!",
+"validated": true,
+"repaired": false,
+"comment": "Having just mentioned the importance of the c4-square, it should be clear why this move is wrong. But poor strategic decisions are often made, not because of lack of understanding, but because of an inability to calculate correctly.\nIn this case, I failed to see that 16.h5 e5 17.Nf5 d4 could have been well met by 18.Rg1!, with a clear advantage, thanks to a pin down the d-file."
+}
+],
+"fen_confirmed": true
+},
+"variations": [
+{
+"at_move_index": 0,
+"trigger_move": "Nd4",
+"moves": [
+"h5",
+"dxe4",
+"h6"
+],
+"note": "More accurate was … with multiple threats. Especially Qd2-c3!, forking g7 and c6. Black is in deep trouble.",
+"validated": true
+},
+{
+"at_move_index": 2,
+"trigger_move": "Bh3",
+"moves": [
+"h5",
+"e5",
+"Nf5",
+"d4",
+"Rg1"
+],
+"note": "In this case, I failed to see that … with a clear advantage, thanks to a pin down the d-file.",
+"validated": true
+}
+],
+"continuity": "full",
+"gap_reason": null,
+"active_color": "w",
+"fen_confirmed": true
+},
+{
+"page": 3,
+"diagramindex": 1,
+"fen": "r2q1rk1/1b1nbppp/p3p3/1p1p2P1/3NP2P/4BP1B/PPPQ4/2KR3R b - - 3 16",
+"confidence": 1.0,
+"annotation": "Having just mentioned the importance of the c4-square, it should be clear why this move is wrong. But poor strategic decisions are often made, not because of lack of understanding, but because of an inability to calculate correctly.\nIn this case, I failed to see that 16.h5 e5 17.Nf5 d4 could have been well met by 18.Rg1!, with a clear advantage, thanks to a pin down the d-file.",
+"relation": "new",
+"chapter_title": "Nigel Short – Ljubomir Ljubojevic",
+"moves": [
+"Ne5",
+"Qe1",
+"Nc4",
+"f4",
+"Nxe3",
+"Qxe3",
+"Qa5",
+"Kb1",
+"dxe4"
+],
+"main_line": {
+"moves": [
+{
+"san": "Ne5",
+"original": "16...Ne5!",
+"validated": true,
+"repaired": false,
+"comment": "Obviously not 16...dxe4? 17.Nxe6 fxe6 18.Qxd7 and Black will lose material.\nAlso after 16...e5? 17.Nf5 d4 18.Bxd4, Black is not long for this world."
+},
+{
+"san": "Qe1",
+"original": "17.Qe1?!",
+"validated": true,
+"repaired": false,
+"comment": "The stronger 17.f4 would have reduced Black’s options."
+},
+{
+"san": "Nc4",
+"original": "17...Nc4",
+"validated": true,
+"repaired": false,
+"comment": "The easiest path to equality lay in 17...Bc5! 18.f4 Bxd4 19.Bxd4 Nf3 20.Qe3 Nxd4 21.Rxd4 Qa5 22.a3 dxe4 23.Bg2 and Black has been allowed to solve his problems."
+},
+{
+"san": "f4",
+"original": "18.f4",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "Nxe3",
+"original": "Nxe3",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "Qxe3",
+"original": "19.Qxe3",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "Qa5",
+"original": "Qa5",
+"validated": true,
+"repaired": false,
+"comment": "I thought this move was inaccurate at the time, but it is perfectly playable, and indeed best.\nA less precarious practical alternative is 19...Qb6 20.e5 Bc5 with chances both ways. White may also try 20.g6!?, but the outcome is not very clear."
+},
+{
+"san": "Kb1",
+"original": "20.Kb1",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "dxe4",
+"original": "dxe4",
+"validated": true,
+"repaired": false,
+"comment": "The consistent continuation. 20...Qb6 just loses a tempo compared to the previous line.\nWhite’s pieces are ready. It is time to roll the dice."
+}
+],
+"fen_confirmed": true
+},
+"variations": [
+{
+"at_move_index": 0,
+"trigger_move": "Ne5",
+"moves": [
+"dxe4",
+"Nxe6",
+"fxe6",
+"Qxd7"
+],
+"note": "Obviously not … and Black will lose material.",
+"validated": true
+},
+{
+"at_move_index": 0,
+"trigger_move": "Ne5",
+"moves": [
+"e5",
+"Nf5",
+"d4",
+"Bxd4"
+],
+"note": "Also after … Black is not long for this world.",
+"validated": true
+},
+{
+"at_move_index": 1,
+"trigger_move": "Qe1",
+"moves": [
+"f4"
+],
+"note": "The stronger … would have reduced Black’s options.",
+"validated": true
+},
+{
+"at_move_index": 2,
+"trigger_move": "Nc4",
+"moves": [
+"Bc5",
+"f4",
+"Bxd4",
+"Bxd4",
+"Nf3",
+"Qe3",
+"Nxd4",
+"Rxd4",
+"Qa5",
+"a3",
+"dxe4",
+"Bg2"
+],
+"note": "The easiest path to equality lay in … and Black has been allowed to solve his problems.",
+"validated": true
+},
+{
+"at_move_index": 6,
+"trigger_move": "Qa5",
+"moves": [
+"Qb6",
+"e5",
+"Bc5"
+],
+"note": "A less precarious practical alternative is … with chances both ways.",
+"validated": true
+},
+{
+"at_move_index": 8,
+"trigger_move": "dxe4",
+"moves": [
+"Qb6"
+],
+"note": "just loses a tempo compared to the previous line.",
+"validated": true
+}
+],
+"continuity": "full",
+"gap_reason": null,
+"active_color": "b",
+"fen_confirmed": true
+},
+{
+"page": 3,
+"diagramindex": 2,
+"fen": "r4rk1/1b2bppp/p3p3/qp4P1/3NpP1P/4Q2B/PPP5/1K1R3R w - - 0 21",
+"confidence": 1.0,
+"annotation": "The consistent continuation. 20...Qb6 just loses a tempo compared to the previous line.\nWhite’s pieces are ready. It is time to roll the dice.",
+"relation": "new",
+"chapter_title": "Nigel Short – Ljubomir Ljubojevic",
+"moves": [
+"Nxe6",
+"Rfe8"
+],
+"main_line": {
+"moves": [
+{
+"san": "Nxe6",
+"original": "21.Nxe6!",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "Rfe8",
+"original": "Rfe8?",
+"validated": true,
+"repaired": false,
+"comment": "This wildly optimistic move is absolutely fatal. By now, however, Black’s path to any sort of safety is extremely narrow, and neither of us saw it.\nAfter the obvious 21...fxe6 22.Bxe6+ Kh8 23.Rd7, comes the crossroad:\na) The first idea to calculate is: 23...Bc8 24.Rxe7"
+}
+],
+"fen_confirmed": true
+},
+"variations": [
+{
+"at_move_index": 1,
+"trigger_move": "Rfe8",
+"moves": [
+"fxe6",
+"Bxe6+",
+"Kh8",
+"Rd7",
+"Bc8",
+"Rxe7"
+],
+"note": "After the obvious",
+"validated": true
+}
+],
+"continuity": "full",
+"gap_reason": null,
+"active_color": "w",
+"fen_confirmed": true
+},
+{
+"page": 3,
+"diagramindex": 3,
+"fen": "r4r1k/1b1Rb1pp/p3B3/qp4P1/4pP1P/4Q3/PPP5/1K5R b - - 2 23",
+"confidence": 1.0,
+"annotation": "comes the crossroad:",
+"relation": "new",
+"chapter_title": "Nigel Short – Ljubomir Ljubojevic",
+"moves": [
+"Bc8",
+"Rxe7"
+],
+"main_line": {
+"moves": [
+{
+"san": "Bc8",
+"original": "23...Bc8",
+"validated": true,
+"repaired": false,
+"comment": null
+},
+{
+"san": "Rxe7",
+"original": "24.Rxe7",
+"validated": true,
+"repaired": false,
+"comment": null
+}
+],
+"fen_confirmed": true
+},
+"variations": [],
+"continuity": "full",
+"gap_reason": null,
+"active_color": "b",
+"fen_confirmed": true
+}
+],
+"summary": {
+"games": 1,
+"positions": 0,
+"diagrams": 7,
+"diagrams_confirmed": 7,
+"main_line_in_bold": true,
+"orphan_moves": [],
+"moves_in_text": 96,
+"moves_placed": 96,
+"unplaced": 0,
+"main_moves": 42,
+"variation_moves": 54,
+"repaired": 0,
+"pages": 3,
+"pages_without_text": [],
+"pages_transcribed": [],
+"pages_ocr_layer": [],
+"llm_backend": null,
+"llm_calls": 0,
+"warnings": [],
+"elapsed_s": 0.0
+}
+}

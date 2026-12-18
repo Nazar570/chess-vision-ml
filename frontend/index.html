@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Czytelnia szachowa</title>
+  <link rel="icon" href="vendor/chessboard/img/chesspieces/wikipedia/bN.png">
+  <link rel="stylesheet" href="reader.css?v=5">
+  <script defer src="i18n.js?v=2"></script>
+  <script defer src="board.js?v=3"></script>
+  <script defer src="board-analysis.js?v=5"></script>
+  <script defer src="pdf-preview.js?v=3"></script>
+  <script defer src="reader.js?v=5"></script>
+  <script defer src="bookmarks.js?v=3"></script>
+  <script defer src="training.js?v=3"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1><img alt="" src="vendor/chessboard/img/chesspieces/wikipedia/wN.png">Czytelnia szachowa</h1>
+    <div class="library-tools">
+      <details id="importDetails" class="menu">
+        <summary>Otwórz książkę</summary>
+        <section id="uploadPanel" class="flyout">
+          <label for="pdfFile">Książka PDF lub eksport JSON</label>
+          <input type="file" id="pdfFile" accept=".pdf,.json,application/pdf,application/json">
+          <label class="check"><input type="checkbox" id="condenseNotes"> Przygotuj skrót komentarza</label>
+          <button type="button" class="primary" id="uploadBtn" onclick="analyzePdf()">Wczytaj książkę</button>
+        </section>
+      </details>
+      <section id="bookmarksPanel">
+        <details id="bookmarksDetails" class="menu">
+          <summary>Zakładki <span id="bookmarkCount">0</span></summary>
+          <div class="flyout bookmark-shelf">
+            <p id="bookmarkEmpty">Brak zapisanych pozycji. Zakładkę dodasz przy planszy.</p>
+            <ul id="bookmarkList"></ul>
+          </div>
+        </details>
+      </section>
+    </div>
+    <details id="languageMenu" class="menu language-menu">
+      <summary aria-label="Język" title="Język"><span class="flag flag-pl" aria-hidden="true"></span><span class="language-code">PL</span></summary>
+      <div class="flyout language-list">
+        <button type="button" data-language="pl" lang="pl" aria-label="Polski"><span class="flag flag-pl" aria-hidden="true"></span>PL</button>
+        <button type="button" data-language="en" lang="en" aria-label="English"><span class="flag flag-en" aria-hidden="true"></span>EN</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main>
+  <p id="bookmarkStatus" role="status" class="feedback"></p>
+  <p id="loadingStatus" class="hidden notice" role="status">Odczytuję strony i układam drzewo ruchów…</p>
+  <p id="errorStatus" class="hidden notice error" role="alert"></p>
+  <section id="emptyLibrary">
+    <div class="empty-figure" aria-hidden="true"><img src="vendor/chessboard/img/chesspieces/wikipedia/bN.png" alt=""></div>
+    <h2>Otwórz swoją książkę szachową</h2>
+    <p>Wybierz PDF lub zapisany rozdział JSON, by odtwarzać ruchy na planszy.</p>
+    <button class="primary" onclick="openImporter()">Wybierz książkę</button>
+  </section>
+  <div id="studyArea" class="hidden">
+    <div class="chapter-head">
+      <div><p id="sourceFile"></p><h2 id="gameTitle"></h2><p id="gameSubtitle"></p></div>
+      <div class="chapter-actions">
+        <button id="openPdf" type="button" hidden>Oryginalny PDF</button>
+        <details id="bookContents" class="menu" hidden>
+          <summary>Spis treści</summary>
+          <nav class="flyout" id="outlineList" aria-label="Spis treści książki"></nav>
+        </details>
+        <details id="chapters" class="menu">
+          <summary><span id="gamesLabel">Spis treści</span> <span id="chapterCount"></span></summary>
+          <nav class="flyout" id="gameList" aria-label="Partie i pozycje"></nav>
+        </details>
+      </div>
+    </div>
+    <div class="workspace">
+      <section class="board-column" aria-label="Pozycja z książki">
+        <div class="position-line"><strong id="moveLabel" tabindex="-1"></strong><span id="turnLabel"></span></div>
+        <div id="boardWrap" class="board-frame">
+          <div class="board-evaluation" role="img" hidden><div class="evaluation-white"></div><span></span></div>
+          <div id="myBoard" class="chessboard" role="group" aria-label="Pozycja na planszy"></div>
+          <button type="button" class="board-resize" role="slider" aria-label="Rozmiar planszy" title="Przeciągnij, aby zmienić rozmiar planszy"></button>
+        </div>
+        <div class="board-analysis">
+          <label><input id="readerAnalysis" type="checkbox" role="switch"> Analiza Stockfish</label>
+          <p id="readerAnalysisStatus" role="status"></p>
+        </div>
+        <label id="readerTurnLabel" class="study-field reader-turn" hidden>Strona na ruchu
+          <select id="readerTurn">
+            <option value="">Wybierz stronę</option><option value="w">Białe</option><option value="b">Czarne</option>
+          </select>
+        </label>
+        <div id="readerPromotion" class="promotion-box" aria-label="Promocja pionka" hidden></div>
+        <p id="readerMoveStatus" class="feedback is-error" role="status"></p>
+        <button id="returnBookPosition" type="button" hidden>Wróć do pozycji z książki</button>
+        <div class="navigation">
+          <button id="btnFirst" onclick="navBoard('first')" aria-label="Początek linii" title="Początek linii">⇤</button>
+          <button id="btnPrev" onclick="navBoard('prev')" aria-label="Poprzedni ruch" title="Poprzedni ruch (←)">←</button>
+          <button id="btnNext" onclick="navBoard('next')" aria-label="Następny ruch" title="Następny ruch (→)">→</button>
+          <button id="btnLast" onclick="navBoard('last')" aria-label="Koniec linii" title="Koniec linii">⇥</button>
+          <button class="flip" onclick="flipBoard()" aria-label="Obróć planszę" title="Obróć planszę">⇅</button>
+        </div>
+        <div id="altBar" class="hidden"><span>Warianty</span> <span id="altChips"></span></div>
+        <div class="book-actions study-actions"><button type="button" id="playBook" class="primary">Zagraj z tej pozycji</button><button type="button" id="saveBookmark">Dodaj zakładkę</button></div>
+        <details class="fen"><summary>Pozycja FEN</summary><p id="fenLine"></p></details>
+      </section>
+      <section class="reading-column" aria-label="Komentarz i zapis">
+        <div id="variationBar" class="hidden"><div><b>Wariant</b> <span id="variationLabel"></span></div><button id="btnReturnMain" onclick="returnToMainLine()">Wróć do linii głównej</button></div>
+        <div id="noteBox"><div class="note-head"><h3>Komentarz autora</h3><span id="noteBadges"></span></div><p id="noteLead"></p><p id="noteText"></p><p id="noteMeta"></p></div>
+        <label id="profileControl" hidden>Komentarz <select id="commentaryProfile" onchange="chooseProfile(this.value)">
+          <option value="original">Oryginał</option><option value="standard">Skrót standardowy</option>
+          <option value="compact">Suchy skrót</option>
+        </select></label>
+        <p id="commentaryStatus" role="status" class="hidden feedback"></p>
+        <div class="tabs" aria-label="Widok rozdziału">
+          <button id="tabPages" type="button" onclick="openBookPages()" hidden>Tekst książki</button>
+          <button id="tabBook" class="active" onclick="showTab('book')">Tekst książki</button>
+          <button id="tabTree" onclick="showTab('tree')">Drzewo ruchów</button>
+          <button id="tabIssues" onclick="showTab('issues')">Nieodczytane <span id="issueCount"></span></button>
+        </div>
+        <section id="bookPages" class="hidden" aria-label="Tekst książki">
+          <form id="pageNavigation" class="page-navigation">
+            <button type="button" id="pagePrevious" aria-label="Poprzednia strona">←</button>
+            <label for="pageNumber">Strona PDF</label>
+            <input id="pageNumber" type="number" min="1" step="1" required>
+            <span id="pageTotal"></span>
+            <button type="submit">Przejdź</button>
+            <button type="button" id="pageNext" aria-label="Następna strona">→</button>
+          </form>
+          <div id="pageText" class="prose"></div>
+        </section>
+        <div id="bookText" class="prose"></div><div id="moveTree" class="hidden"></div><div id="issueList" class="hidden"></div>
+      </section>
+    </div>
+    <details class="report"><summary>Szczegóły odczytu</summary>
+      <p id="gameBadges"></p><p id="gapCaption" class="hidden"></p><div id="summaryBar"></div>
+      <button id="debugToggle" onclick="toggleDebug()">Lista diagramów <span id="debugCount"></span></button>
+      <div id="debugPanel" class="hidden"><div id="debugList"></div></div>
+    </details>
+  </div>
+  <section id="trainingPanel" class="hidden" lang="pl" aria-labelledby="trainingHeading">
+    <div class="study-card training-board-card">
+      <div class="board-frame">
+        <div class="board-evaluation" role="img" hidden><div class="evaluation-white"></div><span></span></div>
+        <div id="trainingBoard" class="chessboard training-board" role="group" aria-label="Szachownica"></div>
+        <button type="button" class="board-resize" role="slider" aria-label="Rozmiar planszy" title="Przeciągnij, aby zmienić rozmiar planszy"></button>
+      </div>
+      <div class="board-analysis">
+        <label><input id="trainingAnalysis" type="checkbox" role="switch"> Analiza Stockfish</label>
+        <p id="trainingAnalysisStatus" role="status"></p>
+      </div>
+      <div class="training-navigation" role="group" aria-label="Sterowanie planszą">
+        <button id="trainingPrev" type="button" hidden>Wstecz</button>
+        <button id="trainingNext" type="button" hidden>Dalej</button>
+        <span id="trainingPly"></span>
+        <button id="trainingFlip" type="button" aria-label="Obróć planszę" title="Obróć planszę">⇅</button>
+      </div>
+      <div id="promotionBox" class="promotion-box" aria-label="Promocja pionka" hidden></div>
+      <details class="fen"><summary>Pozycja FEN</summary><p id="trainingFen"></p></details>
+    </div>
+    <div class="study-card training-controls">
+      <button id="trainingBack" type="button" class="study-button training-back"></button>
+      <h2 id="trainingHeading" tabindex="-1"></h2>
+      <p id="trainingTitle" class="training-source"></p>
+      <p id="trainingStatus" class="study-feedback" role="status"></p>
+      <p id="trainingContext" class="training-context"></p>
+      <p id="trainingComment" class="training-comment"></p>
+      <div id="snapshotControls" class="hidden">
+        <button id="playSaved" type="button" class="study-button study-primary">Zagraj z tej pozycji</button>
+      </div>
+      <div id="trainingSetup" class="hidden">
+        <label id="trainingTurnLabel" class="study-field hidden">Strona na ruchu
+          <select id="trainingTurn">
+            <option value="">Wybierz stronę</option>
+            <option value="w">Białe</option>
+            <option value="b">Czarne</option>
+          </select>
+        </label>
+        <label class="study-field">Twój kolor
+          <select id="trainingColor">
+            <option value="">Wybierz kolor</option>
+            <option value="w">Białe</option>
+            <option value="b">Czarne</option>
+          </select>
+        </label>
+      </div>
+      <label id="trainingLevelLabel" class="hidden study-field">Poziom przeciwnika
+        <select id="trainingLevel"></select>
+      </label>
+      <p id="trainingEngineInfo" class="hidden training-context"></p>
+      <div class="study-actions">
+        <button id="trainingStart" type="button" class="hidden study-button study-primary">Zagraj</button>
+        <button id="trainingReloadEngine" type="button" class="hidden study-button">Sprawdź silnik ponownie</button>
+        <button id="trainingRetry" type="button" class="hidden study-button">Ponów próbę</button>
+        <button id="trainingRestart" type="button" class="hidden study-button">Od nowa</button>
+        <button id="trainingClaim" type="button" class="hidden study-button">Zgłoś remis</button>
+      </div>
+      <div id="hintControls" class="hidden">
+        <label class="study-field">Profil podpowiedzi
+          <select id="hintProfile">
+            <option value="quick">Szybka</option>
+            <option value="deep">Dokładna</option>
+          </select>
+        </label>
+        <button id="showHint" type="button" class="study-button">Podpowiedź</button>
+        <p id="hintText" class="study-feedback" role="status"></p>
+      </div>
+      <div id="trainingHistory" class="hidden">
+        <h3>Zapis partii</h3>
+        <ol id="trainingSan" aria-label="Ruchy w zapisie SAN"></ol>
+      </div>
+    </div>
+  </section>
+
+</main>
+<dialog id="pdfPreview" aria-labelledby="pdfPreviewTitle">
+  <div class="pdf-toolbar">
+    <h2 id="pdfPreviewTitle">Oryginalny PDF</h2>
+    <a id="pdfNewTab" target="_blank" rel="noopener">Otwórz w nowej karcie</a>
+    <form method="dialog"><button type="submit">Zamknij</button></form>
+  </div>
+  <form id="pdfNavigation" class="page-navigation">
+    <button id="pdfPrevious" type="button" aria-label="Poprzednia strona oryginału">←</button>
+    <label for="pdfPageNumber">Strona</label>
+    <input id="pdfPageNumber" type="number" step="1" min="1" required>
+    <span id="pdfPageTotal"></span>
+    <button type="submit">Przejdź</button>
+    <button id="pdfNext" type="button" aria-label="Następna strona oryginału">→</button>
+    <select id="pdfZoom" aria-label="Powiększenie PDF-u">
+      <option value="1">Dopasuj</option><option value="1.5">150%</option><option value="2">200%</option>
+    </select>
+  </form>
+  <div id="pdfPage" tabindex="0" aria-label="Strona oryginalnego PDF-u">
+    <p id="pdfStatus" role="status"></p>
+    <div id="pdfCanvas"></div>
+  </div>
+</dialog>
+</body>
+</html>

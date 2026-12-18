@@ -1,0 +1,256 @@
+{
+ "gemini": {
+  "source": "chess_15_pages.pdf pages 9-11 (scanned), rendered at 150 dpi",
+  "pages": [
+   {
+    "markup": "# Month 1\n\n# No. 1 - 30\n\nWe start with easy questions. Can you do something – or, more to the\npoint, even if you can – should you do it?\n\nDon’t rush to decisions. Always look at the whole position; not only at\nthe part where the \"action\" is!\n\nIf you already have some experience and find the first examples too\neasy, solve them quickly in a row until you find your level.\n\n[DIAGRAM 488 159 687 422]\n1. ○ / ●\n\nWe start with an easy task.\nHave a look at the board\nand find out what both\nsides can do!\n\n[DIAGRAM 488 515 687 778]\n2. ●\n\nWhite’s last move Ke2–d1 ignored\nthat the pawn on a2 is not protected. What do you think? A blunder or a trap?",
+    "boards": [
+     [
+      [
+       101.52,
+       415.44,
+       252.35999999999999,
+       567.0
+      ],
+      "8/p1p2k2/2Q3p1/3PKb2/7r/1P3B2/P3P3/5nb1",
+      0.9999856352806091
+     ],
+     [
+      [
+       315.71999999999997,
+       415.44,
+       466.56,
+       567.0
+      ],
+      "4k3/1p3pp1/p3b2p/8/8/5PN1/PPP3P1/3K4",
+      0.9999751448631287
+     ]
+    ],
+    "width": 595.3200073242188,
+    "height": 841.9200439453125
+   },
+   {
+    "markup": "[DIAGRAM 110 158 309 358]\n3. ○ / ●\nCan White capture the pawn on\na7? And can Black's knight escape?\n\n[DIAGRAM 490 158 689 358]\n5. ●\nBlack was a little afraid of the white\nattack and decided to drive the\nbishop away with **1...c5–c4**.\nDo you agree?\n\n[DIAGRAM 110 518 309 718]\n4.\nOh no! White wasn't concentrating\nand their pinned knight is attacked.\nIs the game already as good as\nlost?\n\n[DIAGRAM 490 518 689 718]\n6. ○ / ●\nWould you prefer White or Black\nin this position?",
+    "boards": [
+     [
+      [
+       101.52,
+       101.88,
+       252.35999999999999,
+       253.07999999999998
+      ],
+      "3k4/ppp3pp/8/1N6/8/P6P/P1P1K1P1/7n",
+      0.9999843835830688
+     ],
+     [
+      [
+       315.36,
+       101.88,
+       466.56,
+       253.07999999999998
+      ],
+      "rnbqk1nr/ppp2ppp/4p3/8/1b1pP3/2NP1N2/PPP2PPP/R1BQKB1R",
+      0.9999769926071167
+     ],
+     [
+      [
+       101.52,
+       420.47999999999996,
+       252.35999999999999,
+       572.04
+      ],
+      "rn1q1rk1/p2bbppp/4pn2/2ppN1B1/8/2NBPQ2/PPP2PPP/R4RK1",
+      0.9999834299087524
+     ],
+     [
+      [
+       315.36,
+       420.47999999999996,
+       466.56,
+       572.04
+      ],
+      "1RR5/5pk1/6p1/6Kp/7P/p3r2P/8/5r2",
+      0.999966561794281
+     ]
+    ],
+    "width": 595.3200073242188,
+    "height": 841.9200439453125
+   },
+   {
+    "markup": "Month I\n\n[DIAGRAM 119 146 304 425]\n\n**7.**\n\nCan White promote their last pawn and win the game? Find the best and quickest way!\n\n[DIAGRAM 497 148 426]\n\n**9. ●**\n\nBlack can defend his pawn with ...♖c4-c2, but how to promote him? Is it only a draw?\n\n[DIAGRAM 119 501 784]\n\n**8.**\n\nTo castle or not to castle – is that the question? And how to defend the pawn on h2?\n\n[DIAGRAM 497 500 786]\n\n**10. ●**\n\n16-year-old Garry Kasparov (elo 2595) smashed his opponent IM Josef Pribyl in the EU Team Championship with one move: Can you \"kick it like Garry?\"",
+    "boards": [
+     [
+      [
+       101.52,
+       101.88,
+       252.35999999999999,
+       253.07999999999998
+      ],
+      "3n4/8/8/8/3K4/5B2/7P/4k3",
+      0.9999834299087524
+     ],
+     [
+      [
+       315.36,
+       101.88,
+       466.56,
+       253.07999999999998
+      ],
+      "r1b2rk1/3p1ppp/p1p1p3/4q3/1bP1P1n1/2NB4/PPQB1PPP/R3K2R",
+      0.999969482421875
+     ],
+     [
+      [
+       101.52,
+       423.35999999999996,
+       252.35999999999999,
+       574.92
+      ],
+      "5K1k/R7/8/8/2r5/8/p7/8",
+      0.9999815225601196
+     ],
+     [
+      [
+       315.36,
+       423.35999999999996,
+       466.56,
+       574.92
+      ],
+      "5r1k/p1nR3p/qp3bp1/2p5/5Q2/8/P4PPP/1R4K1",
+      0.999964714050293
+     ]
+    ],
+    "width": 595.3200073242188,
+    "height": 841.9200439453125
+   }
+  ],
+  "model": "gemini-2.5-flash (pages 1-2), gemini-flash-lite-latest (page 3)"
+ },
+ "ollama": {
+  "source": "chess_15_pages.pdf pages 9-11 (scanned), rendered at 150 dpi",
+  "pages": [
+   {
+    "markup": "# Chess Openings - 1\nThe Sicilian Defense: Najdorf Variation\n\nThe Najdorf Variation is the most popular and theoretically rich line of the Sicilian Defense. It is characterized by the move 1...Nf6, which immediately challenges White's control of the center and prepares to develop Black's pieces actively. The Najdorf is a complex and dynamic opening, requiring a deep understanding of strategic and tactical concepts.\n\nThe main move for White is 2.d4, which immediately stakes a claim in the center. Black's response determines the character of the game.\n\nHere are some of the most common and important variations:\n\n2...c5 - The most common and theoretically sound response. It leads to sharp and complex positions.\n2...d6 - A solid and reliable choice, aiming for a symmetrical pawn structure.\n2...Nc6 - A flexible move, allowing Black to develop their pieces and prepare for various plans.\n2...e6 - A more positional approach, aiming for a solid pawn structure and long-term strategic advantages.\n\n[DIAGRAM 1ymin 1xmin 6ymin 6xmax]\n\nThe Najdorf Variation is a challenging and rewarding opening for both Black and White. It requires a deep understanding of the opening principles and a willingness to engage in complex tactical and strategic battles.\n\n[DIAGRAM 2ymin 2xmin 6ymin 6xmax]\n\n[DIAGRAM 3ymin 3xmin 6ymin 6xmax]\n\n[DIAGRAM 4ymin 4xmin 6ymin 6xmax]",
+    "boards": [
+     [
+      [
+       101.52,
+       415.44,
+       252.35999999999999,
+       567.0
+      ],
+      "8/p1p2k2/2Q3p1/3PKb2/7r/1P3B2/P3P3/5nb1",
+      0.9999856352806091
+     ],
+     [
+      [
+       315.71999999999997,
+       415.44,
+       466.56,
+       567.0
+      ],
+      "4k3/1p3pp1/p3b2p/8/8/5PN1/PPP3P1/3K4",
+      0.9999751448631287
+     ]
+    ],
+    "width": 595.3200073242188,
+    "height": 841.9200439453125
+   },
+   {
+    "markup": "# Chess Tactics for Beginners\n\n**1. Forks**\n\nA fork is a tactic where a single piece attacks two or more of the opponent’s pieces simultaneously. Forks are a fundamental part of chess tactics and can lead to quick wins.\n\nHere are some examples of forks:\n\n*   **Nxe5**\n    [DIAGRAM 0 0 1000 1000]\n*   **Bxe6**\n    [DIAGRAM 0 0 1000 1000]\n*   **Qxe7**\n    [DIAGRAM 0 0 1000 1000]\n\n**2. Pins**\n\nA pin is a tactic where a piece is attacked and cannot move without exposing a more valuable piece behind it. Pins are another fundamental part of chess tactics.\n\nHere are some examples of pins:\n\n*   **Bf8**\n    [DIAGRAM 0 0 1000 1000]\n*   **Rc8**\n    [DIAGRAM 0 0 1000 1000]\n*   **Qc7**\n    [DIAGRAM 0 0 1000 1000]\n\n**3. Skewers**\n\nA skewer is a tactic where a piece attacks two pieces in a line, with the more valuable piece in front.\n\nHere are some examples of skewers:\n\n*   **Rxh7**\n    [DIAGRAM 0 0 1000 1000]\n*   **Bxh8**\n    [DIAGRAM 0 0 1000 1000]\n*   **Qxh6**\n    [DIAGRAM 0 0 1000 1000]\n\n**4. Discovered Attacks**\n\nA discovered attack is a tactic where moving one piece reveals an attack by another piece.\n\nHere are some examples of discovered attacks:\n\n*   **Dxe8**\n    [DIAGRAM 0 0 1000 1000]\n*   **Bxe7**\n    [DIAGRAM 0 0 1000 1000]\n*   **Qxe6**\n    [DIAGRAM 0 0 1000 1000]\n\n**5. Removing the Defender**\n\nThis tactic involves attacking the piece that is defending another piece, thus allowing the original piece to capture.\n\nHere are some examples of removing the defender:\n\n*   **Nf7**\n    [DIAGRAM 0 0 1000 1000]\n*   **Rxf8**\n    [DIAGRAM 0 0 1000 1000]\n*   **Qf6**\n    [DIAGRAM 0 0 1000 1000]",
+    "boards": [
+     [
+      [
+       101.52,
+       101.88,
+       252.35999999999999,
+       253.07999999999998
+      ],
+      "3k4/ppp3pp/8/1N6/8/P6P/P1P1K1P1/7n",
+      0.9999843835830688
+     ],
+     [
+      [
+       315.36,
+       101.88,
+       466.56,
+       253.07999999999998
+      ],
+      "rnbqk1nr/ppp2ppp/4p3/8/1b1pP3/2NP1N2/PPP2PPP/R1BQKB1R",
+      0.9999769926071167
+     ],
+     [
+      [
+       101.52,
+       420.47999999999996,
+       252.35999999999999,
+       572.04
+      ],
+      "rn1q1rk1/p2bbppp/4pn2/2ppN1B1/8/2NBPQ2/PPP2PPP/R4RK1",
+      0.9999834299087524
+     ],
+     [
+      [
+       315.36,
+       420.47999999999996,
+       466.56,
+       572.04
+      ],
+      "1RR5/5pk1/6p1/6Kp/7P/p3r2P/8/5r2",
+      0.999966561794281
+     ]
+    ],
+    "width": 595.3200073242188,
+    "height": 841.9200439453125
+   },
+   {
+    "markup": "# Chess Tactics for Beginners\n\n**1. Forks**\n\nA fork is an attack on two pieces at once. It’s a very powerful tactic because it forces your opponent to choose which piece to defend. If they defend one piece, you can take the other. If they defend the other piece, you can take the first.\n\nHere’s an example:\n\n[DIAGRAM 0 0 100 100]\n\nWhite’s queen is attacking both the black pawn and the black rook. Black can only save one of them. White can take the pawn or the rook.\n\n**2. Pins**\n\nA pin is when one piece blocks an attack on another piece. The pinned piece cannot move without exposing the piece behind it to attack.\n\nHere’s an example:\n\n[DIAGRAM 1 0 100 100]\n\nWhite’s bishop is pinning the black knight to the black queen. The knight cannot move without exposing the queen to attack.\n\n**3. Skewers**\n\nA skewer is when one piece attacks a more valuable piece behind another piece. The more valuable piece is forced to move, allowing you to capture the less valuable piece.\n\nHere’s an example:\n\n[DIAGRAM 2 0 100 100]\n\nWhite’s queen is skewering the black king and queen. The black king must move, allowing white to capture the queen.\n\n**4. Discovered Attacks**\n\nA discovered attack is when moving one piece reveals an attack by another piece.\n\nHere’s an example:\n\n[DIAGRAM 3 0 100 100]\n\nWhite’s rook moving to e3 discovers an attack by the white queen on the black pawn.\n\n**5. Removing the Defender**\n\nThis tactic involves removing the piece that is defending another piece. This often opens up an attack or creates a threat.\n\nHere’s an example:\n\n[DIAGRAM 4 0 100 100]\n\nWhite’s bishop removes the pawn that was defending the black queen, allowing the white queen to attack the black queen.",
+    "boards": [
+     [
+      [
+       101.52,
+       101.88,
+       252.35999999999999,
+       253.07999999999998
+      ],
+      "3n4/8/8/8/3K4/5B2/7P/4k3",
+      0.9999834299087524
+     ],
+     [
+      [
+       315.36,
+       101.88,
+       466.56,
+       253.07999999999998
+      ],
+      "r1b2rk1/3p1ppp/p1p1p3/4q3/1bP1P1n1/2NB4/PPQB1PPP/R3K2R",
+      0.999969482421875
+     ],
+     [
+      [
+       101.52,
+       423.35999999999996,
+       252.35999999999999,
+       574.92
+      ],
+      "5K1k/R7/8/8/2r5/8/p7/8",
+      0.9999815225601196
+     ],
+     [
+      [
+       315.36,
+       423.35999999999996,
+       466.56,
+       574.92
+      ],
+      "5r1k/p1nR3p/qp3bp1/2p5/5Q2/8/P4PPP/1R4K1",
+      0.999964714050293
+     ]
+    ],
+    "width": 595.3200073242188,
+    "height": 841.9200439453125
+   }
+  ],
+  "model": "gemma3:4b"
+ }
+}

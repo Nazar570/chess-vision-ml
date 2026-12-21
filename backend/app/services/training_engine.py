@@ -14,7 +14,10 @@ HintProfile = Literal["quick", "deep"]
 LEVEL_NAMES = ("Łatwy", "Średnio łatwy", "Średni", "Mocny", "Bardzo mocny")
 HINT_SECONDS = {"quick": 0.25, "deep": 1.5}
 ANALYSIS_SECONDS = 10.0
-MOVE_SECONDS = 0.5
+ANALYSIS_MOVETIME = 9.5
+SEARCH_DEPTH = 24
+MOVE_SECONDS = (0.35, 0.60, 0.80, 7.5, 9.5)
+FULL_STRENGTH = {"UCI_LimitStrength": False, "Skill Level": 20}
 UCI_TIMEOUT = 4.0
 LOCAL_STOCKFISH = (
     Path(__file__).resolve().parents[2] / "models" / "stockfish-19" / "stockfish-linux-x86-64-universal"
@@ -91,7 +94,11 @@ def levels(engine: chess.engine.UciProtocol) -> list[dict]:
             or limit_strength is None or limit_strength.type != "check"):
         raise EngineUnavailable("Ta wersja Stockfisha nie obsługuje pięciu poziomów UCI Elo.")
     return [
-        {"id": i, "label": name, "elo": elo.min + round(i * (elo.max - elo.min) / 4)}
+        {
+            "id": i,
+            "label": name,
+            "elo": None if i == len(LEVEL_NAMES) - 1 else elo.min + round(i * (elo.max - elo.min) / 4),
+        }
         for i, name in enumerate(LEVEL_NAMES)
     ]
 
@@ -107,7 +114,7 @@ async def analyse_moves(board: chess.Board, profile: HintProfile) -> list[str]:
         async with asyncio.timeout(UCI_TIMEOUT + seconds):
             lines = await engine.analyse(
                 board, chess.engine.Limit(time=seconds), multipv=3,
-                options={"UCI_LimitStrength": False, "Skill Level": 20},
+                options=FULL_STRENGTH,
             )
         return [
             line["pv"][0].uci() for line in lines
@@ -116,16 +123,15 @@ async def analyse_moves(board: chess.Board, profile: HintProfile) -> list[str]:
 
 
 async def stream_analysis(board: chess.Board, publish: Callable[[dict], None]) -> None:
-    seconds = ANALYSIS_SECONDS
     legal = set(board.legal_moves)
     depth = 0
     moves: dict[int, str] = {}
     score = None
     async with uci_engine(analysis=True) as engine:
-        async with asyncio.timeout(UCI_TIMEOUT + seconds):
+        async with asyncio.timeout(ANALYSIS_SECONDS):
             with await engine.analysis(
-                board, chess.engine.Limit(time=seconds), multipv=3,
-                options={"UCI_LimitStrength": False, "Skill Level": 20},
+                board, chess.engine.Limit(time=ANALYSIS_MOVETIME, depth=SEARCH_DEPTH), multipv=3,
+                options=FULL_STRENGTH,
             ) as analysis:
                 async for info in analysis:
                     pv = info.get("pv")
@@ -153,15 +159,13 @@ async def choose_move(board: chess.Board, level: int, hint: HintProfile | None) 
     if _analysis_task is not None and not _analysis_task.cancelling():
         _analysis_task.cancel()
     async with uci_engine() as engine:
-        if hint:
-            options = {"UCI_LimitStrength": False, "Skill Level": 20}
-            seconds = HINT_SECONDS[hint]
-        else:
-            options = {"UCI_LimitStrength": True, "UCI_Elo": levels(engine)[level]["elo"]}
-            seconds = MOVE_SECONDS
+        seconds = HINT_SECONDS[hint] if hint else MOVE_SECONDS[level]
+        elo = None if hint else levels(engine)[level]["elo"]
+        options = FULL_STRENGTH if elo is None else {"UCI_LimitStrength": True, "UCI_Elo": elo}
+        limit = chess.engine.Limit(time=seconds, depth=None if hint else SEARCH_DEPTH)
 
         async with asyncio.timeout(UCI_TIMEOUT + seconds):
-            result = await engine.play(board, chess.engine.Limit(time=seconds), options=options)
+            result = await engine.play(board, limit, options=options)
         if result.move not in board.legal_moves:
             raise EngineUnavailable("Stockfish zwrócił nielegalny ruch. Ponów próbę.")
         return result.move

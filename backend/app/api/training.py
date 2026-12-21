@@ -32,8 +32,11 @@ class BookHistory(BaseModel):
     moves: list[Uci] = Field(max_length=2048)
 
 
-class TrainingPosition(BaseModel):
+class FenPosition(BaseModel):
     fen: Fen
+
+
+class TrainingPosition(FenPosition):
     turn: Literal["w", "b"] | None = None
     history: BookHistory | None = None
     moves: list[Uci] = Field(default_factory=list, max_length=2048)
@@ -159,6 +162,12 @@ def position_action(action: PositionAction):
     if action.move:
         moves.append(add_move(board, action.move))
     return snapshot(board, moves, action.claim)
+
+
+@router.post("/book-legal")
+def book_legal(position: FenPosition):
+    board = starting_board(TrainingPosition(fen=position.fen))
+    return {"legal": [move.uci() for move in board.legal_moves]}
 
 
 @router.post("/engine")

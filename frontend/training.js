@@ -77,21 +77,25 @@ async function runTrainingRequest(kind, task, receive, retry = null) {
   renderTraining();
 }
 
-function openSavedPosition(source, invoker, { play = false, inBook = false } = {}) {
+function openSavedPosition(source, invoker, { play = false, inBook = false, line = null } = {}) {
   if (training) {
     cancelTrainingRequest();
     trainingInput.reset();
     updateTrainingAnalysis(null);
   }
+  const exercise = line && { line, ply: 0, legal: null };
+  const unavailable = exercise && (!line.some((node) => !node.is_null)
+    || line.some((node) => !node.is_null && !/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(node.uci)));
   training = {
     source, invoker, inBook,
-    mode: play ? 'setup' : 'saved',
-    player: source.activeColor || '', turn: '', explicitColor: false,
+    mode: exercise ? 'practice-setup' : play ? 'setup' : 'saved',
+    exercise, unavailable,
+    player: exercise ? '' : source.activeColor || '', turn: '', explicitColor: false,
     level: 0, engine: null, request: null, position: null, initial: null,
     positionHistory: [], reviewPly: null,
     error: '', retry: null, hint: null, profile: 'quick', flipped: null,
   };
-  trainingUi('trainingAnalysis').checked = !play && readerAnalysisToggle.checked;
+  trainingUi('trainingAnalysis').checked = !exercise && !play && readerAnalysisToggle.checked;
   document.body.classList.add('training-open');
   syncReaderAnalysis();
   setTrainingVisible('trainingPanel', true);
@@ -100,11 +104,11 @@ function openSavedPosition(source, invoker, { play = false, inBook = false } = {
   trainingUi('trainingHeading').focus();
 }
 
-function leaveTraining() {
-  const { mode, inBook, invoker } = training;
+function leaveTraining(forceHome = false) {
+  const { mode, exercise, inBook, invoker } = training;
   cancelTrainingRequest();
   trainingInput.reset();
-  if (mode !== 'saved' && !inBook) {
+  if (!forceHome && !exercise && mode !== 'saved' && !inBook) {
     Object.assign(training, {
       mode: 'saved', position: null, initial: null, error: '', retry: null,
       hint: null, positionHistory: [], reviewPly: null,
@@ -139,6 +143,13 @@ function trainingPayload(ply = training.position?.moves.length) {
 }
 
 function startTraining() {
+  if (training.mode === 'practice-setup' && training.player && !training.unavailable) {
+    training.mode = 'practice';
+    restartTraining();
+    trainingUi('trainingHeading').focus({ preventScroll: true });
+    trainingUi('trainingBoard').scrollIntoView?.({ block: 'nearest' });
+    return;
+  }
   if (training.mode !== 'setup' || !training.player || (!training.source.activeColor && !training.turn)) return;
   const start = trainingPayload();
   const engine = training.engine;
@@ -168,6 +179,51 @@ function displayedTrainingPosition() {
   return training.reviewPly === null ? training.position : training.positionHistory[training.reviewPly];
 }
 
+function exerciseFen() {
+  const { line, ply } = training.exercise;
+  return line[ply - 1]?.fen ?? training.source.fen;
+}
+
+function prepareExerciseTurn() {
+  const exercise = training.exercise;
+  exercise.legal = null;
+  const next = exercise.line[exercise.ply];
+  if (!next) return;
+  const fen = exerciseFen();
+  if (next.is_null || fen.trim().split(/\s+/)[1] !== training.player) {
+    runTrainingRequest('bookReply', (signal) => new Promise((resolve) => {
+      const timer = setTimeout(resolve, 350);
+      signal.addEventListener('abort', () => {
+        clearTimeout(timer);
+        resolve();
+      }, { once: true });
+    }), () => {
+      exercise.ply++;
+      prepareExerciseTurn();
+    });
+  } else {
+    runTrainingRequest('bookLegal', async (signal) => {
+      const { legal } = await trainingApi('book-legal', { fen }, signal);
+      if (!legal.includes(next.uci)) throw new Error(t('Dalszy ruch w tej linii jest niedostępny.'));
+      return legal;
+    }, (legal) => { exercise.legal = legal; }, prepareExerciseTurn);
+  }
+}
+
+function playExerciseMove(move) {
+  if (!canSelectTrainingSquare()) return;
+  const exercise = training.exercise;
+  training.hint = null;
+  if (move !== exercise.line[exercise.ply].uci) {
+    training.error = t('Inny ruch niż w książce. Spróbuj ponownie.');
+  } else {
+    training.error = '';
+    exercise.ply++;
+    prepareExerciseTurn();
+  }
+  renderTraining();
+}
+
 function playerTurnOnBoard() {
   if (training?.mode !== 'play') return false;
   const position = displayedTrainingPosition();
@@ -175,6 +231,7 @@ function playerTurnOnBoard() {
 }
 
 function canSelectTrainingSquare() {
+  if (training?.exercise) return Boolean(training.exercise.legal);
   return playerTurnOnBoard() && (!training.request || training.request.kind === 'hint');
 }
 
@@ -232,6 +289,12 @@ function restartTraining() {
     hint: null, error: '', retry: null,
     reviewPly: null, positionHistory: [],
   });
+  if (training.exercise) {
+    training.exercise.ply = 0;
+    prepareExerciseTurn();
+    renderTraining();
+    return;
+  }
   setTrainingPosition(training.initial);
   renderTraining();
   engineTurn();
@@ -240,6 +303,9 @@ function restartTraining() {
 function toggleHint() {
   if (training.hint || training.request?.kind === 'hint') {
     hideHint();
+  } else if (training.exercise && canSelectTrainingSquare() && !trainingInput.promoting) {
+    training.hint = training.exercise.line[training.exercise.ply];
+    renderTraining();
   } else if (playerTurn() && canSelectTrainingSquare() && !trainingInput.promoting) {
     const body = { ...trainingPayload(), level: training.level, hint: training.profile };
     runTrainingRequest('hint', (signal) => trainingApi('engine', body, signal), (hint) => {
@@ -263,9 +329,19 @@ function trainingMessage() {
   const busy = {
     capabilities: 'Sprawdzam lokalny silnik…', start: 'Sprawdzam pozycję…',
     engine: 'Stockfish myśli…', validate: 'Sprawdzam ruch…',
+    bookReply: training.exercise?.line[training.exercise.ply]?.is_null ? 'Umowny pas w książce…' : 'Ruch książki…',
+    bookLegal: 'Sprawdzam pozycję…',
   };
   const pending = busy[training.request?.kind];
   if (pending) return t(pending);
+  if (training.unavailable) return t(training.inBook
+    ? 'Brak dalszych ruchów w tej linii.'
+    : 'Pozycja z książki jest niedostępna. Wczytaj książkę zapisaną w zakładce.');
+  if (training.mode === 'practice') {
+    return training.exercise.ply === training.exercise.line.length
+      ? t('Linia ukończona.')
+      : `${t('Twój ruch')} · ${t(colorName[training.player])}`;
+  }
   if (training.mode !== 'play') return '';
   if (training.reviewPly !== null) return t(playerTurnOnBoard()
     ? 'Przeglądasz partię · Możesz zagrać od tej pozycji' : 'Przeglądasz partię');
@@ -275,21 +351,24 @@ function trainingMessage() {
 }
 
 function renderTraining() {
-  const { mode, source, position, engine, request, player, hint } = training;
-  const setup = mode === 'setup';
+  const { mode, exercise, unavailable, source, position, engine, request, player, hint } = training;
+  const setup = mode === 'setup' || (mode === 'practice-setup' && !unavailable);
   const play = mode === 'play';
-  trainingUi('trainingPanel').classList.toggle('is-setup', setup);
-  trainingUi('trainingHeading').textContent = t(setup ? 'Gra od pozycji' : play ? 'Partia ze Stockfishem' : 'Zapisana pozycja');
+  const practicing = mode === 'practice';
+  trainingUi('trainingPanel').classList.toggle('is-setup', setup || Boolean(unavailable));
+  trainingUi('trainingHeading').textContent = t(exercise ? 'Ćwiczenie pamięciowe'
+    : setup ? 'Gra od pozycji' : play ? 'Partia ze Stockfishem' : 'Zapisana pozycja');
   trainingUi('trainingBack').textContent = t(training.inBook ? '← Powrót do książki'
-    : mode === 'saved' ? '← Powrót do zakładek' : '← Powrót do zapisanej pozycji');
-  trainingUi('trainingTitle').textContent = mode === 'saved' ? source.name : source.sourceTitle;
+    : exercise || mode === 'saved' ? '← Powrót do zakładek' : '← Powrót do zapisanej pozycji');
+  trainingUi('trainingTitle').textContent = exercise || mode === 'saved' ? source.name : source.sourceTitle;
   trainingUi('trainingContext').textContent = bookmarkContext(source);
   const comment = trainingUi('trainingComment');
   comment.textContent = mode === 'saved' ? source.comment : '';
   comment.hidden = !comment.textContent;
   setTrainingVisible('snapshotControls', mode === 'saved');
   setTrainingVisible('trainingSetup', setup);
-  setTrainingVisible('trainingTurnLabel', setup && !source.activeColor);
+  setTrainingVisible('trainingTurnLabel', mode === 'setup' && !source.activeColor);
+  setTrainingVisible('trainingAnalysisControls', !unavailable);
   trainingUi('trainingTurn').value = training.turn;
   trainingUi('trainingColor').value = player;
   const starting = request?.kind === 'start';
@@ -304,7 +383,8 @@ function renderTraining() {
     const options = JSON.stringify([language, engine.levels]);
     if (select.dataset.options !== options) {
       select.replaceChildren(...engine.levels.map(({ id, label, elo }) =>
-        new Option(t('{label} (ok. {elo} Elo UCI)', { label: serverText(label), elo }), id)));
+        new Option(elo == null ? serverText(label)
+          : t('{label} (ok. {elo} Elo UCI)', { label: serverText(label), elo }), id)));
       select.dataset.options = options;
     }
     select.value = training.level;
@@ -312,10 +392,11 @@ function renderTraining() {
     engineInfo.textContent = engine.name;
   }
   setTrainingVisible('trainingStart', setup);
-  trainingUi('trainingStart').disabled = Boolean(request) || !engine || !player || (!source.activeColor && !training.turn);
-  setTrainingVisible('trainingReloadEngine', setup && !engine && !request && Boolean(training.error));
+  trainingUi('trainingStart').textContent = t(exercise ? 'Rozpocznij' : 'Zagraj');
+  trainingUi('trainingStart').disabled = Boolean(request) || !player || (!exercise && (!engine || (!source.activeColor && !training.turn)));
+  setTrainingVisible('trainingReloadEngine', mode === 'setup' && !engine && !request && Boolean(training.error));
   setTrainingVisible('trainingRetry', Boolean(training.retry));
-  setTrainingVisible('trainingRestart', play);
+  setTrainingVisible('trainingRestart', play || practicing);
   setTrainingVisible('trainingClaim', play && playerTurn() && Boolean(position.claim));
   trainingUi('trainingClaim').disabled = trainingInput.promoting || request?.kind === 'validate';
   if (play && position.claim) {
@@ -324,9 +405,10 @@ function renderTraining() {
 
   const status = trainingUi('trainingStatus');
   status.textContent = trainingMessage();
-  status.classList.toggle('is-error', Boolean(training.error));
+  status.classList.toggle('is-error', Boolean(training.error || unavailable));
   const hintPending = request?.kind === 'hint';
-  setTrainingVisible('hintControls', play && playerTurn());
+  setTrainingVisible('hintControls', exercise ? canSelectTrainingSquare() : play && playerTurn());
+  setTrainingVisible('hintProfileLabel', !exercise);
   trainingUi('hintProfile').value = training.profile;
   trainingUi('showHint').textContent = t(hintPending ? 'Anuluj podpowiedź' : hint ? 'Schowaj podpowiedź' : 'Podpowiedź');
   trainingUi('showHint').disabled = trainingInput.promoting || request?.kind === 'validate';
@@ -363,12 +445,12 @@ function renderTraining() {
     scrollToMove(san, active);
   }
   for (const button of san.querySelectorAll('button')) button.disabled = request?.kind === 'validate';
-  const fen = training.positionHistory[ply]?.fen || (setup && training.turn
-    ? fenWithTurn(source.fen, training.turn) : source.fen);
+  const fen = exercise ? exerciseFen() : training.positionHistory[ply]?.fen
+    || (setup && training.turn ? fenWithTurn(source.fen, training.turn) : source.fen);
   const flipped = training.flipped ?? (player === 'b');
   trainingUi('trainingFen').textContent = fen;
-  paintBoard(trainingBoard, fen, flipped, play && (training.reviewPly === null || playerTurnOnBoard()));
-  trainingInput.refresh(position?.moves[ply - 1]?.uci ?? null);
+  paintBoard(trainingBoard, fen, flipped, practicing || (play && (training.reviewPly === null || playerTurnOnBoard())));
+  trainingInput.refresh((exercise ? exercise.line[exercise.ply - 1] : position?.moves[ply - 1])?.uci || null);
   trainingUi('trainingFlip').setAttribute('aria-pressed', String(flipped));
   updateTrainingAnalysis({
     enabled: trainingUi('trainingAnalysis').checked && (!play || ply < latest || !position.outcome),
@@ -381,11 +463,15 @@ function renderTraining() {
 const trainingBoard = trainingUi('trainingBoard');
 const trainingInput = createBoardInput(trainingBoard, trainingUi('promotionBox'), {
   canPlay: canSelectTrainingSquare,
-  canSelect: (cell) => displayedTrainingPosition().legal.some((move) => move.startsWith(cell.dataset.square)),
-  legalMoves: () => displayedTrainingPosition().legal,
-  play: (move) => trainingAction({ move }),
+  canSelect: (cell) => trainingLegalMoves().some((move) => move.startsWith(cell.dataset.square)),
+  legalMoves: trainingLegalMoves,
+  play: (move) => training.exercise ? playExerciseMove(move) : trainingAction({ move }),
   onPromotion: renderTraining,
 });
+
+function trainingLegalMoves() {
+  return training.exercise ? training.exercise.legal : displayedTrainingPosition().legal;
+}
 const updateTrainingAnalysis = createBoardAnalysis(trainingBoard, trainingUi('trainingAnalysisStatus'));
 
 document.addEventListener('keydown', (event) => {
@@ -406,7 +492,13 @@ trainingUi('playSaved').addEventListener('click', () => {
   renderTraining();
   trainingUi('trainingHeading').focus();
 });
-trainingUi('trainingBack').addEventListener('click', leaveTraining);
+trainingUi('trainingBack').addEventListener('click', () => leaveTraining());
+trainingUi('homeLink').addEventListener('click', (event) => {
+  event.preventDefault();
+  if (training) leaveTraining(true);
+  document.querySelectorAll('details.menu[open]').forEach((menu) => { menu.open = false; });
+  window.scrollTo(0, 0);
+});
 trainingUi('trainingStart').addEventListener('click', startTraining);
 trainingUi('trainingRestart').addEventListener('click', restartTraining);
 trainingUi('trainingPrev').addEventListener('click', () => moveTrainingHistory(-1));

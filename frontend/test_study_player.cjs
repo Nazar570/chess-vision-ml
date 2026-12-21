@@ -94,15 +94,16 @@ async function trainingChecks(study, second) {
     (node) => !node.is_main && !node.is_null && byId[node.parent]?.is_main && !byId[node.parent]?.is_null,
   );
   const trainingFen = () => $('trainingFen').textContent;
+  const practiceButton = (row) => [...row.querySelectorAll('button')].find((button) => button.textContent === 'Przećwicz');
   const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
   const waitFor = async (condition) => {
     const deadline = Date.now() + 2000;
     while (!condition()) {
-      if (Date.now() >= deadline) throw new Error('Timed out waiting for the analysis test response');
+      if (Date.now() >= deadline) throw new Error('Timed out waiting for the study player');
       await new Promise((resolve) => setTimeout(resolve, 10));
     }
   };
-  const levels = [1320, 1788, 2255, 2722, 3190].map((elo, id) => ({ id, elo, label: `Poziom ${id + 1}` }));
+  const levels = [1320, 1788, 2255, 2722, null].map((elo, id) => ({ id, elo, label: `Poziom ${id + 1}` }));
   const calls = [];
   let deferredEngine = null;
   let deferredHint = null;
@@ -121,6 +122,9 @@ async function trainingChecks(study, second) {
     const start = body.fen.split(' ');
     if (body.turn) start[1] = body.turn;
     const chess = new Chess(start.join(' '));
+    if (url.endsWith('/book-legal')) {
+      return Response.json({ legal: chess.moves({ verbose: true }).map((move) => move.lan) });
+    }
     const moves = [];
     function push(uci) {
       const number = chess.moveNumber();
@@ -233,6 +237,13 @@ async function trainingChecks(study, second) {
     assert.strictEqual(d.getElementById('trainingHeading').textContent, 'Zapisana pozycja');
   });
   d.getElementById('trainingBack').click();
+  practiceButton(savedRow).click();
+  check('a missing book gives a message and keeps the bookmarked board visible', () => {
+    assert.match(d.getElementById('trainingStatus').textContent, /Wczytaj książkę/);
+    assert.strictEqual(d.getElementById('trainingFen').textContent, nested.fen);
+    assert.ok(d.getElementById('trainingStart').classList.contains('hidden'));
+  });
+  d.getElementById('trainingBack').click();
   reloaded.window.loadStudy(book);
   savedRow.querySelector('button').click();
   check('a reimport restores the original branch with its exact FEN', () => {
@@ -254,10 +265,107 @@ async function trainingChecks(study, second) {
   });
 
   w.loadStudy(book);
+  const fork = game.nodes.find((node) => !node.is_main && node.children.length > 1
+    && node.children.every((id) => !byId[id].is_null));
+  const [bookMove, alternate] = fork.children.map((id) => byId[id]);
+  const reply = byId[bookMove.children[0]];
+  const chooseColor = (color) => {
+    $('trainingColor').value = color;
+    $('trainingColor').dispatchEvent(new w.Event('change'));
+    $('trainingStart').click();
+  };
+  const playMove = (uci) => {
+    for (const square of [uci.slice(0, 2), uci.slice(2, 4)]) {
+      $('trainingBoard').querySelector(`button[data-square="${square}"]`).click();
+    }
+  };
+  const practiceLatest = () => practiceButton($('bookmarkList').firstElementChild).click();
+  w.goTo(fork.id);
+  $('saveBookmark').click();
+  practiceLatest();
+  check('bookmark practice starts at the saved variation and asks for a colour', () => {
+    assert.strictEqual(trainingFen(), fork.fen);
+    assert.strictEqual($('trainingColor').value, '');
+    assert.ok($('trainingStart').disabled);
+    assert.ok(!$('trainingAnalysisControls').classList.contains('hidden'));
+    assert.ok(!$('trainingAnalysis').checked);
+  });
+  chooseColor(bookMove.color);
+  await waitFor(() => $('trainingBoard').classList.contains('is-playable'));
+  $('trainingAnalysis').click();
+  await waitFor(() => $('trainingBoard').querySelector('.hint-arrow'));
+  check('optional Stockfish analysis in practice uses the bookmarked position', () => {
+    assert.strictEqual(calls.at(-1).fen, fork.fen);
+    assert.ok(!$('trainingBoard').parentElement.querySelector('.board-evaluation').hidden);
+    $('trainingAnalysis').click();
+    assert.ok(!$('trainingBoard').querySelector('.hint-arrow'));
+  });
+  const beforeIllegal = $('trainingStatus').textContent;
+  const legalMoves = new Chess(fork.fen).moves({ verbose: true });
+  const from = bookMove.uci.slice(0, 2);
+  const invalid = [...$('trainingBoard').querySelectorAll('[data-square]')].find(({ dataset: { square } }) =>
+    square !== from && !legalMoves.some((move) => move.from === from && move.to === square));
+  playMove(from + invalid.dataset.square);
+  check('an illegal practice move leaves the piece in place without a message', () => {
+    assert.strictEqual(trainingFen(), fork.fen);
+    assert.strictEqual($('trainingStatus').textContent, beforeIllegal);
+    assert.ok($('trainingBoard').querySelector(`[data-square="${from}"] img`));
+  });
+  playMove(alternate.uci);
+  check('a different legal move at the fork preserves the bookmarked position', () => {
+    assert.match($('trainingStatus').textContent, /Inny ruch niż w książce/);
+    assert.strictEqual(trainingFen(), fork.fen);
+  });
+  $('showHint').click();
+  check('practice hint shows the book move and keeps the same position', () => {
+    assert.match($('hintText').textContent, new RegExp(bookMove.san));
+    assert.ok($('trainingBoard').querySelector('.hint-arrow').dataset.moves.endsWith(bookMove.uci));
+    assert.strictEqual(trainingFen(), fork.fen);
+  });
+  playMove(bookMove.uci);
+  assert.strictEqual(trainingFen(), bookMove.fen);
+  $('trainingRestart').click();
+  await waitFor(() => $('trainingBoard').classList.contains('is-playable'));
+  check('restart restores the bookmark and clears any pending reply and hint', () => {
+    assert.strictEqual(trainingFen(), fork.fen);
+    assert.ok(!$('trainingBoard').querySelector('.hint-arrow'));
+  });
+  playMove(bookMove.uci);
+  await waitFor(() => trainingFen() === reply.fen);
+  check('the automatic book reply completes the variation at its leaf', () => {
+    assert.match($('trainingStatus').textContent, /Linia ukończona/);
+    assert.ok(!$('trainingBoard').classList.contains('is-playable'));
+  });
+  $('trainingBack').click();
+  practiceLatest();
+  chooseColor(reply.color);
+  await waitFor(() => $('trainingBoard').classList.contains('is-playable'));
+  check('choosing the other colour lets the book play first', () => {
+    assert.strictEqual(trainingFen(), bookMove.fen);
+    playMove(reply.uci);
+    assert.strictEqual(trainingFen(), reply.fen);
+    assert.match($('trainingStatus').textContent, /Linia ukończona/);
+  });
+  $('trainingBack').click();
+  w.goTo(reply.id);
+  $('saveBookmark').click();
+  practiceLatest();
+  check('a bookmarked leaf reports that no further moves are available', () => {
+    assert.match($('trainingStatus').textContent, /Brak dalszych ruchów/);
+    assert.ok($('trainingStart').classList.contains('hidden'));
+  });
+  $('trainingBack').click();
+
+  w.goTo(game.root);
   const original = JSON.stringify(book.games);
   const originalFen = w.playerState().fen;
   $('playBook').click();
   await settle();
+  check('the unrestricted opponent level has no Elo estimate', () => {
+    const options = $('trainingLevel').options;
+    assert.strictEqual(options[3].textContent, 'Poziom 4 (ok. 2722 Elo UCI)');
+    assert.strictEqual(options[4].textContent, 'Poziom 5');
+  });
   $('trainingColor').value = 'b';
   $('trainingColor').dispatchEvent(new w.Event('change'));
   $('trainingStart').click();
@@ -443,6 +551,7 @@ async function trainingChecks(study, second) {
     assert.strictEqual(calls.length, callCount);
   });
 
+  const numberOfBookmarks = entries().length;
   const firstRow = $('bookmarkList').firstElementChild;
   firstRow.querySelector('[data-bookmark-rename]').click();
   $('bookmarkName').value = 'Mój diagram';
@@ -453,7 +562,7 @@ async function trainingChecks(study, second) {
     assert.strictEqual(entries()[0].name, 'Mój diagram');
     w.confirm = () => true;
     $('bookmarkList').firstElementChild.querySelector('button:last-child').click();
-    assert.strictEqual(entries().length, 5);
+    assert.strictEqual(entries().length, numberOfBookmarks - 1);
   });
   w.close();
 }
@@ -665,8 +774,14 @@ async function main() {
   });
 
   check('nothing is reported as unplaced for this game', () => {
+    assert.ok(!$('moveTabs').hidden);
+    assert.strictEqual($('issueCount').textContent, '(0)');
+    $('tabIssues').click();
+    assert.strictEqual($('tabIssues').getAttribute('aria-pressed'), 'true');
+    assert.ok(!$('issueList').classList.contains('hidden'));
     assert.match($('issueList').textContent, /Wszystkie ruchy tego rozdziału udało się odtworzyć/);
     assert.strictEqual($('bookText').querySelectorAll('.mv-unplaced').length, 0);
+    $('tabTree').click();
   });
 
   const second = {
@@ -953,6 +1068,60 @@ async function main() {
     } finally {
       window.HTMLElement.prototype.getBoundingClientRect = getBounds;
     }
+  });
+
+  check('board navigation keeps the reading page until the source page is opened explicitly', () => {
+    const first = nodes[game.root].children.map(id => nodes[id]).find(node => node.is_main);
+    const next = first.children.map(id => nodes[id]).find(node => node.is_main);
+    const paged = structuredClone(study);
+    const move = node => ({ type: 'move', node: node.id, game_id: game.id, text: node.san });
+    paged.games[0].nodes.find(node => node.id === first.id).page = 1;
+    paged.games[0].nodes.find(node => node.id === next.id).page = 2;
+    paged.book_pages = [{ page: 1, content: [move(first)] }, { page: 2, content: [move(next)] }];
+    window.loadStudy(paged, 'strony.json');
+    $('btnNext').click();
+    assert.strictEqual(state().currentId, next.id);
+    assert.strictEqual($('pageNumber').value, '1');
+    $('tabTree').click();
+    assert.strictEqual($('tabTree').getAttribute('aria-pressed'), 'true');
+    $('tabPages').click();
+    assert.strictEqual($('pageNumber').value, '1');
+    $('openMovePage').click();
+    assert.strictEqual($('pageNumber').value, '2');
+    assert.strictEqual(state().currentId, next.id);
+    assert.strictEqual(document.activeElement, $('pageText').querySelector('.current'));
+  });
+
+  check('the game list can be filtered by title or by a page in the game', () => {
+    const filter = $('gameFilter');
+    const list = $('gameList');
+    const search = value => {
+      filter.value = value;
+      filter.dispatchEvent(new window.Event('input', { bubbles: true }));
+      return [...list.querySelectorAll('button:not([hidden])')];
+    };
+    list.scrollTop = 42;
+    assert.ok(search('ljubojevic').length);
+    assert.strictEqual(list.scrollTop, 0);
+    assert.ok(search(String(game.end_page)).length);
+    assert.strictEqual(search('brak-takiej-partii').length, 0);
+    assert.ok(!$('gameFilterEmpty').hidden);
+    assert.strictEqual(search('').length, study.games.length);
+  });
+
+  check('each book keeps its own reading page and existing saved pages still open', () => {
+    const pages = [1, 2, 3].map(page => ({ page, content: [{ type: 'text', text: `Page ${page}` }] }));
+    const first = { ...study, source_id: 'pdf:' + 'a'.repeat(64), book_pages: pages };
+    const second = { ...study, source_id: 'pdf:' + 'b'.repeat(64), book_pages: pages };
+    window.localStorage.setItem('chessReaderPage', JSON.stringify([first.source_id, 2]));
+    assert.strictEqual(window.lastReadPage(first), 2);
+    assert.strictEqual(window.lastReadPage(second), null);
+    window.loadStudy(first, 'first.pdf', null, window.lastReadPage(first));
+    $('pageNext').click();
+    window.loadStudy(second, 'second.pdf');
+    $('pageNext').click();
+    assert.strictEqual(window.lastReadPage(first), 3);
+    assert.strictEqual(window.lastReadPage(second), 2);
   });
 
   dom.window.close();

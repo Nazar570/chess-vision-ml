@@ -61,6 +61,14 @@ def test_automatic_end(fen, reason):
     assert position(fen, move="h8g8").status_code == 409
 
 
+def test_book_legal_moves_follow_the_position_without_game_adjudication():
+    fen = "7k/8/8/8/8/8/R7/K7 w - - 150 77"
+    response = client.post(PREFIX + "/book-legal", json={"fen": fen})
+    assert response.status_code == 200
+    assert "a2h2" in response.json()["legal"]
+    assert position(fen).json()["legal"] == []
+
+
 def test_source_history_repetition_and_draw_claims():
     cycle = ["g1f3", "g8f6", "f3g1", "f6g8"]
     board = chess.Board()
@@ -107,7 +115,7 @@ def uci_stub(monkeypatch, tmp_path):
             engine.events.append(options)
 
         async def play(board, limit, options):
-            engine.events.append((board.fen(en_passant="fen"), limit.time, options))
+            engine.events.append((board.fen(en_passant="fen"), limit.time, limit.depth, options))
             if outcome == "timeout":
                 raise TimeoutError
             if outcome == "failure":
@@ -121,7 +129,7 @@ def uci_stub(monkeypatch, tmp_path):
             return [{"pv": [move]} for move in list(board.legal_moves)[:multipv]]
 
         async def analysis(board, limit, multipv, options):
-            engine.events.append((board.fen(en_passant="fen"), limit.time, multipv, options))
+            engine.events.append((board.fen(en_passant="fen"), limit.time, limit.depth, multipv, options))
             first, alternative, next_best = list(board.legal_moves)[:3]
             result = chess.engine.AnalysisResult()
             score = chess.engine.PovScore(chess.engine.Cp(42), board.turn)
@@ -162,19 +170,23 @@ def uci_stub(monkeypatch, tmp_path):
 def test_engine_levels_move_and_hint_are_isolated(uci_stub):
     opened, _ = uci_stub
     levels = client.get(PREFIX + "/engine").json()["levels"]
-    assert [level["elo"] for level in levels] == [1320, 1788, 2255, 2722, 3190]
+    assert [level["elo"] for level in levels] == [1320, 1788, 2255, 2722, None]
 
-    for level in (0, 4):
+    for level, seconds in enumerate((0.35, 0.60, 0.80, 7.5, 9.5)):
         game = client.post(PREFIX + "/engine", json={"fen": INITIAL, "level": level}).json()
         assert len(game["moves"]) == 1
         assert game["turn"] == "b"
-        assert opened[-1].events[-2] == (INITIAL, 0.5, {"UCI_LimitStrength": True, "UCI_Elo": levels[level]["elo"]})
+        options = (
+            {"UCI_LimitStrength": False, "Skill Level": 20} if level == 4
+            else {"UCI_LimitStrength": True, "UCI_Elo": levels[level]["elo"]}
+        )
+        assert opened[-1].events[-2] == (INITIAL, seconds, 24, options)
 
     for profile, seconds in (("quick", 0.25), ("deep", 1.5)):
         hint = client.post(PREFIX + "/engine", json={"fen": INITIAL, "level": 0, "hint": profile}).json()
         assert set(hint) == {"uci", "san"}
         assert hint["uci"] in position().json()["legal"]
-        assert opened[-1].events[-2] == (INITIAL, seconds, {"UCI_LimitStrength": False, "Skill Level": 20})
+        assert opened[-1].events[-2] == (INITIAL, seconds, None, {"UCI_LimitStrength": False, "Skill Level": 20})
 
     for engine in opened:
         assert len(engine.command) == 1
@@ -211,7 +223,7 @@ def test_stream_reports_legal_partial_results_with_depth_and_white_score(uci_stu
         {"depth": 7, "moves": [next_best], "score": {"cp": None, "mate": -3}},
     ]
     assert len(opened) == 1
-    assert opened[0].events[-2][1] == 10.0
+    assert opened[0].events[-2][1:] == (9.5, 24, 3, {"UCI_LimitStrength": False, "Skill Level": 20})
     assert opened[0].events[-1] == "closed"
 
 

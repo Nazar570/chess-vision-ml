@@ -146,6 +146,7 @@ function createBoardInput(board, promotionBox, { canPlay, canSelect, legalMoves,
 
   function stopDrag() {
     drag?.ghost?.remove();
+    if (drag) document.body.classList.remove('board-piece-held');
     drag = null;
   }
 
@@ -236,6 +237,7 @@ function createBoardInput(board, promotionBox, { canPlay, canSelect, legalMoves,
     const cell = event.target.closest('button[data-square]');
     if (!cell || !event.isPrimary || event.button !== 0 || promotion || !canPlay() || !canSelect(cell)) return;
     drag = { cell, pointer: event.pointerId, x: event.clientX, y: event.clientY, ghost: null };
+    document.body.classList.add('board-piece-held');
   });
   window.addEventListener('pointermove', (event) => {
     if (drag?.pointer !== event.pointerId) return;

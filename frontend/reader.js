@@ -29,6 +29,7 @@ let readerTurnChoice = '';
 let readerMoveRequest = null;
 let readerMoveError = '';
 let studyFileName = '';
+let activeLibraryId = null;
 let profiles = {};
 let profile = 'original';
 let commentaryJob = null;
@@ -39,6 +40,8 @@ let importController = null;
 let pdfFile = null;
 let bookPage = 1;
 let bookPages = new Map();
+let pageReadingOffset = 0;
+let readingScroll = null;
 let gameIndices = new Map();
 const lastNodeByGame = {};
 
@@ -147,18 +150,13 @@ function resetReaderMoves() {
   readerInput.reset();
 }
 
-function goTo(id, diagram = null, keepPage = false) {
+function goTo(id, diagram = null) {
   if (!game || nodeById[id] === undefined) return;
   resetReaderMoves();
   looseFen = null;
   selectedDiagram = diagram;
   currentId = id;
   lastNodeByGame[game.id] = id;
-  const page = game.content?.[diagram]?.page || nodeById[id].page;
-  if (!keepPage && activeTab === 'pages' && bookPages.has(page) && page !== bookPage) {
-    bookPage = page;
-    renderBookPage();
-  }
   renderPosition();
 }
 
@@ -229,6 +227,7 @@ function renderGameList() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'game-item' + (i === gameIndex ? ' active' : '');
+    btn.dataset.gameIndex = i;
     if (i === gameIndex) btn.setAttribute('aria-current', 'true');
     const kind = t(g.kind === 'game' ? 'Partia' : g.kind === 'fragment' ? 'Od diagramu' : 'Pozycja');
     const moves = Number(g.stats.main_moves) + Number(g.stats.variation_moves);
@@ -253,6 +252,22 @@ function renderGameList() {
     };
     list.appendChild(btn);
   });
+  filterGameList();
+}
+
+function filterGameList() {
+  const normalize = value => value.toLocaleLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  const query = normalize(document.getElementById('gameFilter').value.trim());
+  const page = /^\d+$/.test(query) ? Number(query) : null;
+  let matches = 0;
+  for (const button of document.getElementById('gameList').children) {
+    const entry = games[Number(button.dataset.gameIndex)];
+    button.hidden = page === null
+      ? !normalize(button.textContent).includes(query)
+      : page < entry.start_page || page > entry.end_page;
+    if (!button.hidden) matches++;
+  }
+  document.getElementById('gameFilterEmpty').hidden = matches > 0;
 }
 
 function renderBookContents() {
@@ -390,20 +405,20 @@ function renderBookPage() {
   renderTextSegments(text, page.content, null, true);
   text.scrollTop = 0;
   updateBookView();
-  if (typeof study.source_id === 'string') {
-    try { localStorage.setItem('chessReaderPage', JSON.stringify([study.source_id, bookPage])); } catch (_) {}
-  }
+  rememberBookPage();
 }
 
 function selectBookPage(number) {
   if (!bookPages.has(number)) return;
+  pageReadingOffset = 0;
+  readingScroll = null;
   bookPage = number;
   const items = bookPages.get(number).content;
   const interactive = ({ type, game_id }) => gameIndices.has(game_id) && ['move', 'diagram'].includes(type);
   const first = items.find(seg => interactive(seg) && seg.game_id === game?.id) || items.find(interactive);
   if (first) {
     if (game?.id !== first.game_id) selectGame(gameIndices.get(first.game_id));
-    if (first.node != null) goTo(first.node, first.type === 'diagram' ? first.content_index : null, true);
+    if (first.node != null) goTo(first.node, first.type === 'diagram' ? first.content_index : null);
     else showDiagram(first.fen, first.content_index);
   }
   renderBookPage();
@@ -468,9 +483,7 @@ function renderMoveTree() {
 function renderIssues() {
   const el = document.getElementById('issueList');
   const items = game.unresolved || [];
-  document.getElementById('tabIssues').hidden = !items.length;
-  if (!items.length && activeTab === 'issues') showTab('book');
-  document.getElementById('issueCount').textContent = items.length ? `(${items.length})` : '';
+  document.getElementById('issueCount').textContent = `(${items.length})`;
   el.innerHTML = items.length ? items.map((u) => `
     <div>
       <div><strong class="mv-unplaced">${escapeHtml(u.text)}</strong> · ${escapeHtml(t('s. {page}', { page: u.page }))}</div>
@@ -485,25 +498,58 @@ function showTab(name) {
   const tabs = { pages: 'bookPages', book: 'bookText', tree: 'moveTree', issues: 'issueList' };
   Object.entries(tabs).forEach(([key, id]) => {
     document.getElementById(id).classList.toggle('hidden', key !== name);
-    document.getElementById(`tab${key[0].toUpperCase()}${key.slice(1)}`).classList.toggle('active', key === name);
+    const button = document.getElementById(`tab${key[0].toUpperCase()}${key.slice(1)}`);
+    button.classList.toggle('active', key === name);
+    button.setAttribute('aria-pressed', String(key === name));
   });
   activeTab = name;
+  document.getElementById('pageNavigation').hidden = name !== 'pages';
   updateBookView();
+  updateMovePageButton();
   markCurrent(name !== 'pages');
+}
+
+function switchReaderTab(name) {
+  if (name === activeTab) return;
+  const tools = document.getElementById('readingTools');
+  const text = document.getElementById('pageText');
+  const toolbar = tools.getBoundingClientRect();
+  if (activeTab === 'pages') pageReadingOffset = Math.max(0, toolbar.bottom - text.getBoundingClientRect().top);
+  readingScroll = null;
+  showTab(name);
+  if (name === 'pages' && pageReadingOffset) {
+    window.scrollBy(0, text.getBoundingClientRect().top - tools.offsetHeight + pageReadingOffset);
+  } else if (toolbar.top <= 0) {
+    tools.scrollIntoView({ block: 'start' });
+  }
 }
 
 function currentSourcePage() {
   if (activeTab === 'pages') return bookPage;
-  const diagram = game?.content?.[selectedDiagram];
-  return diagram?.page || nodeById[currentId]?.page || game?.start_page || 1;
+  return positionSourcePage() || 1;
 }
 
-function openBookPages(page = currentSourcePage()) {
-  if (activeTab === 'pages' && page === bookPage) return;
-  if (!bookPages.has(page)) return selectBookPage(bookPage);
-  bookPage = page;
-  renderBookPage();
+function positionSourcePage() {
+  const diagram = game?.content?.[selectedDiagram];
+  return diagram?.page || nodeById[currentId]?.page || game?.start_page;
+}
+
+function openBookPages(page) {
+  if (!bookPages.has(page)) return;
+  if (page !== bookPage) {
+    bookPage = page;
+    renderBookPage();
+  }
+  pageReadingOffset = 0;
+  readingScroll = null;
   showTab('pages');
+}
+
+function updateMovePageButton() {
+  const button = document.getElementById('openMovePage');
+  const page = positionSourcePage();
+  button.hidden = !bookPages.has(page) || (activeTab === 'pages' && bookPage === page);
+  if (!button.hidden) button.textContent = t('Otwórz pozycję na stronie {page}', { page });
 }
 
 function scrollToBookHeading() {
@@ -726,6 +772,7 @@ function renderPosition() {
   document.getElementById('btnLast').disabled = !looseFen && continuationId(node) === null;
 
   renderNote(node);
+  updateMovePageButton();
   markCurrent(true);
   window.updateBookmarkButton?.();
 }
@@ -742,16 +789,20 @@ document.addEventListener('click', (event) => {
   }
   if (!game) return;
   const diagram = target.dataset.diagram === undefined ? null : Number(target.dataset.diagram);
-  if (target.dataset.node !== undefined) goTo(Number(target.dataset.node), diagram, fromPage);
+  if (target.dataset.node !== undefined) goTo(Number(target.dataset.node), diagram);
   else if (target.dataset.fen) showDiagram(target.dataset.fen, diagram);
 });
 
 document.addEventListener('keydown', (e) => {
   if (e.defaultPrevented || readerInput.promoting || !game || document.querySelector('details.menu[open], #pdfPreview[open], .page-without-game') || document.body.classList.contains('training-open')
       || e.target.closest?.('input, select, textarea, summary, [role="slider"], [contenteditable]')) return;
+  if (activeTab === 'pages' && ['ArrowUp', 'ArrowDown'].includes(e.key) && !e.target.closest?.('.board-column')) return;
   if (e.key === 'ArrowRight') { navBoard('next'); e.preventDefault(); }
   else if (e.key === 'ArrowLeft') { navBoard('prev'); e.preventDefault(); }
-  else if (e.key === 'Escape' || e.key === 'ArrowUp') { returnToMainLine(); e.preventDefault(); }
+  else if ((e.key === 'Escape' || e.key === 'ArrowUp') && !looseFen && !nodeById[currentId].is_main) {
+    returnToMainLine();
+    e.preventDefault();
+  }
   else if (e.key === 'ArrowDown') {
     const alts = alternativeIds(nodeById[currentId]);
     if (alts.length) { goTo(alts[0]); e.preventDefault(); }
@@ -845,7 +896,12 @@ function assertStudy(data) {
 
 function loadStudy(data, fileName = '', originalPdf = null, startPage = null) {
   assertStudy(data);
+  return displayStudy(data, fileName, originalPdf, startPage);
+}
+
+function displayStudy(data, fileName, originalPdf, startPage, sourceId = getBookmarkStudyId(data)) {
   resetReaderMoves();
+  activeLibraryId = null;
   profiles = {};
   commentaryJob = null;
   commentaryPending = false;
@@ -854,19 +910,21 @@ function loadStudy(data, fileName = '', originalPdf = null, startPage = null) {
   setCommentaryStatus('');
   study = data || {};
   studyFileName = fileName;
-  window.identifyBookmarkStudy?.(study);
+  bookmarkStudyId = sourceId;
   games = study.games || [];
   gameIndices = new Map(games.map((entry, index) => [entry.id, index]));
   bookPages = new Map((study.book_pages || []).map(page => [page.page, page]));
   bookPage = 1;
+  pageReadingOffset = 0;
+  readingScroll = null;
+  document.getElementById('gameFilter').value = '';
   const opened = Boolean(games.length || bookPages.size);
   document.body.classList.toggle('book-open', opened);
   document.getElementById('emptyLibrary').hidden = opened;
   document.getElementById('studyArea').classList.toggle('hidden', !opened);
   document.getElementById('tabPages').hidden = !bookPages.size;
   document.getElementById('tabBook').hidden = !games.length;
-  document.getElementById('tabTree').hidden = !games.length;
-  document.getElementById('tabIssues').hidden = !games.length;
+  document.getElementById('moveTabs').hidden = !games.length;
   document.getElementById('tabBook').textContent = t(bookPages.size ? 'Tekst wybranej partii' : 'Tekst książki');
   document.getElementById('pageNumber').max = bookPages.size;
   document.getElementById('pageTotal').textContent = `/ ${bookPages.size}`;
@@ -910,6 +968,37 @@ document.getElementById('pageNavigation').addEventListener('submit', event => {
 });
 document.getElementById('pagePrevious').addEventListener('click', () => navigateBookPage(bookPage - 1));
 document.getElementById('pageNext').addEventListener('click', () => navigateBookPage(bookPage + 1));
+
+document.getElementById('gameFilter').addEventListener('input', () => {
+  filterGameList();
+  document.getElementById('gameList').scrollTop = 0;
+});
+
+document.getElementById('showReaderBoard').addEventListener('click', () => {
+  readingScroll = window.scrollY;
+  const label = document.getElementById('moveLabel');
+  label.focus({ preventScroll: true });
+  label.closest('.board-column').scrollIntoView({ block: 'start' });
+});
+
+document.getElementById('backToReading').addEventListener('click', () => {
+  document.getElementById('showReaderBoard').focus({ preventScroll: true });
+  if (readingScroll === null) document.getElementById('readingTools').scrollIntoView({ block: 'start' });
+  else window.scrollTo(0, readingScroll);
+  readingScroll = null;
+});
+
+document.getElementById('openMovePage').addEventListener('click', () => {
+  openBookPages(positionSourcePage());
+  const target = document.querySelector('#pageText .current');
+  if (target) {
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'center' });
+  } else {
+    document.getElementById('pageNumber').focus({ preventScroll: true });
+    scrollToBookHeading();
+  }
+});
 
 function navigateBookPage(page) {
   if (!bookPages.has(page)) return;
@@ -970,40 +1059,72 @@ function chooseProfile(value) {
   renderCommentary();
 }
 
-async function waitForCommentary(job, signal) {
+function showCommentary(job, selectedProfile) {
   commentaryJob = job;
-  commentaryPending = true;
+  commentaryPending = Boolean(job);
   document.getElementById('profileControl').hidden = false;
-  chooseProfile(profile);
+  chooseProfile(selectedProfile);
+}
+
+function receiveCommentary(available, pending) {
+  commentaryPending = pending;
+  if (!pending) commentaryJob = null;
+  installCommentaryProfiles(available);
+  rememberBookIfSaved();
+}
+
+async function pollCommentary(job, backend, available, publish, signal) {
+  let retryOnOpen = true;
   try {
-    while (!signal.aborted && job === commentaryJob) {
-      const response = await fetch(`${BACKEND_BASE}/api/commentary/${encodeURIComponent(job)}`, { signal });
-      if (!response.ok) throw new Error();
+    while (!signal?.aborted) {
+      const response = await fetch(`${backend}/api/commentary/${encodeURIComponent(job)}`, { signal });
+      if (!response.ok) {
+        retryOnOpen = response.status >= 500;
+        break;
+      }
       const result = await response.json();
-      if (signal.aborted || job !== commentaryJob) return;
+      if (signal?.aborted) return;
       if (result.state === 'pending') {
-        if (result.standard && !profiles.standard) {
-          installCommentaryProfiles({ ...profiles, standard: result.standard });
-          rememberBookIfSaved();
+        if (result.standard && !available.standard) {
+          available = { ...available, standard: result.standard };
+          await publish(available, true);
         }
         await new Promise((resolve) => setTimeout(resolve, 500));
         continue;
       }
-      if (result.state !== 'complete') throw new Error();
-      installCommentaryProfiles({
-        standard: profiles.standard ?? { games: result.games, stats: result.stats },
-        compact: result.compact,
-      });
+      retryOnOpen = false;
+      if (result.state === 'complete') {
+        available = {
+          standard: result.standard ?? available.standard ?? { games: result.games, stats: result.stats },
+          compact: result.compact,
+        };
+      }
       break;
     }
-  } catch {
-    if (signal.aborted) return;
+  } catch {}
+  if (!signal?.aborted) await publish(available, false, retryOnOpen);
+}
+
+function waitForCommentary(job, signal) {
+  return pollCommentary(job, BACKEND_BASE, profiles, (available, pending) => {
+    if (job === commentaryJob) receiveCommentary(available, pending);
+  }, signal);
+}
+
+function openCachedBook(saved, page = null) {
+  loadStudy(saved.study, saved.fileName, saved.pdf, page);
+  uploadController?.abort();
+  activeLibraryId = saved.libraryId || null;
+  installCommentaryProfiles(saved.profiles || {});
+  const job = (activeLibraryId || saved.backend === BACKEND_BASE) ? saved.job : null;
+  if (saved.requested || job || Object.keys(profiles).length) {
+    showCommentary(job, activeLibraryId ? 'standard' : 'original');
   }
-  if (signal.aborted || job !== commentaryJob) return;
-  commentaryPending = false;
-  commentaryJob = null;
-  updateCommentaryStatus();
-  rememberBookIfSaved();
+  if (job && activeLibraryId) watchLibraryCommentary(saved);
+  else if (job) {
+    uploadController = new AbortController();
+    waitForCommentary(job, uploadController.signal);
+  }
 }
 
 async function analyzePdf() {
@@ -1013,6 +1134,10 @@ async function analyzePdf() {
 
   if (!fileInput.files.length) { fileInput.click(); return; }
   const file = fileInput.files[0];
+  const saveToLibrary = document.getElementById('saveToLibrary').checked;
+  const condense = document.getElementById('condenseNotes').checked;
+  showDuplicateBook(null);
+  libraryStatus('');
   ++openingBookmark;
   importController?.abort();
   importController = new AbortController();
@@ -1027,13 +1152,32 @@ async function analyzePdf() {
     let data;
     let job = null;
     let requested = false;
-    const isPdf = !/\.json$/i.test(file.name);
+    const namedPdf = /\.pdf$/i.test(file.name);
+    const hasPdfHeader = !namedPdf && /^%PDF-\d\.\d/m.test(await file.slice(0, 1024).text());
+    const isPdf = hasPdfHeader || !/\.json$/i.test(file.name);
+    let libraryId = null;
+    let libraryError = null;
+    if (isPdf || saveToLibrary) {
+      try {
+        libraryId = await libraryFileId(file, isPdf);
+        if (signal.aborted) return;
+        const existing = await libraryEntry(libraryId);
+        if (signal.aborted) return;
+        if (existing) {
+          showDuplicateBook(libraryId);
+          return;
+        }
+      } catch (error) {
+        libraryError = error;
+      }
+    }
+    if (signal.aborted) return;
     if (!isPdf) {
       data = JSON.parse(await file.text());
     } else {
       const formData = new FormData();
-      formData.append('file', file);
-      requested = document.getElementById('condenseNotes').checked;
+      formData.append('file', file, hasPdfHeader ? `${file.name}.pdf` : file.name);
+      requested = condense;
       if (requested) {
         formData.append('condense', 'true');
         formData.append('compact', 'true');
@@ -1062,19 +1206,42 @@ async function analyzePdf() {
       error.textContent = t('Plik nie zawiera rozpoznanych ruchów ani pozycji.');
       error.classList.remove('hidden');
     } else {
-      loadStudy(data, file.name, isPdf ? file.slice(0, file.size, 'application/pdf') : null);
+      assertStudy(data);
+      const original = isPdf ? file.slice(0, file.size, 'application/pdf') : null;
+      const sourceId = getBookmarkStudyId(data);
+      const saved = {
+        study: data, fileName: file.name, pdf: original, sourceId,
+        profiles: {}, job, backend: BACKEND_BASE, requested,
+      };
+      if (saveToLibrary) {
+        try {
+          if (!libraryId) throw libraryError;
+          await addLibraryBook(libraryId, saved);
+        } catch (error) {
+          if (error?.name === 'ConstraintError') {
+            if (!signal.aborted) showDuplicateBook(libraryId);
+            return;
+          }
+          if (!signal.aborted) showLibrarySaveError(error);
+          libraryId = null;
+        }
+        if (libraryId && job) watchLibraryCommentary({ ...saved, libraryId });
+        if (signal.aborted) return;
+        if (libraryId) {
+          libraryStatus('Książka zapisana w bibliotece.');
+          if (document.getElementById('libraryDetails').open) refreshLibrary();
+        }
+      } else {
+        libraryId = null;
+      }
+      displayStudy(data, file.name, original, null, sourceId);
+      activeLibraryId = libraryId;
       uploadController?.abort();
       uploadController = new AbortController();
-      document.getElementById('importDetails').open = false;
-      if (job) {
-        profile = 'standard';
-        waitForCommentary(job, uploadController.signal);
-      } else if (requested) {
-        document.getElementById('profileControl').hidden = false;
-        chooseProfile('standard');
-      }
+      if (requested) showCommentary(job, 'standard');
+      if (job && !libraryId) waitForCommentary(job, uploadController.signal);
       rememberBookIfSaved();
-      rememberRecentBook();
+      rememberRecentBook(libraryId);
     }
   } catch (err) {
     if (signal.aborted) return;

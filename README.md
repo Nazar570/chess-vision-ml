@@ -1,37 +1,54 @@
-# Czytelnia szachowa
+# ChessForest
+
+Lokalny czytnik książek szachowych w PDF. Możesz czytać tekst obok planszy, odtwarzać partie i warianty, zapisywać pozycje oraz ćwiczyć ruchy z książki lub grać ze Stockfishem. Czytnik otwiera też zapisane opracowania w formacie JSON projektu.
 
 ## Uruchomienie lokalne
 
-Backend uruchom z katalogu `backend`. Wymaga Pythona 3.11 lub nowszego, środowiska `.venv` i pakietów z `backend/requirements.txt`.
+Potrzebujesz Pythona 3.11 lub nowszego, Node.js 22 (co najmniej 22.13) lub 24 oraz npm. W katalogu repozytorium utwórz środowisko Pythona i zainstaluj zależności backendu.
 
 ```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.txt
 cd backend
-env BACKEND_PORT=8029 BACKEND_RELOAD=false ../.venv/bin/python run.py
+BACKEND_RELOAD=false ../.venv/bin/python run.py
 ```
 
-Uruchom frontend w drugim terminalu z katalogu repozytorium. Instalacja zależności wymaga Node.js 22.13 lub nowszego.
+W drugim terminalu przejdź z katalogu repozytorium do `frontend`.
 
 ```bash
 cd frontend
 npm ci
-python3 -m http.server 5589 --bind 127.0.0.1
+npm run serve
 ```
 
-Otwórz czytelnię. Bez parametru `backend` strona używa ostatnio wybranego adresu lub domyślnie portu 8001. Dla zakładek używaj tego samego adresu frontendu i profilu przeglądarki. [Czytelnia na porcie 5589](http://127.0.0.1:5589/?backend=http://127.0.0.1:8029)
+Otwórz [ChessForest](http://127.0.0.1:5589/?backend=http://127.0.0.1:8001). Backend domyślnie działa pod `127.0.0.1:8001`. Jeśli ustawisz inny `BACKEND_PORT`, podaj go w parametrze `backend` w adresie czytnika. Bez parametru czytnik używa zapamiętanego adresu lub wartości domyślnej.
 
-## Czytanie i komentarz
+## Czytanie i nawigacja
 
-- Wczytaj PDF z warstwą tekstową lub eksport JSON z rozdziałami. Numery stron w czytniku odnoszą się do pliku PDF.
-- **Spis treści** korzysta z zakładek PDF-u lub linków w jego spisie treści. **Strony książki** obejmują także wstępy i tekst bez ruchów, a **Partie i pozycje** prowadzą do odtworzonych linii. Kliknięcie ruchu lub diagramu na stronie ustawia planszę.
-- **Oryginalny PDF** otwiera tę samą stronę w podglądzie. Czytelnia przechowuje ostatni import wraz z PDF-em w przeglądarce, żeby można było wrócić po odświeżeniu.
-- Przy imporcie PDF możesz zaznaczyć **Przygotuj skrót komentarza**. Oryginał otwiera się od razu. Skrót standardowy powstaje w tle i pomija wyłącznie zatwierdzone fragmenty prozy. Widok możesz zmienić podczas oczekiwania. Lokalny model ustawisz zmiennymi `USE_LOCAL_LLM=true`, `OLLAMA_BASE_URL` i `OLLAMA_MODEL` (domyślnie `gemma3:4b`). Gemini włączysz przez `USE_LOCAL_LLM=false` i `GEMINI_API_KEY`. Model główny to `GEMINI_MODEL` (domyślnie `gemini-3.5-flash-lite`), a zapasowe to `GEMINI_FALLBACK_MODELS` (domyślnie `gemini-3.1-flash-lite`). Gemini odczytuje też strony bez warstwy tekstowej.
+- W menu **Otwórz książkę** wybierz PDF lub JSON zapisany w formacie ChessForest. Najlepiej działają PDF-y z warstwą tekstową. Import obejmuje do 500 stron. Wagi `backend/models/chess_piece_model.pth` umożliwiają rozpoznawanie diagramów rastrowych. Bez nich parser nadal odczytuje tekst i może rozpoznawać diagramy z czcionek szachowych.
+- **Spis treści** korzysta z zakładek lub odsyłaczy w PDF-ie. Strony PDF-u obejmują też wstępy i tekst bez ruchów. W menu **Partie i pozycje** wyszukasz po tytule lub numerze strony PDF-u.
+- Kliknij ruch lub diagram w tekście, żeby ustawić planszę. Przyciski pod planszą prowadzą po wybranej linii. Możesz wejść w wariant i wrócić do linii głównej. Zmiana ruchu zachowuje otwartą stronę, a przycisk **Otwórz pozycję na stronie …** prowadzi do miejsca w tekście.
+- **Oryginalny PDF** otwiera bieżącą stronę pliku z własną nawigacją i powiększeniem. Zakładka **Nieodczytane** pokazuje ruchy, których parser nie przypisał do drzewa. Komentarz do pozycji znajduje się pod tekstem.
+- Na małym ekranie użyj **Pokaż planszę** i **Wróć do tekstu**. Uchwyt pod planszą zmienia jej rozmiar i zapamiętuje ustawienie. Kliknięcie logo **ChessForest** wraca z treningu do czytnika.
 
-## Zakładki i trening
+## Biblioteka i zakładki
 
-- Wybierz ruch albo diagram i kliknij **Dodaj zakładkę**. Sekcja **Zakładki** pozwala otworzyć pozycję, zagrać, zmienić nazwę lub usunąć wpis. Po odświeżeniu czytelnia przywraca gałąź, kartę i profil, jeśli zapisała książkę w IndexedDB. Bez tej kopii zakładka otwiera samodzielną pozycję. Wczytanie zgodnego PDF-u lub eksportu JSON ponownie udostępnia drzewo i tekst.
-- **Zagraj z tej pozycji** otwiera ustawienia strony i poziomu. Przy nieustalonej stronie na ruchu wybierz ją osobno. W partii możesz klikać pola, przeciągać figury lub użyć strzałek i Entera. **Podpowiedź** zaznacza ruch i podaje go w SAN. **Od nowa** przywraca pozycję startową.
-- Backend weryfikuje pełny FEN oraz legalność ruchów. Jeżeli legalna ścieżka rozdziału prowadzi do zapisanego FEN-u, jest uwzględniana przy powtórzeniach. Dla samodzielnego diagramu lub pozycji po umownym pasie w komentarzu historia powtórzeń zaczyna się od pozycji startowej.
-- Suwak rozmiaru planszy działa w czytaniu i treningu. Ustawienie jest zapamiętane w przeglądarce.
+- Przy imporcie zaznacz **Zapisz książkę w bibliotece**, żeby zachować opracowanie i oryginalny PDF. Plik o tej samej zawartości można otworzyć z biblioteki bez ponownego importu. Po odświeżeniu czytnik otwiera ostatnią książkę, o ile zapisał ją w przeglądarce. Dla każdej książki pamięta osobno ostatnio otwartą stronę PDF.
+- **Dodaj zakładkę** zapisuje pozycję i jej miejsce w książce. Zakładkę można otworzyć, nazwać lub usunąć. Gdy kopia książki jest dostępna, otwarcie zakładki przywraca pozycję w drzewie wraz z widokiem tekstu. W pozostałych przypadkach dostaniesz samą planszę. Wczytanie tej samej książki ponownie udostępnia drzewo.
+- **Przećwicz** przy zakładce uruchamia ćwiczenie od zapisanej pozycji. Wybierz kolor, odtwarzaj jego ruchy, a aplikacja zagra odpowiedzi z książki. Możesz podejrzeć oczekiwany ruch lub zacząć od nowa. Ćwiczenie wymaga dostępnej kontynuacji z książki i działającego backendu do sprawdzania legalności ruchów.
+- Książki i ostatni import są zapisane lokalnie w IndexedDB, a lista zakładek w `localStorage`. Używaj tego samego adresu frontendu i profilu przeglądarki, żeby wrócić do swoich danych.
+
+## Gra od pozycji
+
+**Zagraj z tej pozycji** otwiera wybór koloru i poziomu przeciwnika. Przy diagramie z nieustaloną stroną na ruchu wybierz ją osobno. Na planszy możesz klikać pola, przeciągać figury lub użyć strzałek i Entera. W trakcie partii możesz przejrzeć ruchy, poprosić o podpowiedź i rozpocząć ponownie od pozycji startowej.
+
+Backend sprawdza FEN i legalność ruchów. Historia z książki jest uwzględniana przy powtórzeniach, jeżeli prowadzi legalnie do wybranej pozycji. Dla samodzielnego diagramu lub pozycji po umownym pasie historia zaczyna się od pozycji startowej.
+
+## Skróty komentarza i skany
+
+Przy imporcie PDF-u opcja **Przygotuj skrót komentarza** uruchamia przygotowanie dwóch skrótów w tle. Oryginał można czytać od razu. Profil komentarza wybierzesz w widoku tekstu wybranej partii.
+
+Ustawienia backendu możesz zmienić w `.env`, korzystając z `.env.example`. Domyślny lokalny model komentarza to `gemma3:4b` w Ollamie. Jego adres i nazwę ustawisz przez `OLLAMA_BASE_URL` i `OLLAMA_MODEL`. Aby użyć Gemini, ustaw `USE_LOCAL_LLM=false` i podaj `GEMINI_API_KEY`. Modele ustawisz przez `GEMINI_MODEL` i `GEMINI_FALLBACK_MODELS`. Gemini może też transkrybować strony bez warstwy tekstowej, gdy włączone jest `LLM_VISION_TRANSCRIBE`. Transkrypcja przez lokalną Ollamę wymaga dodatkowo `OLLAMA_VISION_TRANSCRIBE=true` i modelu obsługującego obrazy.
 
 ## Stockfish
 
@@ -48,13 +65,22 @@ printf '%s  %s\n' '9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e036
   install -m 644 "$sf_tmp_dir/stockfish/Copying.txt" backend/models/stockfish-19/Copying.txt
 ```
 
-Poziomy wynikają z zakresu `UCI_Elo` zgłaszanego przez silnik. Stockfish 19 używa tu 1320, 1788, 2255, 2722 i 3190 Elo UCI. To wartości kalibracji producenta. Gra ma budżet 0,5 s na ruch. Podpowiedzi działają na pełnej sile z budżetem 0,25 s lub 1,5 s. Każde zadanie używa świeżego procesu z 1 wątkiem i 16 MiB tablicy haszującej. Backend wykonuje jedno zadanie silnika jednocześnie. Przy niedostępnym silniku można nadal czytać książki i używać zakładek. [Oficjalne wydanie i suma](https://github.com/official-stockfish/Stockfish/releases/expanded_assets/sf_19) · [Kalibracja Elo UCI](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#how-do-skill-level-and-uci_elo-work)
+Analiza Stockfish w czytelniku, ćwiczeniu pamięciowym i partii pokazuje do trzech propozycji ruchu. Kończy się po osiągnięciu głębokości 24 lub po wyczerpaniu budżetu 9,5 s na wyszukiwanie. Backend daje analizie 10 s od uruchomienia silnika.
+
+Przeciwnik w partii gra po osiągnięciu głębokości 24 lub po wyczerpaniu czasu. Poziomy 1–5 mają odpowiednio 0,35 s, 0,60 s, 0,80 s, 7,5 s i 9,5 s na wyszukiwanie. Poziomy 1–4 korzystają z ograniczenia `UCI_Elo` zależnego od wersji silnika (1320, 1788, 2255 i 2722 w Stockfishu 19). Poziom 5 gra na pełnej sile w wyznaczonym czasie. [Oficjalne wydanie i suma](https://github.com/official-stockfish/Stockfish/releases/expanded_assets/sf_19) · [Kalibracja Elo UCI](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#how-do-skill-level-and-uci_elo-work)
+
+Podpowiedzi w partii działają na pełnej sile z budżetem 0,25 s lub 1,5 s. Każde zadanie używa świeżego procesu z jednym wątkiem i 16 MiB tablicy haszującej. Backend wykonuje jedno zadanie silnika jednocześnie. Przy niedostępnym silniku można nadal czytać książki i używać zakładek.
 
 ## Testy
 
-- Backend w katalogu `backend` — `../.venv/bin/python -m pytest -q tests`.
-- Frontend w katalogu `frontend` — `npm ci`, następnie `npm test`.
+Z katalogu repozytorium zainstaluj zależności testowe i uruchom oba zestawy.
 
-Testy gry używają kontrolowanej atrapy UCI i działają bez pobierania lub instalowania silnika.
+```bash
+.venv/bin/python -m pip install pytest httpx
+(cd backend && ../.venv/bin/python -m pytest -q)
+npm --prefix frontend test
+```
+
+Testy gry używają kontrolowanej atrapy UCI. Część testów odczytu PDF-u uruchamia się, gdy odpowiednie książki testowe są dostępne lokalnie.
 
 Zestaw figur to rastrowa wersja figur Cburnetta dystrybuowana z chessboard.js. [Figury na Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces/Standard_transparent) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)

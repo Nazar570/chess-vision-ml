@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes import router
 from app.api.training import router as training_router
 
-app = FastAPI(title="Chess Book Analyzer")
+app = FastAPI(title="ChessForest")
 
 app.add_middleware(
     CORSMiddleware,

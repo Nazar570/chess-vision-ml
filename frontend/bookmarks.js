@@ -1,16 +1,14 @@
 'use strict';
 
 const BOOKMARK_KEY = 'chessBookBookmarks.v1';
+const BOOK_PAGE_KEY = 'chessReaderPage';
 const bookmarkUi = (id) => document.getElementById(id);
 let bookmarkStudyId = '';
 let bookmarks = [];
 let renameBookmarkId = null;
 
-function identifyBookmarkStudy(data) {
-  if (/^pdf:[a-f0-9]{64}$/.test(data.source_id)) {
-    bookmarkStudyId = data.source_id;
-    return;
-  }
+function getBookmarkStudyId(data) {
+  if (/^pdf:[a-f0-9]{64}$/.test(data.source_id)) return data.source_id;
   const text = JSON.stringify(data.games || [], (_, value) => {
     if (!value || Array.isArray(value) || typeof value !== 'object') return value;
     return Object.fromEntries(Object.keys(value).sort().map((key) => [key, value[key]]));
@@ -21,7 +19,7 @@ function identifyBookmarkStudy(data) {
     first = Math.imul(first ^ text.charCodeAt(i), 0x01000193);
     second = Math.imul(second, 31) + text.charCodeAt(i) | 0;
   }
-  bookmarkStudyId = 'json:' + [text.length, first >>> 0, second >>> 0].map((n) => n.toString(16)).join('-');
+  return 'json:' + [text.length, first >>> 0, second >>> 0].map((n) => n.toString(16)).join('-');
 }
 
 function gameSourceKey(g) {
@@ -80,7 +78,7 @@ function visibleBookPosition() {
   const playablePath = activeColor && path.length > 1 && path.length <= 2049
     && path.slice(1).every((node) => !node.is_null && node.uci);
   return {
-    sourceId: bookmarkStudyId, view: { profile, tab: activeTab },
+    sourceId: bookmarkStudyId, libraryId: activeLibraryId, view: { profile, tab: activeTab },
     anchor: {
       game: key, gameOccurrence, path: sourcePath(path),
       diagram: diagramKey, diagramOccurrence, loose: Boolean(looseFen),
@@ -135,30 +133,50 @@ function openBookmarkInBook(saved) {
 }
 
 let bookDatabase;
-function cachedBook(sourceId, data, keepExisting = false) {
+function bookStorage(mode, operation) {
   if (!bookDatabase) {
     bookDatabase = new Promise((resolve, reject) => {
       const open = indexedDB.open('chessReaderBooks', 1);
       open.onupgradeneeded = () => open.result.createObjectStore('books');
       open.onerror = () => reject(open.error);
       open.onblocked = () => reject(new Error(t('Baza książek jest zajęta.')));
-      open.onsuccess = () => resolve(open.result);
+      open.onsuccess = () => {
+        const db = open.result;
+        db.onversionchange = () => {
+          db.close();
+          bookDatabase = null;
+        };
+        resolve(db);
+      };
     }).catch(error => {
       bookDatabase = null;
       throw error;
     });
   }
   return bookDatabase.then(db => new Promise((resolve, reject) => {
-    const tx = db.transaction('books', data ? 'readwrite' : 'readonly');
-    const store = tx.objectStore('books');
-    const request = data && !keepExisting ? store.put(data, sourceId) : store.get(sourceId);
-    if (data && keepExisting) request.onsuccess = () => {
+    const tx = db.transaction('books', mode);
+    let requestError;
+    tx.onerror = (event) => { requestError = event.target.error; };
+    tx.onabort = () => reject(tx.error || requestError);
+    try {
+      const request = operation(tx.objectStore('books'));
+      tx.oncomplete = () => resolve(request.result);
+    } catch (error) {
+      tx.abort();
+      reject(error);
+    }
+  }));
+}
+
+function cachedBook(sourceId, data, keepExisting = false) {
+  return bookStorage(data ? 'readwrite' : 'readonly', (store) => {
+    if (data && !keepExisting) return store.put(data, sourceId);
+    const request = store.get(sourceId);
+    if (data) request.onsuccess = () => {
       if (!request.result) store.put(data, sourceId);
     };
-    tx.oncomplete = () => resolve(request.result);
-    tx.onabort = () => reject(tx.error);
-    tx.onerror = () => reject(tx.error);
-  }));
+    return request;
+  });
 }
 
 function rememberBookIfSaved() {
@@ -173,28 +191,48 @@ function rememberBookIfSaved() {
   });
 }
 
-function rememberRecentBook() {
+function rememberRecentBook(libraryId = null) {
   if (!study || !window.indexedDB) return;
-  cachedBook('recent', { study, fileName: studyFileName, pdf: pdfFile }).catch(() => {});
+  if (libraryId) {
+    bookStorage('readwrite', (store) => {
+      const request = store.getKey(libraryBookKey(libraryId));
+      request.onsuccess = () => {
+        if (request.result) store.put({ libraryId }, 'recent');
+      };
+      return request;
+    }).catch(() => {});
+  } else {
+    cachedBook('recent', { study, fileName: studyFileName, pdf: pdfFile }).catch(() => {});
+  }
+}
+
+function lastReadPage(data) {
+  try {
+    const savedPage = localStorage.getItem(`${BOOK_PAGE_KEY}:${getBookmarkStudyId(data)}`);
+    if (savedPage !== null) return Number(savedPage);
+    const [sourceId, number] = JSON.parse(localStorage.getItem(BOOK_PAGE_KEY)) || [];
+    if (data.source_id === sourceId) return number;
+  } catch (_) {}
+  return null;
+}
+
+function rememberBookPage() {
+  try { localStorage.setItem(`${BOOK_PAGE_KEY}:${bookmarkStudyId}`, String(bookPage)); } catch {}
 }
 
 async function restoreRecentBook() {
   if (!window.indexedDB) return;
   try {
-    const saved = await cachedBook('recent');
+    const recent = await cachedBook('recent');
+    const saved = recent?.libraryId ? await libraryBook(recent.libraryId) : recent;
     if (saved?.study && !study && !importController && !openingBookmark) {
-      let page = null;
-      try {
-        const [sourceId, number] = JSON.parse(localStorage.getItem('chessReaderPage')) || [];
-        if (saved.study.source_id === sourceId) page = number;
-      } catch (_) {}
-      loadStudy(saved.study, saved.fileName, saved.pdf, page);
+      openCachedBook(saved, lastReadPage(saved.study));
     }
   } catch {}
 }
 
 let openingBookmark = 0;
-async function visitBookmark(entry, invoker, play) {
+async function visitBookmark(entry, invoker, action) {
   const opening = ++openingBookmark;
   if (game) {
     resetReaderMoves();
@@ -204,25 +242,30 @@ async function visitBookmark(entry, invoker, play) {
   if (!inBook && window.indexedDB) {
     let saved;
     try {
-      saved = await cachedBook(entry.sourceId);
+      const id = entry.libraryId || (/^pdf:/.test(entry.sourceId) ? entry.sourceId : null);
+      saved = (id && await libraryBook(id)) || await cachedBook(entry.sourceId);
       if (saved?.study) assertStudy(saved.study);
     } catch { saved = null; }
     if (opening !== openingBookmark) return;
     if (saved?.study) {
       importController?.abort();
       document.getElementById('loadingStatus').classList.add('hidden');
-      uploadController?.abort();
-      uploadController = new AbortController();
-      loadStudy(saved.study, saved.fileName, saved.pdf);
-      installCommentaryProfiles(saved.profiles || {});
-      document.getElementById('profileControl').hidden = !Object.keys(profiles).length && !saved.job;
+      openCachedBook(saved);
       inBook = openBookmarkInBook(entry);
-      if (saved.job && saved.backend === BACKEND_BASE) waitForCommentary(saved.job, uploadController.signal);
     }
   }
   bookmarkUi('bookmarksDetails').open = false;
-  if (play || !inBook) window.openSavedPosition(entry, invoker, { play, inBook });
-  else bookmarkUi('moveLabel').focus();
+  if (action === 'practice') {
+    const line = [];
+    if (inBook && !looseFen) {
+      for (let id = continuationId(nodeById[currentId]); id !== null; id = continuationId(nodeById[id])) {
+        line.push(nodeById[id]);
+      }
+    }
+    window.openSavedPosition(entry, invoker, { inBook, line });
+  } else if (action === 'play' || !inBook) {
+    window.openSavedPosition(entry, invoker, { play: action === 'play', inBook });
+  } else bookmarkUi('moveLabel').focus();
 }
 
 function bookmarkContext(source) {
@@ -305,8 +348,9 @@ function bookmarkArticle(entry) {
   const actions = document.createElement('div');
   actions.className = 'study-actions';
 
-  const open = bookmarkButton(t('Otwórz'), () => visitBookmark(entry, open, false));
-  const play = bookmarkButton(t('Zagraj z tej pozycji'), () => visitBookmark(entry, play, true));
+  const open = bookmarkButton(t('Otwórz'), () => visitBookmark(entry, open, 'open'));
+  const play = bookmarkButton(t('Zagraj z tej pozycji'), () => visitBookmark(entry, play, 'play'));
+  const practice = bookmarkButton(t('Przećwicz'), () => visitBookmark(entry, practice, 'practice'));
   const rename = bookmarkButton(t('Zmień nazwę'), () => {
     renameBookmarkId = entry.id;
     renderBookmarks();
@@ -314,7 +358,7 @@ function bookmarkArticle(entry) {
     bookmarkUi('bookmarkName').select();
   });
   rename.dataset.bookmarkRename = entry.id;
-  actions.append(open, play, rename, bookmarkButton(t('Usuń'), () => {
+  actions.append(open, play, practice, rename, bookmarkButton(t('Usuń'), () => {
     if (!window.confirm(t('Usunąć zakładkę „{name}”?', { name: entry.name }))) return;
     if (changeBookmarks((list) => list.filter((item) => item.id !== entry.id), t('Zakładka usunięta.'))) {
       bookmarkUi('bookmarksDetails').querySelector('summary').focus();

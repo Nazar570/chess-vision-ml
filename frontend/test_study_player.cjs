@@ -57,7 +57,7 @@ function boardPlacement(document) {
   return rows.join('/');
 }
 
-async function loadPage(restoredBookmarks = null) {
+async function loadPage(restoredBookmarks = null, muted = false) {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const dom = new JSDOM(html, {
     url: `${ORIGIN}index.html`,
@@ -66,6 +66,13 @@ async function loadPage(restoredBookmarks = null) {
     pretendToBeVisual: true,
     beforeParse(window) {
       if (restoredBookmarks) window.localStorage.setItem('chessBookBookmarks.v1', restoredBookmarks);
+      if (muted) window.localStorage.setItem('chessReaderSoundMuted', 'true');
+      window.playedSounds = [];
+      window.HTMLMediaElement.prototype.play = function () {
+        window.playedSounds.push(this.src.split('/').pop());
+        return Promise.reject(new window.DOMException('Autoplay blocked', 'NotAllowedError'));
+      };
+      window.HTMLMediaElement.prototype.pause = () => {};
       Object.defineProperty(window.HTMLElement.prototype, 'offsetWidth', { get() { return 400; } });
       Object.defineProperty(window.HTMLElement.prototype, 'clientWidth', { get() { return 400; } });
       window.HTMLElement.prototype.scrollIntoView = () => {};
@@ -83,6 +90,7 @@ async function loadPage(restoredBookmarks = null) {
 async function trainingChecks(study, second) {
   const dom = await loadPage();
   const w = dom.window;
+  const soundFor = (san) => san.includes('x') ? 'piece-capture.mp3' : 'piece-placement.mp3';
   const $ = (id) => w.document.getElementById(id);
   const entries = () => JSON.parse(w.localStorage.getItem('chessBookBookmarks.v1'));
   const sourceId = (char) => 'pdf:' + char.repeat(64);
@@ -301,6 +309,7 @@ async function trainingChecks(study, second) {
     assert.ok(!$('trainingBoard').querySelector('.hint-arrow'));
   });
   const beforeIllegal = $('trainingStatus').textContent;
+  w.playedSounds.length = 0;
   const legalMoves = new Chess(fork.fen).moves({ verbose: true });
   const from = bookMove.uci.slice(0, 2);
   const invalid = [...$('trainingBoard').querySelectorAll('[data-square]')].find(({ dataset: { square } }) =>
@@ -315,6 +324,7 @@ async function trainingChecks(study, second) {
   check('a different legal move at the fork preserves the bookmarked position', () => {
     assert.match($('trainingStatus').textContent, /Inny ruch niż w książce/);
     assert.strictEqual(trainingFen(), fork.fen);
+    assert.deepStrictEqual(w.playedSounds, []);
   });
   $('showHint').click();
   check('practice hint shows the book move and keeps the same position', () => {
@@ -335,6 +345,7 @@ async function trainingChecks(study, second) {
   check('the automatic book reply completes the variation at its leaf', () => {
     assert.match($('trainingStatus').textContent, /Linia ukończona/);
     assert.ok(!$('trainingBoard').classList.contains('is-playable'));
+    assert.deepStrictEqual(w.playedSounds, [soundFor(bookMove.san), soundFor(bookMove.san), soundFor(reply.san)]);
   });
   $('trainingBack').click();
   practiceLatest();
@@ -368,6 +379,7 @@ async function trainingChecks(study, second) {
   });
   $('trainingColor').value = 'b';
   $('trainingColor').dispatchEvent(new w.Event('change'));
+  w.playedSounds.length = 0;
   $('trainingStart').click();
   $('trainingStart').click();
   await settle();
@@ -376,6 +388,7 @@ async function trainingChecks(study, second) {
     assert.match($('trainingStatus').textContent, /Twój ruch · Czarne/);
     assert.notStrictEqual(trainingFen(), originalFen);
     assert.strictEqual(calls.at(-1).level, 0);
+    assert.deepStrictEqual(w.playedSounds, ['piece-placement.mp3']);
   });
 
   $('hintProfile').value = 'deep';
@@ -404,6 +417,7 @@ async function trainingChecks(study, second) {
     assert.ok(!$('trainingBoard').querySelector('.hint-arrow'));
     assert.strictEqual($('trainingSan').children.length, 2);
     assert.match($('trainingStatus').textContent, /Kontrolowana awaria/);
+    assert.deepStrictEqual(w.playedSounds, ['piece-placement.mp3', soundFor(playerMove.san)]);
   });
 
   failEngine = false;
@@ -440,6 +454,7 @@ async function trainingChecks(study, second) {
 
   $('trainingAnalysis').click();
   await waitFor(() => $('trainingBoard').querySelector('.hint-arrow'));
+  w.playedSounds.length = 0;
   $('trainingPrev').click();
   check('reviewing the initial position immediately clears live arrows and locks play', () => {
     assert.strictEqual(trainingFen(), originalFen);
@@ -455,6 +470,7 @@ async function trainingChecks(study, second) {
     assert.strictEqual(trainingFen(), afterLevelChange);
     assert.ok($('trainingBoard').querySelector('button.is-source'));
     assert.ok(!$('trainingBoard').querySelector('.hint-arrow'));
+    assert.deepStrictEqual(w.playedSounds, ['piece-placement.mp3', 'piece-placement.mp3']);
   });
 
   delayEngine = true;
@@ -637,11 +653,33 @@ async function main() {
       assert.ok($('variationBar').classList.contains('hidden'), 'side-line bar must stay hidden');
     }
     assert.deepStrictEqual(played, BOOK_MAIN_LINE);
+    assert.deepStrictEqual(window.playedSounds, BOOK_MAIN_LINE.map((san) =>
+      san.includes('x') ? 'piece-capture.mp3' : 'piece-placement.mp3'));
     assert.strictEqual($('moveLabel').textContent, '21...Rfe8?');
     assert.ok($('btnNext').disabled, 'end of the main line on these pages');
   });
 
+  $('muteMoveSound').click();
+  const muted = window.localStorage.getItem('chessReaderSoundMuted');
+  const soundCount = window.playedSounds.length;
+  $('btnFirst').click();
+  $('btnNext').click();
+  const mutedPage = await loadPage(null, muted === 'true');
+  check('mute suppresses playback and persists across page loads', () => {
+    assert.strictEqual(muted, 'true');
+    assert.strictEqual(state().node.san, 'e4');
+    assert.strictEqual(window.playedSounds.length, soundCount);
+    const restored = mutedPage.window.document.getElementById('muteMoveSound');
+    assert.strictEqual(restored.getAttribute('aria-pressed'), 'true');
+    restored.click();
+    assert.strictEqual(mutedPage.window.localStorage.getItem('chessReaderSoundMuted'), 'false');
+  });
+  mutedPage.window.close();
+  $('muteMoveSound').click();
+  $('btnLast').click();
+
   check('← and ⏮ go back; the keyboard works too', () => {
+    window.playedSounds.length = 0;
     click($('btnPrev'));
     assert.strictEqual(state().node.label, '21.Nxe6');
     key('ArrowLeft');
@@ -652,6 +690,9 @@ async function main() {
     assert.strictEqual(state().currentId, game.root);
     click($('btnLast'));
     assert.strictEqual(state().node.label, '21...Rfe8');
+    assert.deepStrictEqual(window.playedSounds, [
+      'piece-placement.mp3', 'piece-capture.mp3', 'piece-capture.mp3',
+    ]);
   });
 
   const byLabel = (label, parentLabel) => game.nodes.find(
@@ -1070,25 +1111,45 @@ async function main() {
     }
   });
 
-  check('board navigation keeps the reading page until the source page is opened explicitly', () => {
-    const first = nodes[game.root].children.map(id => nodes[id]).find(node => node.is_main);
-    const next = first.children.map(id => nodes[id]).find(node => node.is_main);
-    const paged = structuredClone(study);
-    const move = node => ({ type: 'move', node: node.id, game_id: game.id, text: node.san });
-    paged.games[0].nodes.find(node => node.id === first.id).page = 1;
-    paged.games[0].nodes.find(node => node.id === next.id).page = 2;
-    paged.book_pages = [{ page: 1, content: [move(first)] }, { page: 2, content: [move(next)] }];
+  check('board navigation follows the played move across three PDF pages', () => {
+    const paged = {
+      ...study,
+      book_pages: [1, 2, 3].map(page => ({
+        page,
+        content: [
+          { type: 'text', text: `Page ${page}` },
+          ...game.nodes.filter(node => node.parent !== null && node.page === page).map(node => ({
+            type: 'move', node: node.id, game_id: game.id, text: node.san,
+          })),
+        ],
+      })),
+    };
     window.loadStudy(paged, 'strony.json');
+    const expectPage = (page, label) => {
+      assert.strictEqual(state().node.label, label);
+      assert.strictEqual($('pageNumber').value, String(page));
+      assert.match($('pageText').textContent, new RegExp(`^Page ${page}`));
+      assert.strictEqual($('pageText').querySelector('.current').dataset.node, String(state().currentId));
+      assert.ok($('openMovePage').hidden);
+      assert.strictEqual(window.lastReadPage(paged), page);
+    };
+    $('pageText').querySelector(`[data-node="${byLabel('11...Nc6').id}"]`).click();
+    key('ArrowRight');
+    expectPage(2, '12.Nxc6');
+    $('pageText').querySelector(`[data-node="${byLabel('16.Bh3').id}"]`).click();
     $('btnNext').click();
-    assert.strictEqual(state().currentId, next.id);
-    assert.strictEqual($('pageNumber').value, '1');
+    expectPage(3, '16...Ne5');
+    $('btnPrev').click();
+    expectPage(2, '16.Bh3');
+    $('pageText').querySelector(`[data-node="${byLabel('12.Nxc6').id}"]`).click();
+    key('ArrowLeft');
+    expectPage(1, '11...Nc6');
+
     $('tabTree').click();
+    $('btnNext').click();
     assert.strictEqual($('tabTree').getAttribute('aria-pressed'), 'true');
-    $('tabPages').click();
-    assert.strictEqual($('pageNumber').value, '1');
     $('openMovePage').click();
-    assert.strictEqual($('pageNumber').value, '2');
-    assert.strictEqual(state().currentId, next.id);
+    expectPage(2, '12.Nxc6');
     assert.strictEqual(document.activeElement, $('pageText').querySelector('.current'));
   });
 

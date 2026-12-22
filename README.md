@@ -27,9 +27,10 @@ Otwórz [ChessForest](http://127.0.0.1:5589/?backend=http://127.0.0.1:8001). Bac
 
 - W menu **Otwórz książkę** wybierz PDF lub JSON zapisany w formacie ChessForest. Najlepiej działają PDF-y z warstwą tekstową. Import obejmuje do 500 stron. Wagi `backend/models/chess_piece_model.pth` umożliwiają rozpoznawanie diagramów rastrowych. Bez nich parser nadal odczytuje tekst i może rozpoznawać diagramy z czcionek szachowych.
 - **Spis treści** korzysta z zakładek lub odsyłaczy w PDF-ie. Strony PDF-u obejmują też wstępy i tekst bez ruchów. W menu **Partie i pozycje** wyszukasz po tytule lub numerze strony PDF-u.
-- Kliknij ruch lub diagram w tekście, żeby ustawić planszę. Przyciski pod planszą prowadzą po wybranej linii. Możesz wejść w wariant i wrócić do linii głównej. Zmiana ruchu zachowuje otwartą stronę, a przycisk **Otwórz pozycję na stronie …** prowadzi do miejsca w tekście.
+- Kliknij ruch lub diagram w tekście, żeby ustawić planszę. Strzałki i przyciski pod planszą prowadzą po wybranej linii i przełączają widok stron na stronę ruchu. Możesz wejść w wariant i wrócić do linii głównej. Przycisk **Otwórz pozycję na stronie …** pozwala przejść do miejsca w tekście także z innych zakładek.
 - **Oryginalny PDF** otwiera bieżącą stronę pliku z własną nawigacją i powiększeniem. Zakładka **Nieodczytane** pokazuje ruchy, których parser nie przypisał do drzewa. Komentarz do pozycji znajduje się pod tekstem.
 - Na małym ekranie użyj **Pokaż planszę** i **Wróć do tekstu**. Uchwyt pod planszą zmienia jej rozmiar i zapamiętuje ustawienie. Kliknięcie logo **ChessForest** wraca z treningu do czytnika.
+- Przycisk głośnika w nagłówku wycisza dźwięki ruchów we wszystkich trybach. Przeglądarka zapamiętuje ustawienie.
 
 ## Biblioteka i zakładki
 
@@ -84,3 +85,5 @@ npm --prefix frontend test
 Testy gry używają kontrolowanej atrapy UCI. Część testów odczytu PDF-u uruchamia się, gdy odpowiednie książki testowe są dostępne lokalnie.
 
 Zestaw figur to rastrowa wersja figur Cburnetta dystrybuowana z chessboard.js. [Figury na Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces/Standard_transparent) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+
+Dźwięki ruchów to podglądy MP3 HQ nagrań el_boss z zestawu Chess Puzzle Blitz SFX. [Piece Placement](https://freesound.org/people/el_boss/sounds/546119/) · [Piece Capture](https://freesound.org/people/el_boss/sounds/546120/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)

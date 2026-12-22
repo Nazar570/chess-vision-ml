@@ -198,8 +198,7 @@ function prepareExerciseTurn() {
         resolve();
       }, { once: true });
     }), () => {
-      exercise.ply++;
-      prepareExerciseTurn();
+      advanceExercise();
     });
   } else {
     runTrainingRequest('bookLegal', async (signal) => {
@@ -218,10 +217,17 @@ function playExerciseMove(move) {
     training.error = t('Inny ruch niż w książce. Spróbuj ponownie.');
   } else {
     training.error = '';
-    exercise.ply++;
-    prepareExerciseTurn();
+    advanceExercise();
   }
   renderTraining();
+}
+
+function advanceExercise() {
+  const exercise = training.exercise;
+  const move = exercise.line[exercise.ply];
+  exercise.ply++;
+  playMoveSound(move);
+  prepareExerciseTurn();
 }
 
 function playerTurnOnBoard() {
@@ -239,7 +245,7 @@ function engineTurn() {
   if (training.mode !== 'play' || training.reviewPly !== null || training.position.outcome || playerTurn()) return;
   const body = { ...trainingPayload(), level: training.level };
   runTrainingRequest('engine', (signal) => trainingApi('engine', body, signal), (position) => {
-    setTrainingPosition(position);
+    setTrainingPosition(position, body.moves.length);
   }, engineTurn);
 }
 
@@ -250,16 +256,17 @@ function trainingAction(action) {
   training.hint = null;
   runTrainingRequest('validate', (signal) => trainingApi('position', body, signal), (position) => {
     training.reviewPly = null;
-    setTrainingPosition(position);
+    setTrainingPosition(position, action.move ? body.moves.length : null);
     engineTurn();
   }, () => trainingAction(action));
 }
 
-function setTrainingPosition(position) {
+function setTrainingPosition(position, previousPly = null) {
   training.position = position;
   const { fen, legal, turn, outcome, moves } = position;
   training.positionHistory.length = moves.length + 1;
   training.positionHistory[moves.length] = { fen, legal, turn, outcome };
+  if (previousPly !== null && moves.length === previousPly + 1) playMoveSound(moves.at(-1));
 }
 
 function moveTrainingHistory(offset) {
@@ -270,7 +277,8 @@ function moveTrainingHistory(offset) {
 function goToTrainingPly(target) {
   if (training.request?.kind === 'validate') return false;
   const latest = training.position.moves.length;
-  if (target < 0 || target > latest || target === (training.reviewPly ?? latest)) return false;
+  const current = training.reviewPly ?? latest;
+  if (target < 0 || target > latest || target === current) return false;
   cancelTrainingRequest();
   trainingInput.reset();
   Object.assign(training, {
@@ -279,6 +287,9 @@ function goToTrainingPly(target) {
   });
   engineTurn();
   renderTraining();
+  if (Math.abs(target - current) === 1) {
+    playMoveSound(training.position.moves[Math.max(target, current) - 1]);
+  }
   return true;
 }
 

@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ChessForest</title>
   <link rel="icon" href="vendor/chessboard/img/chesspieces/wikipedia/bN.png">
-  <link rel="stylesheet" href="reader.css?v=16">
-  <script defer src="i18n.js?v=7"></script>
+  <link rel="stylesheet" href="reader.css?v=17">
+  <script defer src="i18n.js?v=8"></script>
+  <script defer src="move-sound.js?v=1"></script>
   <script defer src="board.js?v=6"></script>
   <script defer src="board-analysis.js?v=5"></script>
   <script defer src="pdf-preview.js?v=3"></script>
-  <script defer src="reader.js?v=9"></script>
+  <script defer src="reader.js?v=12"></script>
   <script defer src="bookmarks.js?v=6"></script>
   <script defer src="library.js?v=2"></script>
-  <script defer src="training.js?v=7"></script>
+  <script defer src="training.js?v=9"></script>
 </head>
 <body>
 <header class="masthead">
@@ -51,13 +52,23 @@
         </details>
       </section>
     </div>
-    <details id="languageMenu" class="menu language-menu">
-      <summary aria-label="Język" title="Język"><span class="flag flag-pl" aria-hidden="true"></span><span class="language-code">PL</span></summary>
-      <div class="flyout language-list">
-        <button type="button" data-language="pl" lang="pl" aria-label="Polski"><span class="flag flag-pl" aria-hidden="true"></span>PL</button>
-        <button type="button" data-language="en" lang="en" aria-label="English"><span class="flag flag-en" aria-hidden="true"></span>EN</button>
-      </div>
-    </details>
+    <div class="header-settings">
+      <button id="muteMoveSound" type="button" aria-label="Wyciszenie ruchów" title="Wyciszenie ruchów" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="sound-waves" d="M16 9a4 4 0 0 1 0 6m2.5-9a8 8 0 0 1 0 12"/>
+          <path class="sound-off" d="m16 10 5 5m0-5-5 5"/>
+        </svg>
+      </button>
+      <details id="languageMenu" class="menu language-menu">
+        <summary aria-label="Język" title="Język"><span class="flag flag-pl" aria-hidden="true"></span><span class="language-code">PL</span></summary>
+        <div class="flyout language-list">
+          <button type="button" data-language="pl" lang="pl" aria-label="Polski"><span class="flag flag-pl" aria-hidden="true"></span>PL</button>
+          <button type="button" data-language="en" lang="en" aria-label="English"><span class="flag flag-en" aria-hidden="true"></span>EN</button>
+        </div>
+      </details>
+    </div>
   </div>
 </header>
 <main>

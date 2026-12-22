@@ -150,14 +150,29 @@ function resetReaderMoves() {
   readerInput.reset();
 }
 
-function goTo(id, diagram = null) {
+function goTo(id, diagram = null, { replay = false, followPage = false } = {}) {
   if (!game || nodeById[id] === undefined) return;
+  const node = nodeById[id];
+  const previous = nodeById[currentId];
+  const replayed = replay && !looseFen && !readerTrial
+    ? (node.parent === currentId ? node : previous?.parent === id ? previous : null)
+    : null;
   resetReaderMoves();
   looseFen = null;
   selectedDiagram = diagram;
   currentId = id;
   lastNodeByGame[game.id] = id;
+  if (followPage && activeTab === 'pages') {
+    const page = positionSourcePage();
+    if (page !== bookPage && pageHasGame(page)) {
+      bookPage = page;
+      pageReadingOffset = 0;
+      readingScroll = null;
+      renderBookPage();
+    }
+  }
   renderPosition();
+  playMoveSound(replayed);
 }
 
 function showDiagram(fen, diagram = null) {
@@ -170,22 +185,22 @@ function showDiagram(fen, diagram = null) {
 function navBoard(action) {
   if (!game) return;
   const node = nodeById[currentId];
-  if (looseFen) { goTo(currentId); return; }
+  if (looseFen) { goTo(currentId, null, { followPage: true }); return; }
   if (action === 'next') {
     const next = continuationId(node);
-    if (next !== null) goTo(next);
+    if (next !== null) goTo(next, null, { replay: true, followPage: true });
   } else if (action === 'prev') {
-    if (node.parent !== null) goTo(node.parent);
+    if (node.parent !== null) goTo(node.parent, null, { replay: true, followPage: true });
   } else if (action === 'first') {
-    goTo(game.root);
+    goTo(game.root, null, { followPage: true });
   } else if (action === 'last') {
-    goTo(lineEndId(currentId));
+    goTo(lineEndId(currentId), null, { followPage: true });
   }
 }
 
 function returnToMainLine() {
   if (!game) return;
-  goTo(mainAncestorId(currentId));
+  goTo(mainAncestorId(currentId), null, { followPage: true });
 }
 
 function selectGame(index) {
@@ -425,11 +440,14 @@ function selectBookPage(number) {
   showTab('pages');
 }
 
+function pageHasGame(page) {
+  return bookPages.get(page)?.content.some(seg =>
+    seg.game_id === game?.id && (seg.type === 'move' || seg.type === 'diagram'));
+}
+
 function updateBookView() {
   const pages = activeTab === 'pages';
-  const content = bookPages.get(bookPage)?.content || [];
-  const noPosition = !game || (pages && !content.some(seg =>
-    seg.game_id === game.id && (seg.type === 'move' || seg.type === 'diagram')));
+  const noPosition = !game || (pages && !pageHasGame(bookPage));
   const area = document.getElementById('studyArea');
   area.classList.toggle('page-without-game', noPosition);
   area.classList.toggle('page-view', pages);
@@ -709,6 +727,7 @@ function playReaderMove(move) {
   const anchor = readerTrial?.anchor ?? { gameIndex, currentId, looseFen, selectedDiagram, fen: bookFen() };
   requestReaderPosition({ ...payload, move }, (position) => {
     readerTrial = { anchor, start, position };
+    playMoveSound(position.moves.at(-1));
   });
 }
 
@@ -789,7 +808,11 @@ document.addEventListener('click', (event) => {
   }
   if (!game) return;
   const diagram = target.dataset.diagram === undefined ? null : Number(target.dataset.diagram);
-  if (target.dataset.node !== undefined) goTo(Number(target.dataset.node), diagram);
+  if (target.dataset.node !== undefined) {
+    goTo(Number(target.dataset.node), diagram, {
+      replay: diagram === null, followPage: Boolean(target.closest('#altChips')),
+    });
+  }
   else if (target.dataset.fen) showDiagram(target.dataset.fen, diagram);
 });
 
@@ -805,7 +828,7 @@ document.addEventListener('keydown', (e) => {
   }
   else if (e.key === 'ArrowDown') {
     const alts = alternativeIds(nodeById[currentId]);
-    if (alts.length) { goTo(alts[0]); e.preventDefault(); }
+    if (alts.length) { goTo(alts[0], null, { replay: true, followPage: true }); e.preventDefault(); }
   }
 });
 

@@ -5,6 +5,7 @@ const languages = ['pl', 'en'];
 
 const english = {
   'Język': 'Language',
+  'Wyciszenie ruchów': 'Mute move sounds',
   'Polski': 'Polish',
   'English': 'English',
   'Otwórz książkę': 'Open book',

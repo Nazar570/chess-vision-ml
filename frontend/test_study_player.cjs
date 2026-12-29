@@ -573,9 +573,17 @@ async function trainingChecks(study, second) {
 
   const numberOfBookmarks = entries().length;
   const firstRow = $('bookmarkList').firstElementChild;
+  $('bookmarksDetails').open = true;
   firstRow.querySelector('[data-bookmark-rename]').click();
+  const openWhileRenaming = $('bookmarksDetails').open;
   $('bookmarkName').value = 'Mój diagram';
-  $('bookmarkName').form.requestSubmit();
+  $('bookmarkName').form.querySelector('.study-primary').click();
+  check('the bookmark menu stays open while a bookmark is renamed', () => {
+    assert.ok(openWhileRenaming);
+    assert.ok($('bookmarksDetails').open);
+    w.document.body.click();
+    assert.ok(!$('bookmarksDetails').open);
+  });
   w.confirm = () => false;
   $('bookmarkList').firstElementChild.querySelector('button:last-child').click();
   check('rename persists and deleting a bookmark requires confirmation', () => {

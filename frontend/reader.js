@@ -1339,7 +1339,7 @@ for (const menu of document.querySelectorAll('details.menu')) {
 }
 document.addEventListener('click', event => {
   for (const menu of document.querySelectorAll('details.menu[open]')) {
-    if (!menu.contains(event.target) && !event.target.closest('#emptyLibrary')) menu.open = false;
+    if (!event.composedPath().includes(menu) && !event.target.closest('#emptyLibrary')) menu.open = false;
   }
 });
 document.addEventListener('keydown', event => {

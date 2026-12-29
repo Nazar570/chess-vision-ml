@@ -69,8 +69,14 @@ _CHESS_WORDS = re.compile(
     r"exercises?|calculate|coordinate|notation|cent(?:re|er|ral)\w*|board|flanks?|wings?|kingside|queenside|"
     r"majority|minority|endgame|middlegame|develop\w*|activ\w*|blockad\w*|outposts?|weakness\w*|"
     r"structure|harmony|maneuv\w*|manoeuv\w*|exchang\w*|trad(?:e|es|ed|ing)|motifs?|prophyla\w*|plans?|"
-    r"techni(?:que|cal\w*)|strateg\w*|positional\w*|zugzwang|windmill|concessions?)\b", re.IGNORECASE,
+    r"techni(?:que|cal\w*)|strateg\w*|positional\w*|zugzwang|windmill|concessions?|"
+    r"material|win(?:s|ning|ner)?|won|los(?:e|es|ing|s)|lost|draw(?:n|s|ish)?|resign\w*|combinations?|"
+    r"diagrams?|recommend\w*|advice|advis\w*|principles?|concepts?|theor\w*|postulates?|overprotect\w*|"
+    r"key points?|premature\w*|dubious|mistakes?|errors?|blunders?|inaccura\w*|correct\w*|refut\w*|"
+    r"strong\w*|weak\w*|danger\w*|compensation|pressure|simplif\w*|zwischenzug|en passant|promot\w*)\b",
+    re.IGNORECASE,
 )
+_SOURCE_ABBREVIATION = re.compile(r"\b(?:pp?|vol|ed|eds|fig|figs|diag|ch)\.$", re.IGNORECASE)
 _COMPACT_PROTECTED = re.compile(
     r"\b(?:[KQRBN][a-h]?[1-8]?x?|[a-h]x)?[a-h][1-8]\b|"
     r"\b\d+\.(?:\.\.)?\s*(?=[a-hKQRBNO0])|"
@@ -111,12 +117,13 @@ def _sentences(masked: str):
     start = 0
     for boundary in _END.finditer(masked):
         end = boundary.end()
-        if _ABBREVIATION_RE.search(masked[:boundary.start() + 1]):
+        before = masked[:boundary.start() + 1]
+        if _ABBREVIATION_RE.search(before) or _SOURCE_ABBREVIATION.search(before):
             continue
         following = masked[end:].lstrip(" \"“‘«")
         if following and following[0].islower():
             continue
-        if re.search(r"(?<!\w)[A-Z]\.$", masked[:boundary.start() + 1]):
+        if re.search(r"(?<!\w)[A-Z]\.$", before):
             continue
         yield start, end
         start = end
@@ -165,7 +172,7 @@ def _compact_candidates(text: str, masked: str, previous: tuple[Edit, ...]) -> l
             candidates.append(Edit(start, start + prefix.end()))
             continue
         if ("\x00" not in masked[start:end] and span and span[0].isupper()
-                and len(_WORD.findall(span)) >= 3
+                and (len(_WORD.findall(span)) >= MIN_WORDS or _DIGRESSION.search(span))
                 and not _LINKED_START.match(span)
                 and span.count("(") == span.count(")") and span.count("[") == span.count("]")):
             if name := _NAMED_LINE.search(span):

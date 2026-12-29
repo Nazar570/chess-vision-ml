@@ -272,6 +272,12 @@ def test_dry_profile_applies_valid_decisions_and_keeps_malformed_or_missing_pass
     "That means either adding another attacker, or removing the defender.",
     "The resulting ending is quite instructive.",
     "Chances are even; this is the main line of the Scotch Game.",
+    "He will have to give away his extra material to secure a win.",
+    "This recommendation was soon tried at the highest level.",
+    "This proves to be premature.",
+    "Understandable, but too bold.",
+    "The most popular.",
+    "The same point is illustrated in the next diagram.",
 ])
 
 
@@ -279,6 +285,13 @@ def test_notes_with_notation_tasks_or_connectives_are_locked(text):
     block = Block("text", 1, [Segment("text", text)])
     assert not commentary._passage(block).candidates
     assert not commentary._passage(block, previous=()).candidates
+
+
+def test_page_reference_does_not_end_a_sentence():
+    text = "From the memoirs of the champion, p. nine of the first edition."
+    assert list(commentary._sentences(text)) == [(0, len(text))]
+    text = "From the memoirs of the champion, p. IX of the first edition."
+    assert list(commentary._sentences(text)) == [(0, len(text))]
 
 
 def pdf():

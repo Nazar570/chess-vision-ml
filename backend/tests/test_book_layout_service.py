@@ -251,3 +251,23 @@ def test_line_hyphens_are_removed_only_where_the_book_spells_the_word_whole():
 
     assert para.text == "The position invites a counter-attack and over-protection."
     assert len(para.bold) == len(para.text) and para.breaks == []
+
+
+def test_diagrams_in_both_columns_are_all_kept_in_reading_order():
+    def build(doc):
+        page = doc.new_page(width=600, height=800)
+        for i in range(8):
+            page.insert_text((50, 100 + 14 * i), f"left text above the board line {i}", fontsize=10)
+            page.insert_text((50, 400 + 14 * i), f"left text below the board line {i}", fontsize=10)
+        for i in range(24):
+            page.insert_text((320, 100 + 14 * i), f"right text above the board line {i}", fontsize=10)
+
+    doc = make_pdf(build)
+    vision = [((80, 230, 230, 380), BOARD_A, 0.99), ((350, 460, 500, 610), BOARD_B, 0.99)]
+    elements = extract_page_elements(doc[0], 1, vision)[0]
+    boards = [el.placement for el in elements if isinstance(el, DiagramElement)]
+    assert boards == [BOARD_A, BOARD_B]
+    order = [el.placement if isinstance(el, DiagramElement) else el.text for el in elements]
+    below = next(i for i, item in enumerate(order) if "left text below" in item)
+    right = next(i for i, item in enumerate(order) if "right text above" in item)
+    assert order.index(BOARD_A) < below < right < order.index(BOARD_B)

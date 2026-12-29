@@ -321,9 +321,9 @@ def _order_boxes(boxes: List[_Line], counter: List[int], depth: int = 0) -> List
         flush_wide()
         left = [b for b in band if b.x1 <= best_x]
         right = [b for b in band if b.x0 >= best_x]
-        if _is_diagram_column(left) and not _is_diagram_column(right):
+        if _is_diagram_column(left) and not any(b.diagram is not None for b in right):
             ordered.extend(_diagram_rows(left, right, counter, depth))
-        elif _is_diagram_column(right) and not _is_diagram_column(left):
+        elif _is_diagram_column(right) and not any(b.diagram is not None for b in left):
             ordered.extend(_diagram_rows(right, left, counter, depth))
         else:
             ordered.extend(_order_boxes(left, counter, depth + 1))

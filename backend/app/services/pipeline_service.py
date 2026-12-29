@@ -250,6 +250,8 @@ def _process_document(doc, *, on_built: Optional[Callable[[BuildResult], None]] 
     raster_cache = {}
     for page_no in range(1, page_count + 1):
         page = doc[page_no - 1]
+        if page.rotation:
+            page.remove_rotation()
         page_dict = page.get_text("dict")
         if page_has_text_layer(page, page_dict):
             raster = [
@@ -302,6 +304,12 @@ def _process_document(doc, *, on_built: Optional[Callable[[BuildResult], None]] 
     illustrations = [element for element in elements if isinstance(element, DiagramElement) and not element.playable]
     study_elements = [element for element in elements if not isinstance(element, DiagramElement) or element.playable]
     result = build_games(study_elements, body_size=body_size, repair_hook=_make_repair_hook(meta))
+
+    if result.failed_pages:
+        meta["warnings"].append(
+            f"A paragraph on page(s) {_page_ranges(sorted(set(result.failed_pages)))} could not be analysed: "
+            "its text is shown, its moves are not on the board."
+        )
 
     meta["illustrations"] = len(illustrations)
     if meta["llm_calls"]:

@@ -20,10 +20,13 @@ _SENTENCE_END_RE = re.compile(r"[.!?][\"')\]\u201d\u2019]?(?:\s+|$)")
 _FULL_STOP_RE = re.compile(r"[.!?][\"')\]\u201d\u2019]*$")
 _ABBREVIATION_RE = re.compile(r"\b(?:e\.g|i\.e|cf|etc|vs|viz|resp|approx|No|St|Dr|Mr|Mrs|Ms)\.$", re.IGNORECASE)
 
+_NEXT_WHITE_MOVE_RE = re.compile(r"\s*(\d{1,3})\s?\.(?!\s?\.)")
+
 FOREIGN_DIAGRAM_SQUARES = 6
 
 MAX_PENDING_DIAGRAMS = 3
 MAX_REPAIR_LOOKAHEAD = 48
+UNREAD_REASON = "the paragraph with this move could not be analysed"
 
 
 @dataclass(eq=False)
@@ -95,6 +98,7 @@ class Block:
     paragraph: Optional[Paragraph] = None
     diagram: Optional[DiagramRecord] = None
     has_moves: bool = False
+    offset: int = 0
 
 
 @dataclass(eq=False)
@@ -143,6 +147,7 @@ class BuildResult:
     diagrams: List[DiagramRecord]
     orphan_moves: List[dict]
     bold_mode: bool
+    failed_pages: List[int] = field(default_factory=list)
 
 
 @dataclass
@@ -162,6 +167,23 @@ class _Flow:
     prev_color: Optional[str] = None
     prev_placed: Optional[bool] = None
     prev_main: bool = False
+    prev_bold: bool = False
+
+
+def _number_leading_reply(text: str, tokens: Sequence[object], last: Optional[Node]) -> None:
+    first = next((t for t in tokens if isinstance(t, MoveToken)), None)
+    if first is None or first.numbered or first.color == "w" or text[: first.start].strip():
+        return
+    following = _NEXT_WHITE_MOVE_RE.match(text, first.end)
+    if following is None or int(following.group(1)) < 2:
+        return
+    number = int(following.group(1)) - 1
+    followed_by_move = any(
+        isinstance(t, MoveToken) and t.start == following.start(1) and t.numbered and t.color == "w" for t in tokens
+    )
+    answers_last = last is not None and last.color == "w" and last.move_number == number
+    if followed_by_move or answers_last:
+        first.number, first.color = number, "b"
 
 
 def _root_ply(board: chess.Board) -> int:
@@ -329,6 +351,7 @@ class GameTreeBuilder:
         self.game: Optional[Game] = None
         self.diagrams: List[DiagramRecord] = []
         self.orphans: List[dict] = []
+        self.failed_pages: List[int] = []
 
         self._buffer: List[Tuple[Paragraph, bool]] = []
         self._pendings: List[_Pending] = []
@@ -348,7 +371,7 @@ class GameTreeBuilder:
             carry = self._ended_on_move and (self._prev_was_diagram or element.page == self._previous_text_page + 1)
             self._ended_on_move = False
             self._prev_was_diagram = False
-            self._on_paragraph(element, carry)
+            self._read_paragraph(element, carry)
             self._previous_text_page = element.page
         if self.game is not None:
             self.game.end_page = max(self.game.end_page, element.page)
@@ -369,7 +392,50 @@ class GameTreeBuilder:
             diagrams=self.diagrams,
             orphan_moves=self.orphans,
             bold_mode=self.bold_mode,
+            failed_pages=self.failed_pages,
         )
+
+    def _read_paragraph(self, para: Paragraph, carry: bool) -> None:
+        game = self.game
+        games = len(self.games)
+        orphans = len(self.orphans)
+        before = (game.cur, game.tokens_total, len(game.unresolved), len(game.blocks)) if game is not None else None
+        try:
+            self._on_paragraph(para, carry)
+        except Exception as exc:
+            print(f"Paragraph on page {para.page} could not be analysed: {exc!r}")
+            self.failed_pages.append(para.page)
+            if before is not None and len(self.games) == games:
+                self.game = game
+                game.cur, game.tokens_total = before[0], before[1]
+                del game.unresolved[before[2]:]
+                del game.blocks[before[3]:]
+            del self.orphans[orphans:]
+            self._keep_unread(para)
+
+    def _keep_unread(self, para: Paragraph) -> None:
+        game = self.game
+        text = para.text
+        segments: List[Segment] = []
+        cursor = 0
+        for tok in tokenize(text, para.bold):
+            if not isinstance(tok, MoveToken) or not tok.numbered:
+                continue
+            if tok.start > cursor:
+                segments.append(Segment("text", text[cursor : tok.start]))
+            cursor = tok.end
+            segments.append(Segment("unplaced", tok.text, reason=UNREAD_REASON, source_text=text[tok.start:tok.end]))
+            record = {"text": tok.text, "page": para.page, "reason": UNREAD_REASON,
+                      "context": _context(text, tok.start, tok.end)}
+            (game.unresolved if game is not None else self.orphans).append(record)
+            if game is not None:
+                game.tokens_total += 1
+        if cursor < len(text):
+            segments.append(Segment("text", text[cursor:]))
+        if game is None:
+            self._buffer.append((para, False))
+            return
+        game.blocks.append(Block(kind="text", page=para.page, paragraph=para, segments=segments))
 
     def _add_child(
         self,
@@ -947,6 +1013,7 @@ class GameTreeBuilder:
         text = para.text
         self._para_text = text
         tokens = tokenize(text, para.bold)
+        _number_leading_reply(text, tokens, self.game.cur if self.game is not None else None)
         heading = self._is_heading(para, tokens)
         move_tokens = [t for t in tokens if isinstance(t, MoveToken)]
 
@@ -956,6 +1023,7 @@ class GameTreeBuilder:
         cursor = 0
         lead_end = 0
         placed_any = False
+        offset = 0
 
         flow = _Flow()
         if carry and self.game is not None:
@@ -1022,12 +1090,24 @@ class GameTreeBuilder:
                     main_cand = tok.bold or (leading and not self.bold_mode)
                 else:
                     main_cand = flow.prev_main
+                if main_cand and self._continues_side_line(tok, adjacent, flow):
+                    main_cand = False
                 chain = chain_from(tok)
                 self._run_provider = lambda tok=tok: chain_from(tok, MAX_REPAIR_LOOKAHEAD)
+                game_before = self.game
                 if main_cand:
                     node = self._place_main(tok, adjacent, chain, para.page, context)
                 if node is None:
                     node, reason = self._place_side(tok, adjacent, chain, para.page, context)
+                if placed_any and game_before is not None and self.game is not game_before:
+                    game_before.blocks.append(
+                        Block(kind="text", page=para.page, paragraph=para, segments=segments,
+                              has_moves=True, offset=offset)
+                    )
+                    if fresh:
+                        _assign_side_notes(segments, fresh)
+                    segments, fresh = [], []
+                    offset = tok.start
 
             if self.game is not None:
                 self.game.tokens_total += 1
@@ -1050,6 +1130,7 @@ class GameTreeBuilder:
                 flow.prev_color = tok.color or ("b" if flow.prev_color == "w" else None)
             flow.prev_placed = node is not None
             flow.prev_main = node is not None and node.is_main
+            flow.prev_bold = tok.bold
             flow.adj_end = tok.end
             if leading:
                 lead_end = tok.end
@@ -1060,11 +1141,19 @@ class GameTreeBuilder:
             flow.adj_end is not None and flow.prev_placed and not text[flow.adj_end :].strip()
         )
 
-        self._file_paragraph(para, segments, heading, placed_any)
+        self._file_paragraph(para, segments, heading, placed_any, offset)
         if fresh:
             _assign_side_notes(segments, fresh)
 
-    def _file_paragraph(self, para: Paragraph, segments: List[Segment], heading: bool, placed_any: bool) -> None:
+    def _continues_side_line(self, tok: MoveToken, adjacent: bool, flow: _Flow) -> bool:
+        if not adjacent or not flow.prev_placed or flow.prev_main or flow.prev_bold != tok.bold:
+            return False
+        cur = self.game.cur if self.game is not None else None
+        return cur is not None and _token_ply(tok) == cur.ply + 1 and parse_token_move(cur.board, tok) is not None
+
+    def _file_paragraph(
+        self, para: Paragraph, segments: List[Segment], heading: bool, placed_any: bool, offset: int = 0
+    ) -> None:
         game = self.game
         if game is not None and game.closed and heading:
             self.game = game = None
@@ -1083,7 +1172,7 @@ class GameTreeBuilder:
 
         game.blocks.append(
             Block(kind="heading" if heading else "text", page=para.page, paragraph=para,
-                  segments=segments, has_moves=placed_any)
+                  segments=segments, has_moves=placed_any, offset=offset)
         )
 
 
@@ -1130,6 +1219,7 @@ def _assign_main_comments(game: Game) -> None:
     anchor: Optional[Node] = None
     detached = False
     parts: Dict[int, List[str]] = {}
+    by_id = {n.id: n for n in game.nodes}
     intro: List[str] = []
 
     def push(line: List[str]) -> None:
@@ -1146,7 +1236,7 @@ def _assign_main_comments(game: Game) -> None:
             continue
         line: List[str] = []
         for seg in block.segments:
-            if seg.kind == "move" and seg.node is not None and seg.node.is_main:
+            if seg.kind == "move" and seg.node is not None and seg.node.is_main and seg.node.id in by_id:
                 push(line)
                 line = []
                 anchor = seg.node
@@ -1155,7 +1245,6 @@ def _assign_main_comments(game: Game) -> None:
             line.append(seg.text)
         push(line)
 
-    by_id = {n.id: n for n in game.nodes}
     for node_id, chunks in parts.items():
         by_id[node_id].comment = "\n".join(c for c in (_clean_note(x) for x in chunks) if c)
     game.root.comment = "\n".join(c for c in (_clean_note(x) for x in intro) if c)

@@ -465,3 +465,22 @@ def test_real_workbook_positions_and_fragments(no_llm):
     assert all(g["side_to_move_known"] for g in exercises)
     assert [g["start_fen"].split()[1] for g in exercises[:5]] == ["b", "w", "w", "w", "b"]
     assert summary["unplaced"] == 0 and summary["llm_calls"] == 0
+
+
+def test_sideways_pages_are_read_like_upright_ones(tmp_path, no_llm, no_cnn):
+    with fitz.open() as upright, fitz.open() as sideways:
+        source = upright.new_page(width=800, height=600)
+        left = ["1.e4 e5 2.Nf3 Nc6", "3.Bb5 a6 4.Ba4 Nf6", "5.O-O Be7 6.Re1 b5", "7.Bb3 d6 8.c3 O-O"]
+        right = ["9.h3 Nb8 10.d4 Nbd7", "11.Nbd2 Bb7 12.Bc2 Re8", "13.Nf1 Bf8 14.Ng3 g6", "15.a4 c5 16.d5 c4"]
+        for i, (a, b) in enumerate(zip(left, right)):
+            source.insert_text((60, 120 + 14 * i), a, fontsize=11)
+            source.insert_text((440, 120 + 14 * i), b, fontsize=11)
+        page = sideways.new_page(width=600, height=800)
+        page.show_pdf_page(page.rect, upright, 0, rotate=90)
+        page.set_rotation(90)
+        upright.save(tmp_path / "upright.pdf")
+        sideways.save(tmp_path / "sideways.pdf")
+    expected = process_pdf_to_study(str(tmp_path / "upright.pdf"))
+    study = process_pdf_to_study(str(tmp_path / "sideways.pdf"))
+    assert len(main_line(expected["games"][0])) == 32
+    assert main_line(study["games"][0]) == main_line(expected["games"][0])

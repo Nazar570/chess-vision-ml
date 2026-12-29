@@ -216,10 +216,10 @@ def export_book_pages(result: BuildResult, pages: Dict[int, List[Element]]) -> L
             segments = _block_segments(block, source_text=True)
             element = block.diagram.element if block.diagram else block.paragraph
             if element is not None:
-                linked.setdefault(id(element), [
+                linked.setdefault(id(element), []).append((block.offset, [
                     {**segment, "game_id": game.index, "content_index": content_index + index}
                     for index, segment in enumerate(segments)
-                ])
+                ]))
             content_index += len(segments)
 
     book_pages = []
@@ -227,7 +227,10 @@ def export_book_pages(result: BuildResult, pages: Dict[int, List[Element]]) -> L
         content = []
         for element in elements:
             if id(element) in linked:
-                content.extend(linked[id(element)])
+                parts = [part for _, part in sorted(linked[id(element)], key=lambda item: item[0])]
+                for part in parts[:-1]:
+                    content.extend(segment for segment in part if segment["type"] != "break")
+                content.extend(parts[-1])
             elif isinstance(element, DiagramElement):
                 content.append({
                     "type": "diagram", "fen": f"{element.placement} w - - 0 1",

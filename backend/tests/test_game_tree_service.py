@@ -3,8 +3,9 @@ import re
 import chess
 
 from app.services.book_layout_service import Paragraph
-from app.services.game_tree_service import build_games, detect_bold_mode, placement_distance
+from app.services.game_tree_service import GameTreeBuilder, build_games, detect_bold_mode, placement_distance
 from app.services.notation_service import normalize_notation
+from app.services.study_export_service import export_book_pages
 
 from tests.helpers import SHORT_LJUBOJEVIC, diagram, find_node, line_sans, main_sans, para
 
@@ -511,3 +512,79 @@ def test_long_algebraic_and_en_passant():
 def test_placement_distance_counts_differing_squares():
     assert placement_distance(YUGOSLAV, YUGOSLAV) == 0
     assert placement_distance("8/8/8/8/8/8/8/K6k", "8/8/8/8/8/8/8/1K5k") == 2
+
+
+def test_move_without_number_at_the_top_of_a_page_continues_the_game():
+    result = build([
+        para("1.e4 e5 2.Nf3 Nc6 3.Bb5", "*", page=1),
+        para("Part I: Typical pawns", page=2),
+        para("a6 4.Ba4 Nf6 5.O-O Be7", "*", page=2),
+    ])
+    game = result.games[0]
+    assert main_sans(game) == ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6", "Ba4", "Nf6", "O-O", "Be7"]
+    assert game.unresolved == []
+
+
+def test_impossible_move_without_number_is_reported():
+    result = build([
+        para("1.e4 e5 2.Nf3 Nc6 3.Bb5", "*", page=1),
+        para("Kd4 4.Ba4 Nf6", "*", page=2),
+    ])
+    assert [item["text"] for item in result.games[0].unresolved][0] == "Kd4"
+
+
+def test_square_at_the_start_of_a_sentence_is_not_a_move():
+    result = build([
+        para("1.e4 e5 2.Nf3 Nc6 3.Bb5", "*"),
+        para("d5 is weak now and White will try to use it."),
+    ])
+    game = result.games[0]
+    assert len(game.main_line) == 5
+    assert game.unresolved == []
+
+
+def test_bold_variation_is_not_continued_from_the_main_line():
+    result = build([
+        para("1.e4 e5 2.Nf3 Nc6 3.Bb5 a6", "*"),
+        para("Black missed a stronger reply."),
+        para("3...Nf6 4.O-O Nxe4 5.d4", "*"),
+    ])
+    game = result.games[0]
+    assert main_sans(game) == ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6"]
+    assert line_sans(find_node(game, "3...Nf6")) == ["Nf6", "O-O", "Nxe4", "d4"]
+
+
+def test_paragraph_with_the_end_of_one_game_and_the_start_of_another():
+    text = "7.Bb3 d6 8.c3 O-O is the usual line. 1.d4 d5 2.c4 e6 was played in the next game."
+    paragraph = para(text, "*")
+    first = para("1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5", "*")
+    result = build([first, paragraph])
+    assert len(result.games) == 2
+    for game in result.games:
+        nodes = {id(node) for node in game.nodes}
+        for block in game.blocks:
+            assert all(id(s.node) in nodes for s in block.segments if s.node is not None)
+    page = export_book_pages(result, {1: [first, paragraph]})[0]
+    printed = "".join(item.get("text", "") for item in page["content"])
+    assert printed == first.text + text
+
+
+def test_failed_paragraph_does_not_stop_the_book(monkeypatch):
+    read = GameTreeBuilder._place_side
+
+    def fail_once(self, tok, *args):
+        if tok.san == "Nf6":
+            raise KeyError(9)
+        return read(self, tok, *args)
+
+    monkeypatch.setattr(GameTreeBuilder, "_place_side", fail_once)
+    result = build([
+        para("1.e4 e5 2.Nf3 Nc6 3.Bb5 a6", "*"),
+        para("Also possible is 3...Nf6 4.O-O here.", page=2),
+        para("4.Ba4 Nf6 5.O-O", "*", page=2),
+    ])
+    game = result.games[0]
+    assert result.failed_pages == [2]
+    assert [item["text"] for item in game.unresolved] == ["3...Nf6", "4.O-O"]
+    assert main_sans(game)[-3:] == ["Ba4", "Nf6", "O-O"]
+    assert game.tokens_total == 11

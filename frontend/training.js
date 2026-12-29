@@ -104,6 +104,27 @@ function openSavedPosition(source, invoker, { play = false, inBook = false, line
   trainingUi('trainingHeading').focus();
 }
 
+function trainingSession() {
+  if (!training) return null;
+  const { invoker, request, retry, error, hint, ...saved } = training;
+  return { ...saved, analysis: trainingUi('trainingAnalysis').checked };
+}
+
+function resumeTraining({ analysis, ...saved }, inBook) {
+  training = {
+    ...saved, inBook: saved.inBook && inBook, invoker: null,
+    request: null, retry: null, error: '', hint: null,
+  };
+  trainingUi('trainingAnalysis').checked = analysis;
+  document.body.classList.add('training-open');
+  syncReaderAnalysis();
+  setTrainingVisible('trainingPanel', true);
+  if (training.mode === 'setup' && !training.engine) loadTrainingEngine();
+  else if (training.mode === 'play') engineTurn();
+  else if (training.mode === 'practice') prepareExerciseTurn();
+  renderTraining();
+}
+
 function leaveTraining(forceHome = false) {
   const { mode, exercise, inBook, invoker } = training;
   cancelTrainingRequest();

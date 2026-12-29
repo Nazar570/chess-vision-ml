@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
+const { createHash } = require('crypto');
 const { JSDOM, requestInterceptor } = require('jsdom');
 const { Chess } = require('chess.js');
 
@@ -57,15 +58,17 @@ function boardPlacement(document) {
   return rows.join('/');
 }
 
-async function loadPage(restoredBookmarks = null, muted = false) {
+async function loadPage(restoredBookmarks = null, muted = false, { session = null, fetch = null } = {}) {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const dom = new JSDOM(html, {
-    url: `${ORIGIN}index.html`,
+    url: `${ORIGIN}index.html${session ? '?study=/saved.json' : ''}`,
     runScripts: 'dangerously',
     resources: { interceptors: [localFiles] },
     pretendToBeVisual: true,
     beforeParse(window) {
       if (restoredBookmarks) window.localStorage.setItem('chessBookBookmarks.v1', restoredBookmarks);
+      if (session) window.sessionStorage.setItem('chessReaderSession', session);
+      if (fetch) window.fetch = fetch;
       if (muted) window.localStorage.setItem('chessReaderSoundMuted', 'true');
       window.playedSounds = [];
       window.HTMLMediaElement.prototype.play = function () {
@@ -76,6 +79,7 @@ async function loadPage(restoredBookmarks = null, muted = false) {
       Object.defineProperty(window.HTMLElement.prototype, 'offsetWidth', { get() { return 400; } });
       Object.defineProperty(window.HTMLElement.prototype, 'clientWidth', { get() { return 400; } });
       window.HTMLElement.prototype.scrollIntoView = () => {};
+      window.scrollTo = () => {};
       window.TextDecoder = TextDecoder;
       window.alert = () => {};
     },
@@ -583,6 +587,23 @@ async function trainingChecks(study, second) {
   w.close();
 }
 
+async function positionBackend(url, options) {
+  const body = JSON.parse(options.body);
+  const start = body.fen.split(' ');
+  if (body.turn) start[1] = body.turn;
+  const chess = new Chess(start.join(' '));
+  const moves = [...(body.moves ?? []), body.move].filter(Boolean).map((uci) => {
+    const color = chess.turn();
+    const number = chess.moveNumber();
+    const move = chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+    return { uci, san: move.san, color, number };
+  });
+  return Response.json({
+    fen: chess.fen(), turn: chess.turn(), moves, outcome: null,
+    legal: chess.moves({ verbose: true }).map((move) => move.lan),
+  });
+}
+
 async function ownMoveChecks(study) {
   const dom = await loadPage();
   const w = dom.window;
@@ -592,22 +613,7 @@ async function ownMoveChecks(study) {
   const press = (key, target = w.document) => target.dispatchEvent(
     new w.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
   const fen = () => placement(w.playerState().fen);
-  w.fetch = async (url, options) => {
-    const body = JSON.parse(options.body);
-    const start = body.fen.split(' ');
-    if (body.turn) start[1] = body.turn;
-    const chess = new Chess(start.join(' '));
-    const moves = [...(body.moves ?? []), body.move].filter(Boolean).map((uci) => {
-      const color = chess.turn();
-      const number = chess.moveNumber();
-      const move = chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
-      return { uci, san: move.san, color, number };
-    });
-    return Response.json({
-      fen: chess.fen(), turn: chess.turn(), moves, outcome: null,
-      legal: chess.moves({ verbose: true }).map((move) => move.lan),
-    });
-  };
+  w.fetch = positionBackend;
   const play = async (from, to) => {
     for (const name of [from, to]) {
       square(name).dispatchEvent(new w.MouseEvent('pointerdown', { bubbles: true }));
@@ -665,6 +671,28 @@ async function ownMoveChecks(study) {
     assert.match($('moveLabel').textContent, /e6/);
   });
   $('returnBookPosition').click();
+  let release;
+  w.fetch = async (url, options) => {
+    if (JSON.parse(options.body).move) await new Promise((resolve) => { release = resolve; });
+    return positionBackend(url, options);
+  };
+  await play('d2', 'd4');
+  press('ArrowRight');
+  press('ArrowLeft');
+  release();
+  await settle();
+  await settle();
+  check('an arrow pressed before the first own move is confirmed does not leave it', () => {
+    assert.strictEqual(fen(), first);
+    assert.ok(!$('returnBookPosition').hidden);
+  });
+  press('ArrowLeft');
+  check('the arrows then step through that own move', () => {
+    assert.strictEqual(fen(), start);
+    assert.ok(!$('returnBookPosition').hidden);
+  });
+  w.fetch = positionBackend;
+  $('returnBookPosition').click();
   press('ArrowRight');
   check('after returning to the book the arrows follow the book again', () => {
     assert.ok($('returnBookPosition').hidden);
@@ -687,6 +715,128 @@ async function ownMoveChecks(study) {
   w.close();
 }
 
+async function refreshChecks(study) {
+  const levels = [1320, 1788, 2255, 2722, null].map((elo, id) => ({ id, elo, label: `Poziom ${id + 1}` }));
+  let served = study;
+  const fetch = async (url, options) => {
+    if (String(url).endsWith('/saved.json')) return Response.json(served);
+    if (!options.body) return Response.json({ name: 'Stockfish test', levels });
+    const body = JSON.parse(options.body);
+    if (url.endsWith('/engine')) {
+      const { legal } = await (await positionBackend(url, options)).json();
+      return positionBackend(url, { body: JSON.stringify({ ...body, move: legal[0] }) });
+    }
+    return positionBackend(url, options);
+  };
+  const waitFor = async (condition) => {
+    const deadline = Date.now() + 2000;
+    while (!condition()) {
+      if (Date.now() >= deadline) throw new Error('Timed out waiting for the refreshed page');
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+  };
+  const open = async (session) => {
+    const { window: w } = await loadPage(null, false, { session, fetch });
+    const $ = (id) => w.document.getElementById(id);
+    const play = async (board, from, to) => {
+      for (const name of [from, to]) w.document.querySelector(`#${board} button[data-square="${name}"]`).click();
+      await new Promise((resolve) => setTimeout(resolve, 30));
+    };
+    return { w, $, play };
+  };
+  const refresh = async (page) => {
+    page.w.dispatchEvent(new page.w.Event('pagehide'));
+    const session = page.w.sessionStorage.getItem('chessReaderSession');
+    page.w.close();
+    const next = await open(session);
+    await waitFor(() => !next.$('studyArea').classList.contains('hidden'));
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    return next;
+  };
+
+  const game = study.games[0];
+  const later = game.nodes.find((node) => node.is_main && node.move_number === 5 && node.color === 'b');
+  let page = await open('{}');
+  await waitFor(() => !page.$('studyArea').classList.contains('hidden'));
+  page.w.goTo(later.id);
+  page.$('tabTree').click();
+  await page.play('myBoard', 'a2', 'a3');
+  await page.play('myBoard', 'h7', 'h6');
+  page.$('btnPrev').click();
+  const own = page.w.playerState().fen;
+  page = await refresh(page);
+  check('a refresh keeps the tab, the book position and the reader\'s own line', () => {
+    assert.strictEqual(page.w.playerState().currentId, later.id);
+    assert.strictEqual(page.w.playerState().fen, own);
+    assert.match(page.$('moveLabel').textContent, /a3/);
+    assert.ok(page.$('tabTree').classList.contains('active'));
+    page.$('btnNext').click();
+    assert.match(page.$('moveLabel').textContent, /h6/);
+  });
+  page.$('returnBookPosition').click();
+  check('a refreshed own line still returns to its book position', () => {
+    assert.strictEqual(page.w.playerState().fen, later.fen);
+  });
+
+  page.$('playBook').click();
+  await waitFor(() => !page.$('trainingStart').disabled);
+  page.$('trainingLevel').value = '3';
+  page.$('trainingLevel').dispatchEvent(new page.w.Event('change'));
+  page.$('trainingStart').click();
+  await waitFor(() => page.$('trainingHeading').textContent === 'Partia ze Stockfishem');
+  await page.play('trainingBoard', 'a2', 'a3');
+  await waitFor(() => page.$('trainingSan').children.length === 2);
+  const played = [page.$('trainingSan').textContent, page.$('trainingFen').textContent];
+  page = await refresh(page);
+  check('a refresh keeps the game with its moves and level', () => {
+    assert.ok(!page.$('trainingPanel').classList.contains('hidden'));
+    assert.deepStrictEqual([page.$('trainingSan').textContent, page.$('trainingFen').textContent], played);
+    assert.strictEqual(page.$('trainingLevel').value, '3');
+    page.$('trainingPrev').click();
+    assert.notStrictEqual(page.$('trainingFen').textContent, played[1]);
+    page.$('trainingNext').click();
+  });
+  await page.play('trainingBoard', 'b2', 'b3');
+  await waitFor(() => page.$('trainingSan').children.length === 4);
+  check('the refreshed game goes on from the same position', () => {
+    assert.ok(page.$('trainingSan').textContent.startsWith(played[0]));
+  });
+  page.$('trainingBack').click();
+  check('leaving a refreshed game returns to the book position', () => {
+    assert.ok(page.$('trainingPanel').classList.contains('hidden'));
+    assert.strictEqual(page.w.playerState().currentId, later.id);
+  });
+
+  page.w.goTo(game.root);
+  page.$('saveBookmark').click();
+  [...page.$('bookmarkList').querySelectorAll('button')].find((button) => button.textContent === 'Przećwicz').click();
+  await waitFor(() => page.$('trainingHeading').textContent === 'Ćwiczenie pamięciowe');
+  page.$('trainingColor').value = 'w';
+  page.$('trainingColor').dispatchEvent(new page.w.Event('change'));
+  page.$('trainingStart').click();
+  await new Promise((resolve) => setTimeout(resolve, 30));
+  await page.play('trainingBoard', 'e2', 'e4');
+  await waitFor(() => page.$('trainingFen').textContent.includes(' w '));
+  const practised = page.$('trainingFen').textContent;
+  page = await refresh(page);
+  check('a refresh keeps the practised line where it was', () => {
+    assert.strictEqual(page.$('trainingHeading').textContent, 'Ćwiczenie pamięciowe');
+    assert.strictEqual(page.$('trainingFen').textContent, practised);
+  });
+  await page.play('trainingBoard', 'g1', 'f3');
+  check('the refreshed exercise accepts the next book move', () => {
+    assert.notStrictEqual(page.$('trainingFen').textContent, practised);
+  });
+  page.$('trainingBack').click();
+  page.w.goTo(later.id);
+  served = { ...study, source_id: 'pdf:' + 'd'.repeat(64) };
+  page = await refresh(page);
+  check('a position saved for one book is not applied to another', () => {
+    assert.strictEqual(page.w.playerState().currentId, game.root);
+  });
+  page.w.close();
+}
+
 async function main() {
   const study = JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
   const dom = await loadPage();
@@ -703,6 +853,16 @@ async function main() {
     assert.strictEqual(typeof window.paintBoard, 'function');
     assert.strictEqual(typeof window.loadStudy, 'function');
     assert.ok($('studyArea').classList.contains('hidden'));
+  });
+
+  check('each asset is requested by its content, so a browser never runs an outdated copy', () => {
+    const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+    const assets = [...html.matchAll(/(?:src|href)="([\w-]+\.(?:js|css))(?:\?v=(\w+))?"/g)];
+    assert.ok(assets.length >= 11);
+    for (const [, file, version] of assets) {
+      const hash = createHash('sha256').update(fs.readFileSync(path.join(__dirname, file))).digest('hex');
+      assert.strictEqual(version, hash.slice(0, 8), `set ?v=${hash.slice(0, 8)} for ${file} in index.html`);
+    }
   });
 
   check('loadStudy shows the game from the PDF', () => {
@@ -1292,6 +1452,7 @@ async function main() {
   dom.window.close();
   await trainingChecks(study, second);
   await ownMoveChecks(study);
+  await refreshChecks(study);
   if (process.exitCode) {
     console.error('\nStudy player test FAILED');
   } else {

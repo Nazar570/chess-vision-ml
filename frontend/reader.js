@@ -203,7 +203,7 @@ function showDiagram(fen, diagram = null) {
 }
 
 function navBoard(action) {
-  if (!game) return;
+  if (!game || (readerMoveRequest && !readerTrial)) return;
   if (readerTrial) {
     const { index, line } = readerTrial;
     stepReaderTrial({ first: 0, prev: index - 1, next: index + 1, last: line.length - 1 }[action]);
@@ -1408,7 +1408,7 @@ window.addEventListener('load', () => {
   try {
     const saved = new URLSearchParams(window.location.search).get('study');
     if (!saved) {
-      restoreRecentBook();
+      restoreRecentBook().finally(resumeSession);
       return;
     }
     fetch(saved).then(r => r.json()).then(data => {
@@ -1418,6 +1418,6 @@ window.addEventListener('load', () => {
       const status = document.getElementById('errorStatus');
       status.textContent = t('Nie udało się otworzyć zapisanego rozdziału.');
       status.classList.remove('hidden');
-    });
+    }).finally(resumeSession);
   } catch (_) {}
 });

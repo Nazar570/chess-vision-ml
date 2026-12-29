@@ -34,7 +34,7 @@ Otwórz [ChessForest](http://127.0.0.1:5589/?backend=http://127.0.0.1:8001). Bac
 
 ## Biblioteka i zakładki
 
-- Przy imporcie zaznacz **Zapisz książkę w bibliotece**, żeby zachować opracowanie i oryginalny PDF. Plik o tej samej zawartości można otworzyć z biblioteki bez ponownego importu. Po odświeżeniu czytnik otwiera ostatnią książkę, o ile zapisał ją w przeglądarce. Dla każdej książki pamięta osobno ostatnio otwartą stronę PDF.
+- Przy imporcie zaznacz **Zapisz książkę w bibliotece**, żeby zachować opracowanie i oryginalny PDF. Plik o tej samej zawartości można otworzyć z biblioteki bez ponownego importu. Po odświeżeniu czytnik otwiera ostatnią książkę, o ile zapisał ją w przeglądarce. Dla każdej książki pamięta osobno ostatnio otwartą stronę PDF. W tej samej karcie wraca też ten sam widok: pozycja, własne ruchy, rozpoczęta partia lub ćwiczenie.
 - **Dodaj zakładkę** zapisuje pozycję i jej miejsce w książce. Zakładkę można otworzyć, nazwać lub usunąć. Gdy kopia książki jest dostępna, otwarcie zakładki przywraca pozycję w drzewie wraz z widokiem tekstu. W pozostałych przypadkach dostaniesz samą planszę. Wczytanie tej samej książki ponownie udostępnia drzewo.
 - **Przećwicz** przy zakładce uruchamia ćwiczenie od zapisanej pozycji. Wybierz kolor, odtwarzaj jego ruchy, a aplikacja zagra odpowiedzi z książki. Możesz podejrzeć oczekiwany ruch lub zacząć od nowa. Ćwiczenie wymaga dostępnej kontynuacji z książki i działającego backendu do sprawdzania legalności ruchów.
 - Książki i ostatni import są zapisane lokalnie w IndexedDB, a lista zakładek w `localStorage`. Używaj tego samego adresu frontendu i profilu przeglądarki, żeby wrócić do swoich danych.

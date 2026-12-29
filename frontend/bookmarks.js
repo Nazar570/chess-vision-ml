@@ -251,6 +251,7 @@ async function visitBookmark(entry, invoker, action) {
       importController?.abort();
       document.getElementById('loadingStatus').classList.add('hidden');
       openCachedBook(saved);
+      rememberRecentBook(activeLibraryId);
       inBook = openBookmarkInBook(entry);
     }
   }

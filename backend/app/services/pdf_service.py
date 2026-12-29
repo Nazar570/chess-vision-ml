@@ -23,19 +23,24 @@ def _board_boxes(rgb):
         cv2.THRESH_BINARY_INV, 11, 2
     )
 
-    contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    closed = cv2.morphologyEx(thresh, cv2.MORPH_CLOSE, np.ones((3, 3), dtype=np.uint8))
 
     boards = []
-    for c in contours:
-        area = cv2.contourArea(c)
-        if area < 10000:
-            continue
+    for mask in (thresh, closed):
+        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        found = []
+        for c in contours:
+            area = cv2.contourArea(c)
+            if area < 10000:
+                continue
 
-        x, y, w, h = cv2.boundingRect(c)
-        aspect_ratio = w / float(h)
+            x, y, w, h = cv2.boundingRect(c)
+            aspect_ratio = w / float(h)
+            overlaps = any(x < bx + bw and bx < x + w and y < by + bh and by < y + h for bx, by, bw, bh in boards)
 
-        if 0.95 <= aspect_ratio <= 1.05:
-            boards.append((x, y, w, h))
+            if 0.95 <= aspect_ratio <= 1.05 and not overlaps:
+                found.append((x, y, w, h))
+        boards.extend(found)
 
     boards.sort(key=lambda b: (b[1], b[0]))
     return boards

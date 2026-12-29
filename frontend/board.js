@@ -114,6 +114,7 @@ function createBoardInput(board, promotionBox, { canPlay, canSelect, legalMoves,
   let drag = null;
   let skipClick = false;
   let revision = 0;
+  let byPointer = false;
 
   function focusSquare(cell, focus = true) {
     if (!cell) return;
@@ -221,13 +222,17 @@ function createBoardInput(board, promotionBox, { canPlay, canSelect, legalMoves,
   board.addEventListener('keydown', (event) => {
     const cell = event.target.closest('button[data-square]');
     const direction = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -8, ArrowDown: 8 }[event.key];
-    if (!cell || !direction) return;
+    if (!cell || !direction || byPointer) return;
     event.preventDefault();
     const cells = [...board.querySelectorAll('button[data-square]')];
     const index = cells.indexOf(cell);
     if (direction === -1 && index % 8 === 0 || direction === 1 && index % 8 === 7) return;
     focusSquare(cells[index + direction]);
   });
+  board.addEventListener('pointerdown', () => { byPointer = true; });
+  window.addEventListener('keydown', (event) => {
+    if (['Tab', 'Enter', ' '].includes(event.key)) byPointer = false;
+  }, true);
   promotionBox.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     event.preventDefault();

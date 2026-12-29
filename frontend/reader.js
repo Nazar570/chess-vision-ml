@@ -134,10 +134,30 @@ function currentFen() {
 
 function bookTurn() {
   const diagram = game.content?.[selectedDiagram];
-  if (looseFen || (currentId === game.root && game.side_to_move_known === false)) {
-    return diagram?.active_color ?? null;
+  if (looseFen) return diagram?.active_color ?? null;
+  if (currentId === game.root && game.side_to_move_known === false) {
+    return diagram?.active_color ?? nodeById[continuationId(nodeById[currentId])]?.color ?? null;
   }
   return bookFen().trim().split(/\s+/)[1];
+}
+
+function playTurn() {
+  return readerTurnChoice || bookTurn() || 'w';
+}
+
+function stepReaderTrial(index) {
+  const target = Math.max(0, Math.min(index, readerTrial.line.length - 1));
+  const step = target - readerTrial.index;
+  if (!step) return;
+  const played = step === 1 ? readerTrial.line[target] : step === -1 ? readerTrial.position : null;
+  readerMoveRequest?.abort();
+  readerMoveRequest = null;
+  readerMoveError = '';
+  readerTrial.index = target;
+  readerTrial.position = readerTrial.line[target];
+  readerInput.reset();
+  renderReaderBoard();
+  playMoveSound(played?.moves.at(-1));
 }
 
 function resetReaderMoves() {
@@ -184,6 +204,11 @@ function showDiagram(fen, diagram = null) {
 
 function navBoard(action) {
   if (!game) return;
+  if (readerTrial) {
+    const { index, line } = readerTrial;
+    stepReaderTrial({ first: 0, prev: index - 1, next: index + 1, last: line.length - 1 }[action]);
+    return;
+  }
   const node = nodeById[currentId];
   if (looseFen) { goTo(currentId, null, { followPage: true }); return; }
   if (action === 'next') {
@@ -661,12 +686,13 @@ function renderReaderBoard() {
   const fen = currentFen();
   const activeColor = readerTrial?.position.turn || readerTurnChoice || bookTurn();
   const last = readerTrial?.position.moves.at(-1);
-  paintBoard(readerBoard, fen, orientation === 'black', Boolean(activeColor) && !readerTrial?.position.outcome);
+  paintBoard(readerBoard, fen, orientation === 'black', !readerTrial?.position.outcome);
   readerInput.refresh(last?.uci ?? (!looseFen && node.from_square ? node.from_square + node.to_square : null));
   syncReaderAnalysis();
 
   const label = document.getElementById('moveLabel');
   if (last) label.textContent = t('Własna linia · {move}', { move: `${last.number}${last.color === 'b' ? '…' : '.'} ${last.san}` });
+  else if (readerTrial) label.textContent = t('Własna linia · {move}', { move: t('Pozycja początkowa') });
   else if (looseFen) label.textContent = t('Diagram');
   else if (node.parent === null) label.textContent = t('Pozycja początkowa');
   else label.textContent = node.is_null ? `${node.move_number}${node.color === 'w' ? '.' : '...'} ${t('(pas)')}`
@@ -677,9 +703,17 @@ function renderReaderBoard() {
     : activeColor === 'b' ? t('Ruch czarnych') : activeColor === 'w' ? t('Ruch białych') : '';
   document.getElementById('fenLine').textContent = fen;
   document.getElementById('readerTurnLabel').hidden = Boolean(readerTrial || bookTurn());
-  document.getElementById('readerTurn').value = readerTurnChoice;
+  document.getElementById('readerTurn').value = readerTurnChoice || 'w';
   document.getElementById('readerMoveStatus').textContent = readerMoveError;
   document.getElementById('returnBookPosition').hidden = !readerTrial;
+
+  const atStart = readerTrial ? readerTrial.index === 0 : !looseFen && node.parent === null;
+  const atEnd = readerTrial ? readerTrial.index === readerTrial.line.length - 1
+    : !looseFen && continuationId(node) === null;
+  document.getElementById('btnFirst').disabled = atStart;
+  document.getElementById('btnPrev').disabled = atStart;
+  document.getElementById('btnNext').disabled = atEnd;
+  document.getElementById('btnLast').disabled = atEnd;
 }
 
 function readerPositionPayload() {
@@ -687,7 +721,7 @@ function readerPositionPayload() {
     return { ...readerTrial.start, moves: readerTrial.position.moves.map(({ uci }) => uci) };
   }
   const { fen, history } = visibleBookPosition();
-  return { fen, history, turn: readerTurnChoice || null };
+  return { fen, history, turn: readerTurnChoice || (bookTurn() ? null : playTurn()) };
 }
 
 async function requestReaderPosition(payload, receive) {
@@ -725,8 +759,12 @@ function playReaderMove(move) {
   const payload = readerPositionPayload();
   const start = readerTrial?.start ?? payload;
   const anchor = readerTrial?.anchor ?? { gameIndex, currentId, looseFen, selectedDiagram, fen: bookFen() };
+  const turn = playTurn();
+  const initial = { fen: fenWithTurn(anchor.fen, turn), turn, moves: [], legal: readerLegal, outcome: null };
   requestReaderPosition({ ...payload, move }, (position) => {
-    readerTrial = { anchor, start, position };
+    const played = readerTrial?.line.slice(0, readerTrial.index + 1) ?? [initial];
+    const line = [...played, position];
+    readerTrial = { anchor, start, position, line, index: line.length - 1 };
     playMoveSound(position.moves.at(-1));
   });
 }
@@ -785,11 +823,6 @@ function renderPosition() {
     altBar.classList.add('hidden');
   }
 
-  document.getElementById('btnFirst').disabled = !looseFen && isRoot;
-  document.getElementById('btnPrev').disabled = !looseFen && isRoot;
-  document.getElementById('btnNext').disabled = !looseFen && continuationId(node) === null;
-  document.getElementById('btnLast').disabled = !looseFen && continuationId(node) === null;
-
   renderNote(node);
   updateMovePageButton();
   markCurrent(true);
@@ -822,6 +855,7 @@ document.addEventListener('keydown', (e) => {
   if (activeTab === 'pages' && ['ArrowUp', 'ArrowDown'].includes(e.key) && !e.target.closest?.('.board-column')) return;
   if (e.key === 'ArrowRight') { navBoard('next'); e.preventDefault(); }
   else if (e.key === 'ArrowLeft') { navBoard('prev'); e.preventDefault(); }
+  else if (readerTrial) return;
   else if ((e.key === 'Escape' || e.key === 'ArrowUp') && !looseFen && !nodeById[currentId].is_main) {
     returnToMainLine();
     e.preventDefault();
@@ -1318,12 +1352,11 @@ document.addEventListener('keydown', event => {
 });
 const readerBoard = document.getElementById('myBoard');
 const readerInput = createBoardInput(readerBoard, document.getElementById('readerPromotion'), {
-  canPlay: () => Boolean(game && !readerMoveRequest && !readerTrial?.position.outcome
-    && (readerTrial || readerTurnChoice || bookTurn())),
+  canPlay: () => Boolean(game && !readerMoveRequest && !readerTrial?.position.outcome),
   canSelect: (cell) => {
     const legal = readerTrial?.position.legal ?? readerLegal;
     return legal ? legal.some((move) => move.startsWith(cell.dataset.square))
-      : cell.querySelector('img')?.dataset.piece[0] === (readerTurnChoice || bookTurn());
+      : cell.querySelector('img')?.dataset.piece[0] === (readerTrial?.position.turn || playTurn());
   },
   legalMoves: () => readerTrial?.position.legal ?? readerLegal,
   loadLegal: loadReaderLegal,

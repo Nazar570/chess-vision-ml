@@ -583,6 +583,110 @@ async function trainingChecks(study, second) {
   w.close();
 }
 
+async function ownMoveChecks(study) {
+  const dom = await loadPage();
+  const w = dom.window;
+  const $ = (id) => w.document.getElementById(id);
+  const square = (name) => w.document.querySelector(`#myBoard button[data-square="${name}"]`);
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+  const press = (key, target = w.document) => target.dispatchEvent(
+    new w.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+  const fen = () => placement(w.playerState().fen);
+  w.fetch = async (url, options) => {
+    const body = JSON.parse(options.body);
+    const start = body.fen.split(' ');
+    if (body.turn) start[1] = body.turn;
+    const chess = new Chess(start.join(' '));
+    const moves = [...(body.moves ?? []), body.move].filter(Boolean).map((uci) => {
+      const color = chess.turn();
+      const number = chess.moveNumber();
+      const move = chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+      return { uci, san: move.san, color, number };
+    });
+    return Response.json({
+      fen: chess.fen(), turn: chess.turn(), moves, outcome: null,
+      legal: chess.moves({ verbose: true }).map((move) => move.lan),
+    });
+  };
+  const play = async (from, to) => {
+    for (const name of [from, to]) {
+      square(name).dispatchEvent(new w.MouseEvent('pointerdown', { bubbles: true }));
+      square(name).click();
+    }
+    for (let i = 0; i < 5; i++) await settle();
+  };
+
+  const game = study.games[0];
+  w.loadStudy({ ...study, games: [{ ...game, side_to_move_known: false }] });
+  w.goTo(game.root);
+  const start = fen();
+  await play('d2', 'd4');
+  const first = fen();
+  check('pieces move before any book move is replayed, even if the side is not marked', () => {
+    assert.notStrictEqual(first, start);
+    assert.ok(!$('returnBookPosition').hidden);
+  });
+  await play('g8', 'f6');
+  const second = fen();
+
+  w.playedSounds.length = 0;
+  press('ArrowLeft', square('f6'));
+  const back = fen();
+  press('ArrowLeft');
+  const origin = fen();
+  press('ArrowLeft');
+  press('ArrowUp');
+  press('ArrowDown');
+  press('Escape');
+  check('arrows step back through the reader\'s own moves and stop where they began', () => {
+    assert.deepStrictEqual([back, origin, fen()], [first, start, start]);
+    assert.ok($('btnPrev').disabled && $('btnFirst').disabled && !$('btnNext').disabled);
+    assert.ok(!$('returnBookPosition').hidden);
+    assert.strictEqual(w.playedSounds.length, 2);
+  });
+  press('ArrowRight');
+  const forward = fen();
+  $('btnLast').click();
+  check('forward arrows restore the reader\'s own moves', () => {
+    assert.deepStrictEqual([forward, fen()], [first, second]);
+    assert.ok($('btnNext').disabled && $('btnLast').disabled);
+  });
+  press('Enter', square('e7'));
+  const beforeKeys = fen();
+  press('ArrowLeft', square('e7'));
+  check('keyboard players still move between squares with the arrows', () => {
+    assert.strictEqual(fen(), beforeKeys);
+    assert.strictEqual(w.document.activeElement, square('d7'));
+  });
+  $('btnPrev').click();
+  await play('e7', 'e6');
+  check('a new move after stepping back replaces the moves ahead', () => {
+    assert.ok($('btnNext').disabled);
+    assert.match($('moveLabel').textContent, /e6/);
+  });
+  $('returnBookPosition').click();
+  press('ArrowRight');
+  check('after returning to the book the arrows follow the book again', () => {
+    assert.ok($('returnBookPosition').hidden);
+    assert.strictEqual(w.playerState().currentId, game.nodes.find((node) => node.id === game.root).children[0]);
+  });
+
+  const lone = { ...game, side_to_move_known: false, content: [],
+    nodes: [{ ...game.nodes.find((node) => node.id === game.root), children: [] }] };
+  w.loadStudy({ ...study, games: [lone] });
+  check('an unknown side starts with the choice shown and White selected', () => {
+    assert.ok(!$('readerTurnLabel').hidden);
+    assert.strictEqual($('readerTurn').value, 'w');
+  });
+  $('readerTurn').value = 'b';
+  $('readerTurn').dispatchEvent(new w.Event('change'));
+  await play('e7', 'e5');
+  check('the chosen side moves first when the book does not say', () => {
+    assert.notStrictEqual(fen(), start);
+  });
+  w.close();
+}
+
 async function main() {
   const study = JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
   const dom = await loadPage();
@@ -1187,6 +1291,7 @@ async function main() {
 
   dom.window.close();
   await trainingChecks(study, second);
+  await ownMoveChecks(study);
   if (process.exitCode) {
     console.error('\nStudy player test FAILED');
   } else {
